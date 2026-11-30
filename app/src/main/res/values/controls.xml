@@ -1,0 +1,33 @@
+<resources>
+    <color name="control_brand">#673859</color>
+    <color name="control_on_brand">#FFFFFF</color>
+    <color name="control_surface">#FFFBFE</color>
+    <color name="control_line">#BBAAB5</color>
+    <color name="control_press_light">#24FFFFFF</color>
+    <color name="control_press_tint">#16673859</color>
+
+    <style name="WordfolioAlert" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/control_brand</item>
+        <item name="android:windowBackground">@drawable/dialog_surface</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/WordfolioDialogFilled</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/WordfolioDialogText</item>
+    </style>
+    <style name="WordfolioDialogButton" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">64dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+    </style>
+    <style name="WordfolioDialogFilled" parent="@style/WordfolioDialogButton">
+        <item name="android:textColor">@color/control_on_brand</item>
+        <item name="android:background">@drawable/button_filled</item>
+    </style>
+    <style name="WordfolioDialogText" parent="@style/WordfolioDialogButton">
+        <item name="android:textColor">@color/control_brand</item>
+        <item name="android:background">@drawable/button_text</item>
+    </style>
+</resources>

@@ -29,7 +29,10 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 import java.io.ByteArrayInputStream;
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -158,6 +161,18 @@ public class MainActivity extends Activity {
     }
 
     public final class AppActions {
+        @JavascriptInterface public String sentenceCredits() {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+                    getAssets().open("licenses/sentence-credits.tsv"), StandardCharsets.UTF_8))) {
+                StringBuilder text = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) text.append(line).append('\n');
+                return text.toString();
+            } catch (IOException missingCredits) {
+                return "未能读取本地例句署名。";
+            }
+        }
+
         @JavascriptInterface public void checkForUpdates() {
             postLocalAction(() -> updater.check(true));
         }
