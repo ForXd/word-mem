@@ -37,6 +37,8 @@
 
 启动时最多每 24 小时在后台检查一次。发现新版本会显示在设置里，可以在练习结束后再更新。从 1.0.0 升级时，打开旧版「进度」底部的「检查应用更新」，直接覆盖安装即可。1.1.0 起进入「设置 → 检查应用更新」。1.3.0 的设置入口位于词卡右上角「更多」。安装包来自本项目的 GitHub 正式 Release。应用核对文件大小、SHA-256、包名、版本和签名，安装由 Android 系统确认。覆盖安装会保留本地学习记录。
 
+从 1.3.1 起，下载中断时应用会从 GitHub 自动重试一次。若收到网页或服务器拒绝访问，弹窗会显示出错的域名，可以点「重新下载」或打开对应版本的「发布页」。旧版如遇到同样的问题，也可通过 GitHub Release 下载 APK，直接覆盖安装。
+
 ## 构建
 
 使用 JDK 21、Android SDK Platform 37 和项目自带的 Gradle Wrapper。调试构建使用 `./gradlew :app:assembleDebug`。Android 宿主使用 Java 和系统 WebView，离线界面来自 [word-memory.html](docs/word-memory.html)。在浏览器直接打开的是带示例历史的设计原型。构建 APK 时会合入全部离线词书。[词库文件](app/src/main/lexicon)
@@ -45,7 +47,7 @@
 
 ```sh
 ./gradlew :app:assembleRelease
-python3 scripts/prepare_release.py app/build/outputs/apk/release/app-release.apk 1.3.0 --out app/build/distribution
+python3 scripts/prepare_release.py app/build/outputs/apk/release/app-release.apk 1.3.1 --out app/build/distribution
 ```
 
-将生成的 APK 和 `update.json` 一起附到与版本对应的正式标签（如 `v1.3.0`）。应用先读取 Releases API；网络故障时可以使用最新 Release 的 `update.json` 获取同一安装包。更新流程参考了 [pocket-live](https://github.com/ForXd/pocket-live)。
+将生成的 APK 和 `update.json` 一起附到与版本对应的正式标签（如 `v1.3.1`）。应用先读取 Releases API，网络故障时可以使用最新 Release 的 `update.json` 获取同一安装包。更新流程参考了 [pocket-live](https://github.com/ForXd/pocket-live)。

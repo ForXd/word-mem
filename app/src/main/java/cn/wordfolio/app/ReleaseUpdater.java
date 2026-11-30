@@ -20,9 +20,7 @@ import androidx.core.content.FileProvider;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.security.MessageDigest;
 import java.util.Arrays;
@@ -126,6 +124,7 @@ public final class ReleaseUpdater {
         dialog.show();
         worker.execute(() -> {
             File temporary = null;
+            String failureTitle = "更新下载失败";
             try {
                 File ready = readyFile(release);
                 File folder = ready.getParentFile();
@@ -134,25 +133,27 @@ public final class ReleaseUpdater {
                 // PackageManager must be able to parse the temporary file as an APK.
                 // Only the verified subdirectory is exposed to FileProvider.
                 temporary = File.createTempFile("transfer-", ".apk", directory);
-                HttpURLConnection request = GithubRelease.open(release.url(), "application/octet-stream");
-                connection = request;
-                try (InputStream in = request.getInputStream(); FileOutputStream out = new FileOutputStream(temporary)) {
-                    byte[] buffer = new byte[32768];
-                    long received = 0;
-                    int read, last = -1;
-                    while ((read = in.read(buffer)) != -1) {
-                        if (cancelled.get() || closed) throw new IOException("下载已取消。");
-                        received += read;
-                        if (received > release.bytes) throw new IOException("安装包大小与发布记录不一致。");
-                        out.write(buffer, 0, read);
-                        int percent = (int) (100L * received / release.bytes);
-                        if (percent != last) { last = percent; post(() -> progress.setProgress(percent)); }
+                ApkDownload.download(release, temporary, new ApkDownload.Listener() {
+                    public boolean cancelled() { return cancelled.get() || closed; }
+                    public void connected(HttpURLConnection request) {
+                        connection = request;
+                        if (request != null && cancelled()) request.disconnect();
                     }
-                    out.getFD().sync();
-                } finally { request.disconnect(); connection = null; }
+                    public void progress(int percent) { post(() -> progress.setProgress(percent)); }
+                    public void retrying() {
+                        post(() -> {
+                            if (!cancelled.get()) {
+                                dialog.setTitle("正在重新下载 " + release.version);
+                                progress.setProgress(0);
+                            }
+                        });
+                    }
+                });
+                failureTitle = "安装包校验失败";
                 post(() -> { if (dialog != null && !cancelled.get()) dialog.setTitle("正在校验安装包…"); });
                 verify(temporary, release);
                 if (cancelled.get() || closed) throw new IOException("下载已取消。");
+                failureTitle = "安装包保存失败";
                 if (!temporary.renameTo(ready)) throw new IOException("无法保存已校验的安装包。");
                 prefs.edit().putString("ready", release.save()).apply();
                 File[] older = folder.listFiles();
@@ -162,12 +163,26 @@ public final class ReleaseUpdater {
                     if (!cancelled.get()) offer(release, true);
                 });
             } catch (Exception e) {
+                String title = failureTitle;
                 post(() -> {
                     busy = false; downloading = null; dismiss();
-                    if (!cancelled.get()) message("更新下载失败", reason(e));
+                    if (!cancelled.get()) downloadFailed(release, title, reason(e));
                 });
             } finally { if (temporary != null) temporary.delete(); }
         });
+    }
+
+    private void downloadFailed(GithubRelease release, String title, String detail) {
+        dialog = new AlertDialog.Builder(activity).setTitle(title).setMessage(detail)
+                .setPositiveButton("重新下载", (d, which) -> download(release))
+                .setNegativeButton("关闭", null)
+                .setNeutralButton("发布页", (d, which) -> {
+                    try {
+                        activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(release.pageUrl())));
+                    } catch (android.content.ActivityNotFoundException e) {
+                        message("无法打开发布页", release.pageUrl());
+                    }
+                }).show();
     }
 
     private void cancelDownload() {

@@ -53,8 +53,8 @@ android {
         applicationId = "cn.wordfolio.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10300
-        versionName = "1.3.0"
+        versionCode = 10301
+        versionName = "1.3.1"
     }
     val storePath = providers.environmentVariable("WORDFOLIO_KEYSTORE").orNull
     if (storePath != null) {
@@ -71,4 +71,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
-dependencies { implementation("androidx.core:core:1.13.1") }
+dependencies {
+    implementation("androidx.core:core:1.13.1")
+    testImplementation("junit:junit:4.13.2")
+}

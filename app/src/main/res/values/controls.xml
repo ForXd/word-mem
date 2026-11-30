@@ -11,6 +11,7 @@
         <item name="android:windowBackground">@drawable/dialog_surface</item>
         <item name="android:buttonBarPositiveButtonStyle">@style/WordfolioDialogFilled</item>
         <item name="android:buttonBarNegativeButtonStyle">@style/WordfolioDialogText</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/WordfolioDialogText</item>
     </style>
     <style name="WordfolioDialogButton" parent="@android:style/Widget.Material.Button.Borderless">
         <item name="android:fontFamily">sans-serif-medium</item>
