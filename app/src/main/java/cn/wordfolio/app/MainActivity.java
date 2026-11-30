@@ -150,6 +150,8 @@ public class MainActivity extends Activity {
         }
     }
 
+    // Before API 33, back is delivered here. Newer versions register with OnBackInvokedDispatcher above.
+    @SuppressLint("GestureBackNavigation")
     @Override public void onBackPressed() {
         if (web.canGoBack()) web.goBack();
         else super.onBackPressed();
