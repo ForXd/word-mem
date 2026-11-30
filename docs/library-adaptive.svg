@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1184" height="575" viewBox="0 0 1184 575" role="img" aria-labelledby="title desc">
+  <title id="title">查词时，窗口改变也能接着看</title>
+  <desc id="desc">手机词库筛选为易错词，点 retain 查看词义和例句。展宽窗口，侧边导航轨、词表和 retain 详情并排，原词保持选中。缩窄窗口继续显示 retain 详情，按系统返回回到原筛选和滚动位置。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill: #18352e }
+      .muted { fill: #516861 }
+      .accent { fill: #11684f }
+      .serif { font-family: Georgia,"Noto Serif",serif }
+      .heading { font-size: 17px; font-weight: 600 }
+      .small { font-size: 13px }
+      .nav-text { font-size: 13px; text-anchor: middle }
+      .line { fill: none; stroke: #d1ddd6 }
+    </style>
+    <g id="back" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 10H3m6.5-6.5L3 10l6.5 6.5"/>
+    </g>
+    <g id="today" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="2" y="4" width="16" height="14" rx="3"/><path d="M6 2v4m8-4v4M3 9h14"/>
+    </g>
+    <g id="library" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M10 5Q7 2 2 4v12q5-2 8 1 3-3 8-1V4q-5-2-8 1Zm0 0v12"/>
+    </g>
+    <g id="progress" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <path d="M3 17h15M5 13v-3m5 3V6m5 7V3"/>
+    </g>
+    <g id="play" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 7h3l4-4v14l-4-4H2Zm10-1q4 4 0 8m2-11q6 7 0 14"/>
+    </g>
+    <g id="filter">
+      <rect width="80" height="26" rx="13" fill="#e0efe5"/>
+      <path d="m11 13 3 3 6-7" stroke="#11684f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="26" y="18" font-size="13" class="accent">易错词</text>
+    </g>
+    <g id="word-rows">
+      <text x="14" y="20" font-family="sans-serif" font-size="19">recall</text>
+      <path d="M12 35h130" class="line"/>
+      <rect y="41" width="153" height="39" fill="#d9eee3" rx="9"/>
+      <text x="14" y="67" font-size="20" font-weight="600" class="accent">retain</text>
+      <path d="m132 61 3 3 7-8" fill="none" stroke="#11684f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="14" y="109" font-size="19">review</text>
+      <path d="M12 123h130" class="line"/>
+      <text x="14" y="151" font-size="19">revise</text>
+    </g>
+  </defs>
+  <rect width="1184" height="575" rx="22" fill="#f4f7f2"/>
+  <text x="32" y="54" font-weight="650" font-size="32">查词时，窗口改变也能接着看</text>
+  <text x="32" y="82" font-size="16" class="muted">词库浏览 · 答案直接可见，查词不计入练习成绩。</text>
+
+  <text x="32" y="124" class="heading">手机 · 词表</text>
+  <text x="264" y="124" class="heading">手机 · 单词详情</text>
+  <text x="516" y="124" class="heading">宽窗 · 词表与详情</text>
+
+  <!-- Compact: the filtered list before the tap. -->
+  <rect x="32" y="139" width="196" height="339" rx="19" fill="#fff" stroke="#a7bcb0"/>
+  <text x="49" y="179" font-size="22" font-weight="600">词库</text>
+  <use href="#filter" x="48" y="193"/>
+  <g transform="translate(47,228)">
+    <text x="14" y="20" font-size="19">recall</text>
+    <path d="M12 35h141" class="line"/>
+    <text x="14" y="65" font-size="20" class="accent" font-weight="600">retain</text>
+    <path d="m140 54 6 6-6 6" fill="none" stroke="#11684f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 80h141" class="line"/>
+    <text x="14" y="109" font-size="19">review</text>
+    <path d="M12 123h141" class="line"/>
+    <text x="14" y="151" font-size="19">revise</text>
+  </g>
+  <path d="M33 406h194" class="line"/>
+  <g color="#516861">
+    <use href="#today" x="55" y="420"/><text x="65" y="460" class="nav-text muted">今日</text>
+    <rect x="106" y="414" width="46" height="31" rx="16" fill="#d9eee3"/>
+    <use href="#library" x="119" y="420" color="#11684f"/><text x="129" y="460" class="nav-text accent" font-weight="600">词库</text>
+    <use href="#progress" x="181" y="420"/><text x="191" y="460" class="nav-text muted">进度</text>
+  </g>
+  <path d="M234 292h21m-6-6 6 6-6 6" fill="none" stroke="#197457" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Compact: navigating to a child screen. -->
+  <rect x="264" y="139" width="214" height="339" rx="19" fill="#fff" stroke="#a7bcb0"/>
+  <use href="#back" x="281" y="162" color="#516861"/>
+  <text x="311" y="178" font-size="16" font-weight="600">单词详情</text>
+  <text x="284" y="248" font-size="42" class="serif">retain</text>
+  <use href="#play" x="427" y="227" color="#11684f"/>
+  <text x="285" y="285" font-size="18"><tspan class="muted" font-size="15">v.</tspan><tspan dx="7">保留、保持</tspan></text>
+  <path d="M284 310h173" class="line"/>
+  <text x="285" y="340" class="small muted">例句</text>
+  <text x="285" y="369" font-size="18" class="serif">Please retain your</text>
+  <text x="285" y="392" font-size="18" class="serif">receipt.</text>
+  <text x="285" y="421" font-size="15" class="muted">请保留收据。</text>
+  <path d="M484 292h21m-6-6 6 6-6 6" fill="none" stroke="#197457" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Expanded: same selection in a two-pane layout with rail. -->
+  <rect x="516" y="139" width="636" height="339" rx="19" fill="#fff" stroke="#a7bcb0"/>
+  <path d="M535 139h54v339h-54a19 19 0 0 1-19-19V158a19 19 0 0 1 19-19Z" fill="#eaf2ec"/>
+  <path d="M589 140v337m180-337v337" class="line"/>
+  <g color="#516861">
+    <use href="#today" x="542" y="177"/><text x="552" y="214" class="nav-text muted">今日</text>
+    <rect x="529" y="245" width="48" height="31" rx="16" fill="#c8e5d3"/>
+    <use href="#library" x="542" y="251" color="#11684f"/><text x="552" y="295" class="nav-text accent" font-weight="600">词库</text>
+    <use href="#progress" x="542" y="330"/><text x="552" y="367" class="nav-text muted">进度</text>
+  </g>
+  <text x="605" y="179" font-size="22" font-weight="600">词库</text>
+  <use href="#filter" x="604" y="193"/>
+  <use href="#word-rows" x="603" y="228"/>
+  <text x="794" y="178" font-size="16" font-weight="600">单词详情</text>
+  <text x="794" y="248" font-size="42" class="serif">retain</text>
+  <use href="#play" x="938" y="227" color="#11684f"/>
+  <text x="795" y="285" font-size="18"><tspan class="muted" font-size="15">v.</tspan><tspan dx="7">保留、保持</tspan></text>
+  <path d="M795 310h329" class="line"/>
+  <text x="795" y="340" class="small muted">例句</text>
+  <text x="795" y="369" font-size="20" class="serif">Please retain your receipt.</text>
+  <text x="795" y="402" font-size="15" class="muted">请保留收据。</text>
+
+  <text x="32" y="513" font-size="16" font-weight="600">点 retain</text>
+  <text x="32" y="538" class="muted" font-size="15">打开该词详情</text>
+  <text x="264" y="513" font-size="16" font-weight="600">展宽窗口 →</text>
+  <text x="264" y="538" class="muted" font-size="15">保留选中词，展开两栏</text>
+  <text x="516" y="513" font-size="16" font-weight="600">← 缩窄窗口</text>
+  <text x="516" y="538" class="muted" font-size="15">仍显示 retain 详情。按系统返回，回到「易错词」原滚动位置。</text>
+</svg>
