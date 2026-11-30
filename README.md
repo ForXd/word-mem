@@ -22,7 +22,17 @@
 | 医学与临床研究 | 医学文献 161、医学职场 135、临床试验 GCP 174、FDA 指南 218 |
 | 日语、法语、西班牙语 | 每种语言的 B1 收录 176 词、B2 收录 191 词，三语合计 1,101 条词与搭配 |
 
-医学词书按文献阅读、职场沟通、试验质量管理和监管文件阅读选编。三种语言的 B1、B2 词书按该层级常见任务选词。词条配中文释义，日语附假名读音。发音采用系统上对应语言的语音引擎。[英语考试词来源](app/src/main/lexicon/NOTICE.txt) · [医学词书来源](app/src/main/lexicon/specialist-NOTICE.txt) · [多语种分级说明](app/src/main/lexicon/languages-NOTICE.txt)
+医学词书按文献阅读、职场沟通、试验质量管理和监管文件阅读选编。三种语言的 B1、B2 词书按该层级常见任务选词。词条配中文释义，日语附假名读音。[英语考试词来源](app/src/main/lexicon/NOTICE.txt) · [医学词书来源](app/src/main/lexicon/specialist-NOTICE.txt) · [多语种分级说明](app/src/main/lexicon/languages-NOTICE.txt)
+
+### 单词发音
+
+点词卡或词条详情上的喇叭，优先播放与词条、口音匹配的 Wikimedia Commons 真人录音。英语默认美音，可在「更多 → 设置 → 发音」切换英音或美音。偏好会保存在本机，日语、法语和西班牙语继续使用各自的语言。
+
+部分录音随 APK 安装，其余在第一次播放时下载，缓存后可离线重听。没有匹配录音、离线且没有缓存或音频无法播放时，应用会请求手机系统朗读。设置里的「录音来源与署名」可以按词查看作者、原始文件及许可。
+
+1.4.0 可匹配 6,365 条真人录音，其中美音 5,285 条、英音 702 条、法语 207 条、西班牙语 136 条、日语 35 条。安装包内置 43 条，可以离线用 **schedule** 或 **convey** 试听两种英语口音。医学和 GCP 专业短语的录音较少，更常使用系统朗读。
+
+仓库内附[录音索引及逐条署名](app/src/main/assets/pronunciation/recordings.tsv)。维护词库时可运行 `python3 scripts/import_pronunciations.py --cache /tmp/wordfolio-pronunciation`，重新匹配 Wiktionary 词条和 Wikimedia Commons 文件。
 
 - 「今日」优先排列已到期且较容易忘记的词，每天最多加入 5 个新词。
 - 上下浏览可以完成整组练习。回看保留原有进度，未自评的词安排明日再见，原有记忆强度保持不变。
@@ -47,7 +57,7 @@
 
 ```sh
 ./gradlew :app:assembleRelease
-python3 scripts/prepare_release.py app/build/outputs/apk/release/app-release.apk 1.3.1 --out app/build/distribution
+python3 scripts/prepare_release.py app/build/outputs/apk/release/app-release.apk 1.4.0 --out app/build/distribution
 ```
 
-将生成的 APK 和 `update.json` 一起附到与版本对应的正式标签（如 `v1.3.1`）。应用先读取 Releases API，网络故障时可以使用最新 Release 的 `update.json` 获取同一安装包。更新流程参考了 [pocket-live](https://github.com/ForXd/pocket-live)。
+将生成的 APK 和 `update.json` 一起附到与版本对应的正式标签（如 `v1.4.0`）。应用先读取 Releases API，网络故障时可以使用最新 Release 的 `update.json` 获取同一安装包。更新流程参考了 [pocket-live](https://github.com/ForXd/pocket-live)。

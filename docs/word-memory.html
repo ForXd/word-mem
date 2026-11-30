@@ -804,6 +804,14 @@ html[data-detail-motion=return]::view-transition-group(*){animation-duration:240
 .settings-license summary{cursor:pointer;min-height:48px;align-content:center;font:550 .875rem/1.45 var(--md-type);color:var(--ui-brand)}
 .settings-credits{max-height:44vh;overflow:auto;overscroll-behavior:contain;padding:12px;border:1px solid var(--ui-line);border-radius:12px}
 .settings-license pre{font:400 .82rem/1.55 var(--md-type);white-space:pre-wrap;overflow-wrap:anywhere}
+.accent-options{margin:0;padding:0;border:0;min-inline-size:0}
+.accent-options legend{padding:0;font:600 1.06rem/1.45 var(--md-type)}
+.accent-options label{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding-inline-end:24px;cursor:pointer}
+.accent-options input{inline-size:18px;block-size:18px;margin:0;accent-color:var(--ui-brand);color-scheme:light dark}
+.accent-options input:checked+span{font-weight:650;color:var(--ui-brand)}
+.recording-search{display:flex;align-items:center;gap:8px}
+.recording-search .searchbox{flex:1;min-width:0}
+.recording-results article{margin-top:12px;padding-top:10px;border-top:1px solid var(--ui-line);overflow-wrap:anywhere}
 
 /* Page the deck on vertical swipes; extended definitions retain native scrolling. */
 .m3-study{position:relative;z-index:1;background:var(--md-surface)}
@@ -1824,9 +1832,52 @@ function selectProgressDay(button) {
 document.addEventListener('toggle',event=>{
   const details=event.target;
   if(!details.open || !details.matches('.settings-license'))return;
+  if(details.id==='recording-attribution'){
+    const input=details.querySelector('input');
+    if(!input.value && lastSpokenWord)input.value=lastSpokenWord;
+    if(input.value)showRecordingCredits(details,input.value);
+    return;
+  }
   const list=details.querySelector('.settings-credits');
   if(list && !list.textContent)list.textContent=window.WordfolioAndroid.sentenceCredits() || '本版本无双语例句署名。';
 },true);
+let englishAccent=readEnglishAccent(), speakingCard=null, lastSpokenWord='';
+function readEnglishAccent(){
+  try{return localStorage.getItem('wordfolio-english-accent')==='en-GB'?'en-GB':'en-US'}
+  catch{return 'en-US'}
+}
+function setEnglishAccent(tag){
+  if((tag!=='en-GB' && tag!=='en-US') || tag===englishAccent)return;
+  stopSpeech();
+  englishAccent=tag;
+  try{localStorage.setItem('wordfolio-english-accent',tag)}
+  catch{notify('本次口音已切换，设备未能保存偏好。')}
+}
+function pronunciationSettings(native){
+  const option=(tag,label)=>'<label><input type="radio" name="english-accent" value="'+tag+'"'+(tag===englishAccent?' checked':'')+'><span>'+label+'</span></label>';
+  const credits=native && typeof native.recordingCredits==='function'
+    ? '<details id="recording-attribution" class="settings-license"><summary>录音来源与署名</summary>'+
+      '<form class="recording-search"><label class="searchbox">'+icon('search',true)+'<input type="search" required maxlength="120" autocomplete="off" enterkeyhint="search" aria-label="查询录音署名的词" placeholder="输入要查询的词"></label><button class="ui-btn ui-outline" type="submit">查询</button></form>'+
+      '<div class="recording-results" aria-live="polite"></div></details>' : '';
+  return '<section class="settings-block"><h2>发音</h2><div class="settings-panel">'+
+    '<fieldset class="accent-options"><legend>英语朗读口音</legend>'+option('en-GB','英音')+option('en-US','美音')+'</fieldset>'+
+    '<p>'+(native?'优先播放所选口音的词典录音，缺少录音或无法播放时使用系统朗读。':'浏览器预览使用系统朗读。Android 版优先播放词典录音。')+
+    '卡片音标沿用词库标注。</p>'+credits+'</div></section>';
+}
+function showRecordingCredits(details,term){
+  const word=term.trim(), results=details.querySelector('.recording-results');
+  if(!word){results.textContent='';return}
+  const rows=[];
+  for(const [tag,label] of [['en-GB','英音'],['en-US','美音'],['ja-JP','日语'],['fr-FR','法语'],['es-ES','西班牙语']]){
+    const entry=window.WordfolioAndroid.recordingCredits(word,tag);
+    if(!entry)continue;
+    const credit=JSON.parse(entry);
+    const link=(kind,title)=>'<button type="button" class="ui-btn ui-text" data-recording-credit="'+kind+'" data-recording-lang="'+tag+'" data-recording-word="'+esc(credit.word)+'">'+esc(title)+icon('diag',true)+'</button>';
+    rows.push('<article><strong>'+esc(credit.word)+' · '+label+'</strong><p>'+esc(credit.author)+'</p>'+link('source','录音原页')+link('license',credit.license)+'</article>');
+  }
+  if(rows.length)results.innerHTML=rows.join('');
+  else results.textContent='未收录「'+word+'」的真人录音。';
+}
 function settingsPage() {
   const native=window.WordfolioAndroid;
   const version=/*wordfolio-native:version*/ '';
@@ -1842,6 +1893,7 @@ function settingsPage() {
     : '<a class="ui-btn ui-filled settings-action" href="https://github.com/ForXd/word-mem/releases/latest" target="_blank" rel="noopener">查看 Android 发布版本'+icon('diag',true)+'</a>';
   return '<div class="page settings-page"><header class="settings-header"><h1>设置</h1></header>'+
     '<section class="settings-block"><h2>学习</h2><div class="settings-panel settings-row"><div><h3>当前词书</h3><p>切换学习词书</p></div>'+bookSwitchButton()+'</div></section>'+
+    pronunciationSettings(native)+
     '<section class="settings-block"><h2>应用更新</h2><div class="settings-panel"><div class="settings-info"><span class="settings-mark" aria-hidden="true">'+brandIcon+'</span><div><h3>词序 Wordfolio</h3><p>'+versionText+'</p></div></div>'+
     (native?'<p>每 24 小时最多在后台检查一次更新。</p>':'')+updateAction+license+credits+'</div></section></div>';
 }
@@ -2429,13 +2481,38 @@ function drawDetail(){dialog.dataset.kind='word';const c=byId(chosen.id),fresh=c
  '<p class="sheet-copy">'+(fresh?(c.dueDay===null?'新词在首次练习后排期。':'已浏览，安排在 '+dateText(c.dueDay)+' 复习。自评后生成回忆率预测。'):'距上次练习 '+(today()-c.lastDay)+' 天，今天的预计回忆率为 '+probability(c)+'。')+'</p><div class="section-head"><h3 class="subhead">复习后会怎样？</h3></div><div class="sheet-switch" role="group" aria-label="预览评分后的复习安排">'+[['current','当前'],['again','没记住'],['good','记住了']].map(([k,t])=>'<button class="ui-btn ui-segment chip '+(scenario===k?'on':'')+'" aria-pressed="'+(scenario===k)+'" data-scenario="'+k+'">'+t+'</button>').join('')+'</div>'+
  '<div class="fc-result">'+initial.html+'</div><span class="fc-announcement folio-sr" role="status" aria-atomic="true">'+initial.spoken+'</span><p class="sheet-copy">切换结果可预览排期，实际评分在练习时记录。</p>';
 }
+function stopSpeech(){
+ if(!speakingCard)return;
+ speakingCard=null;
+ if(window.WordfolioAndroid)window.WordfolioAndroid.stopSpeech?.();
+ else window.speechSynthesis?.cancel();
+}
+function stopHiddenSpeech(){
+ if(!speakingCard)return;
+ const surface=dialog.open?dialog:main;
+ if(speakingCard.route!==pageRoute() || !Array.from(surface.querySelectorAll('[data-sound]')).some(button=>button.dataset.sound===speakingCard.id))stopSpeech();
+}
+// The same word may be redrawn when its definition is revealed or its curve changes.
+const speechObserver=new MutationObserver(stopHiddenSpeech);
+speechObserver.observe(main,{childList:true,subtree:true});
+speechObserver.observe(dialog,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
 function speak(id) {
- const card=byId(id), lang=card.lang||'en-US';
+ const card=byId(id);
+ if(!card)return;
+ const lang=!card.lang || /^en(?:-|$)/i.test(card.lang)?englishAccent:card.lang;
+ lastSpokenWord=card.word;
+ const request={id,route:pageRoute()};
+ speakingCard=request;
  if(window.WordfolioAndroid){window.WordfolioAndroid.speak(card.word,lang);return}
- if(!('speechSynthesis' in window)){notify('当前设备暂不支持朗读。');return}
+ if(!('speechSynthesis' in window)){speakingCard=null;notify('当前设备暂不支持朗读。');return}
  const voice=new SpeechSynthesisUtterance(card.word);
  voice.lang=lang;
- voice.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')notify('当前设备无法朗读该语言。')};
+ voice.onend=()=>{if(speakingCard===request)speakingCard=null};
+ voice.onerror=e=>{
+   if(speakingCard!==request)return;
+   speakingCard=null;
+   if(e.error!=='interrupted'&&e.error!=='canceled')notify('当前设备无法朗读该语言。');
+ };
  speechSynthesis.cancel();speechSynthesis.speak(voice);
 }
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -2600,7 +2677,7 @@ for (const name of ['pointercancel','lostpointercapture']) document.addEventList
   ignoreDragClick=true;
 });
 window.addEventListener('blur',()=>endCardDrag());
-document.addEventListener('visibilitychange',()=>{if(document.hidden)endCardDrag()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){endCardDrag();stopSpeech()}});
 document.addEventListener('click',event=>{
   if (ignoreDragClick && event.detail>0) {
     ignoreDragClick=false;
@@ -2609,7 +2686,15 @@ document.addEventListener('click',event=>{
   }
 },true);
 
-document.addEventListener('input',e=>{if(e.target.hasAttribute('data-placement-search')){placementSearch=e.target.value;placementPageIndex=0;$('#placement-results').innerHTML=placementRows();return}if(e.target.matches('.searchbox input')){search=e.target.value;libraryPageNumber=1;$('#words').innerHTML=libraryRows();libraryFilterChanged()}});
+document.addEventListener('input',e=>{if(e.target.hasAttribute('data-placement-search')){placementSearch=e.target.value;placementPageIndex=0;$('#placement-results').innerHTML=placementRows();return}if(e.target.matches('.toolbar .searchbox input')){search=e.target.value;libraryPageNumber=1;$('#words').innerHTML=libraryRows();libraryFilterChanged()}});
+document.addEventListener('change',event=>{
+  if(event.target.matches('input[name=english-accent]'))setEnglishAccent(event.target.value);
+});
+document.addEventListener('submit',event=>{
+  if(!event.target.matches('.recording-search'))return;
+  event.preventDefault();
+  showRecordingCredits(event.target.closest('details'),event.target.querySelector('input').value);
+});
 document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(!b){if(e.target.closest('[data-folio-toggle]') && !window.getSelection()?.toString())toggleDefinition();return}
  if(b.dataset.act==='placement-back'){if(history.state?.appFrom)history.back();else goto('today',true);return}
@@ -2626,6 +2711,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(b.dataset.placementFilter){placementFilter=b.dataset.placementFilter;placementPageIndex=0;render();main.querySelector('[data-placement-filter="'+placementFilter+'"]').focus({preventScroll:true});return}
  if(b.dataset.placementPage){placementPageIndex+=Number(b.dataset.placementPage);$('#placement-results').innerHTML=placementRows();$('#placement-results .word-row')?.focus();return}
  if(b.dataset.act==='check-updates'){window.WordfolioAndroid?.checkForUpdates();return}
+ if(b.dataset.recordingCredit){window.WordfolioAndroid?.openRecordingCredit(b.dataset.recordingWord,b.dataset.recordingLang,b.dataset.recordingCredit);return}
  if(b.dataset.act==='books')return showBookPicker();
  if(b.dataset.book&&Object.hasOwn(BOOKS,b.dataset.book)){
    pendingBookChange=b.dataset.book;closeDetail();return;

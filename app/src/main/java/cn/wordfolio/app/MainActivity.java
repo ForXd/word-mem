@@ -29,12 +29,16 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.ByteArrayInputStream;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -46,17 +50,21 @@ public class MainActivity extends Activity {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private WebView web;
     private ReleaseUpdater updater;
+    private DictionaryAudio recordings;
+    private boolean resumed;
     private TextToSpeech speech;
     private boolean speechReady;
     private String pendingWord;
     private Locale pendingLocale = Locale.US;
     private Locale activeVoiceLocale;
+    private final Set<Locale> reportedAccents = new HashSet<>();
     private OnBackInvokedCallback backCallback;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
         updater = new ReleaseUpdater(this);
+        recordings = new DictionaryAudio(this, mainHandler);
         configureWindow();
         configureWeb();
         Bundle webState = state != null ? state.getBundle(WEB_STATE) : null;
@@ -194,12 +202,51 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void speak(String word, String languageTag) {
             if (word == null || word.trim().isEmpty() || word.length() > 120) return;
-            Locale locale;
-            if ("ja-JP".equals(languageTag)) locale = Locale.JAPAN;
-            else if ("fr-FR".equals(languageTag)) locale = Locale.FRANCE;
-            else if ("es-ES".equals(languageTag)) locale = Locale.forLanguageTag("es-ES");
-            else locale = Locale.US;
-            postLocalAction(() -> requestSpeech(word.trim(), locale));
+            Locale locale = speechLocale(languageTag);
+            if (locale == null) return;
+            postLocalAction(() -> {
+                if (!resumed) return;
+                stopSystemSpeech();
+                recordings.play(word.trim(), locale.toLanguageTag(), () -> requestSpeech(word.trim(), locale));
+            });
+        }
+
+        @JavascriptInterface public void stopSpeech() {
+            postLocalAction(() -> { recordings.stop(); stopSystemSpeech(); });
+        }
+
+        @JavascriptInterface public String recordingCredits(String word, String tag) {
+            RecordingIndex.Entry entry = creditEntry(word, tag);
+            if (entry == null) return "";
+            try {
+                return new JSONObject().put("word", entry.word).put("languageTag", entry.languageTag)
+                        .put("filename", entry.filename).put("author", entry.author).put("license", entry.license)
+                        .put("licenseUrl", entry.licenseUrl).put("sourceUrl", entry.sourceUri().toASCIIString()).toString();
+            } catch (JSONException invalidCredit) { return ""; }
+        }
+
+        @JavascriptInterface public void openRecordingCredit(String word, String tag, String kind) {
+            RecordingIndex.Entry entry = creditEntry(word, tag);
+            if (entry == null) return;
+            Uri uri;
+            if ("source".equals(kind)) uri = Uri.parse(entry.sourceUri().toASCIIString());
+            else if ("license".equals(kind)) uri = Uri.parse(entry.licenseUrl);
+            else return;
+            if (!"https".equals(uri.getScheme()) || uri.getUserInfo() != null || uri.getPort() != -1
+                    || !("creativecommons.org".equals(uri.getHost()) || "commons.wikimedia.org".equals(uri.getHost()))) return;
+            postLocalAction(() -> {
+                try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); }
+                catch (android.content.ActivityNotFoundException unavailable) {
+                    Toast.makeText(MainActivity.this, "未找到可打开来源链接的浏览器。", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        private RecordingIndex.Entry creditEntry(String word, String tag) {
+            if (word == null || word.trim().isEmpty() || word.length() > 120) return null;
+            if (speechLocale(tag) == null && !("es".equals(tag) || "ja".equals(tag) || "fr".equals(tag))) return null;
+            try { return recordings.find(word, tag); }
+            catch (IOException unavailable) { return null; }
         }
 
         private void postLocalAction(Runnable action) {
@@ -208,6 +255,20 @@ public class MainActivity extends Activity {
                         && isLocalPage(Uri.parse(web.getUrl()))) action.run();
             });
         }
+    }
+
+    private static Locale speechLocale(String tag) {
+        if ("en-US".equals(tag)) return Locale.US;
+        if ("en-GB".equals(tag)) return Locale.UK;
+        if ("ja-JP".equals(tag)) return Locale.JAPAN;
+        if ("fr-FR".equals(tag)) return Locale.FRANCE;
+        if ("es-ES".equals(tag)) return Locale.forLanguageTag("es-ES");
+        return null;
+    }
+
+    private void stopSystemSpeech() {
+        pendingWord = null;
+        if (speechReady) speech.stop();
     }
 
     private void requestSpeech(String word, Locale locale) {
@@ -227,8 +288,9 @@ public class MainActivity extends Activity {
         if (speechReady) {
             playPendingWord();
         } else {
+            boolean requested = pendingWord != null;
             releaseSpeech();
-            showSpeechUnavailable();
+            if (requested) showSpeechUnavailable();
         }
     }
 
@@ -237,21 +299,31 @@ public class MainActivity extends Activity {
         String word = pendingWord;
         pendingWord = null;
         if (!pendingLocale.equals(activeVoiceLocale)) {
-            if (speech.setLanguage(pendingLocale) < TextToSpeech.LANG_AVAILABLE) {
+            boolean available = speech.setLanguage(pendingLocale) >= TextToSpeech.LANG_AVAILABLE;
+            Set<Voice> voices = speech.getVoices();
+            Voice choice = null;
+            boolean english = "en".equals(pendingLocale.getLanguage());
+            if (voices != null) for (Voice voice : voices) {
+                if (!pendingLocale.getLanguage().equals(voice.getLocale().getLanguage()) || voice.isNetworkConnectionRequired()) continue;
+                if (voice.getFeatures() != null && voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
+                boolean region = pendingLocale.getCountry().equals(voice.getLocale().getCountry());
+                if (choice == null) { choice = voice; continue; }
+                boolean previousRegion = pendingLocale.getCountry().equals(choice.getLocale().getCountry());
+                if (region != previousRegion ? region : voice.getQuality() > choice.getQuality()) choice = voice;
+            }
+            if (choice != null && speech.setVoice(choice) == TextToSpeech.SUCCESS) available = true;
+            if (!available && english) available = speech.setLanguage(Locale.ENGLISH) >= TextToSpeech.LANG_AVAILABLE;
+            Voice selected = speech.getVoice();
+            if (!available || (selected != null && !pendingLocale.getLanguage().equals(selected.getLocale().getLanguage()))) {
                 activeVoiceLocale = null;
                 showSpeechUnavailable();
                 return;
             }
-            // Prefer a locally installed voice in the learner's selected language.
-            Set<Voice> voices = speech.getVoices();
-            Voice choice = null;
-            if (voices != null) for (Voice voice : voices) {
-                if (!pendingLocale.getLanguage().equals(voice.getLocale().getLanguage()) || voice.isNetworkConnectionRequired()) continue;
-                if (voice.getFeatures() != null && voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
-                if (choice == null) choice = voice;
-                if (pendingLocale.equals(voice.getLocale())) {choice = voice; break;}
+            if (english && selected != null && !pendingLocale.getCountry().equals(selected.getLocale().getCountry())
+                    && reportedAccents.add(pendingLocale)) {
+                String requested = Locale.UK.equals(pendingLocale) ? "英式" : "美式";
+                Toast.makeText(this, "系统当前未使用" + requested + "语音，已使用设备可用的英语朗读。", Toast.LENGTH_SHORT).show();
             }
-            if (choice != null) speech.setVoice(choice);
             activeVoiceLocale = pendingLocale;
         }
         if (speech.speak(word, TextToSpeech.QUEUE_FLUSH, null, "word:" + word) == TextToSpeech.ERROR)
@@ -272,13 +344,15 @@ public class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        resumed = true;
         web.onResume();
         updater.onResume();
     }
 
     @Override protected void onPause() {
-        pendingWord = null;
-        if (speechReady) speech.stop();
+        resumed = false;
+        recordings.stop();
+        stopSystemSpeech();
         web.onPause();
         super.onPause();
     }
@@ -294,6 +368,7 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33 && backCallback != null)
             getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
         updater.close();
+        recordings.close();
         releaseSpeech();
         mainHandler.removeCallbacksAndMessages(null);
         web.removeJavascriptInterface("WordfolioAndroid");
