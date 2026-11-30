@@ -456,14 +456,10 @@ svg.fc-graph{width:100%;height:120px;max-height:none;display:block;overflow:visi
 .m3-study .folio-surface{
   position:relative;overflow:hidden;display:flex;flex-direction:column;
   min-height:clamp(220px,36dvh,300px);padding:16px clamp(18px,5.5cqw,32px) 29px;
-  background:linear-gradient(117deg,var(--folio-deep,#39296a) 8%,var(--folio-mid,#50417e) 100%);
+  background:var(--study-pattern,none) right center / 75% 100% no-repeat,
+    linear-gradient(117deg,var(--folio-deep,#39296a) 8%,var(--folio-mid,#50417e) 100%);
   color:#fff;
 }
-.m3-study .folio-art{
-  position:absolute;pointer-events:none;inset:0 0 0 25%;z-index:0;
-  color:var(--folio-foil,#c5b2e9);mask-image:linear-gradient(90deg,transparent 0%,#000 53%);
-}
-.m3-study .folio-art svg{display:block;position:absolute;inset:0;width:100%;height:100%;color:inherit}
 .m3-study .folio-surface>:is(.folio-meta,.folio-word-block){position:relative;z-index:1}
 .m3-study .folio-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .m3-study .folio-meta .review-stage{
@@ -811,11 +807,25 @@ html[data-detail-motion=return]::view-transition-group(*){animation-duration:240
 
 /* Page the deck on vertical swipes; extended definitions retain native scrolling. */
 .m3-study{position:relative;z-index:1;background:var(--md-surface)}
-.m3-study .folio-card[data-folio-swipe],.m3-study .folio-surface{touch-action:pinch-zoom}
+.m3-study .review-scroll:not([data-long-card]),.m3-study .folio-card[data-folio-swipe],.m3-study .folio-surface{touch-action:pinch-zoom}
 .m3-study .review-scroll[data-long-card] .folio-card[data-folio-swipe]{touch-action:pan-y pinch-zoom}
 .folio-page-hint{display:none;position:absolute;z-index:3;left:50%;top:18%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;background:var(--md-surface);color:var(--md-on-surface);border-radius:999px;padding:8px 14px;font:600 .83rem/1.4 var(--md-type)}
 [data-vertical=next] [data-step=next],[data-vertical=previous] [data-step=previous]{display:block}
 .study-paging{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.m3-study{grid-template-columns:minmax(0,1fr)}
+.review-top-inner .study-book-heading{margin:0;min-width:0;flex:1}
+#wordfolio .study-book{min-height:48px;width:max-content;max-width:100%;padding:8px 12px;gap:8px;white-space:normal;text-align:start;color:var(--md-on-secondary-container)}
+#wordfolio .study-book span{line-height:1.25}
+#wordfolio .study-book .ic{flex:none}
+.review-top-inner .study-more{flex:none;width:48px;height:48px}
+.review-top-inner .review-count{flex:none;white-space:nowrap}
+.study-tools{display:grid;gap:2px}
+#wordfolio .study-tool{justify-content:flex-start;gap:16px;width:100%;min-height:56px;text-align:start;color:var(--md-on-surface)}
+.study-tool span{flex:1}
+.study-rest{align-self:center;justify-self:center;text-align:center;margin:auto;max-width:36rem;padding:24px;color:var(--md-on-surface)}
+.study-rest-icon{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--md-secondary-container);color:var(--md-primary)}
+.study-rest h2{font-size:1.5rem;margin:18px 0 4px}
+.study-rest p{margin:0 0 24px;color:var(--md-on-surface-variant)}
 .study-paging .review-primary{width:auto;min-width:min(8rem,100%);margin:0;flex:1}
 .study-paging button:disabled{opacity:.4;cursor:default}
 .study-gesture-note{justify-content:center;text-align:center}
@@ -836,7 +846,8 @@ html[data-detail-motion=return]::view-transition-group(*){animation-duration:240
 .placement-panel h2,.placement-section h2{margin:0 0 10px;font:600 1.15rem/1.35 var(--md-type)}
 .placement-panel h2 small{font-size:.875rem;color:var(--md-on-surface-variant)}
 .placement-panel progress{width:100%;height:.6rem;accent-color:var(--md-primary)}
-.placement-panel .ui-filled,.placement-next{margin-top:12px}
+.placement-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.placement-next{margin-top:12px}
 #wordfolio .placement-entry.ui-btn,#wordfolio .placement-mode.ui-btn{color:var(--md-on-surface);white-space:normal;justify-content:space-between;text-align:start;gap:12px;width:100%;border-radius:16px;padding:12px 16px}
 .placement-entry>span,.placement-mode>span{flex:1;display:grid;line-height:1.4}
 .placement-entry small,.placement-mode small{font-weight:400}
@@ -973,8 +984,9 @@ const $ = selector => document.querySelector(selector);
 const storageKey = 'wordfolio-study-v2';
 const today = () => Memory.dayKey();
 const entryRoutes = ['today','library','progress','settings','study','summary','placement','placement-test'];
-const navLabels = {today:'今日学习',library:'我的词库',progress:'学习进度',settings:'设置'};
+const navLabels = {study:'学习',library:'我的词库',progress:'学习进度',settings:'设置'};
 const paths = {
+ more:'<circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/>',
  settings:'<path d="m9.6 3-.5 2a8 8 0 0 0-1.8 1L5.4 5.4 3 9.5l1.6 1.4a9 9 0 0 0 0 2.2L3 14.5l2.4 4.1 1.9-.6a8 8 0 0 0 1.8 1l.5 2h4.8l.5-2a8 8 0 0 0 1.8-1l1.9.6 2.4-4.1-1.6-1.4a9 9 0 0 0 0-2.2L21 9.5l-2.4-4.1-1.9.6a8 8 0 0 0-1.8-1l-.5-2z"/><circle cx="12" cy="12" r="3"/>',
  update:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
  expand:'<path d="m7 10 5 5 5-5"/>',
@@ -1083,9 +1095,19 @@ function resumeBookSession(){
  delete s.placementPausedAt;
  const assessed=new Set(otherEvents.map(event=>event.id));
  const state=placementState();
- const outside=id=>state.weakOnly && !isWeak(state,id);
+ const outside=id=>state.weakOnly ? !isWeak(state,id) : state.recommended && placedRating(state,id)==='known';
  const remove=new Set(s.items.filter(item=>assessed.has(item.id) || outside(item.id)).map(item=>item.id));
- if(state.weakOnly && s.trail?.some(item=>outside(item.id))){s.trail=s.trail.filter(item=>!outside(item.id));s.lookback=0}
+ // A newly opened book may have parked an entire untouched group. Count work done
+ // elsewhere before serving its unseen cards; keep words already in first recall.
+ if(!s.extraNew && otherEvents.some(e=>e.kind==='first' && e.day===today())){
+  const used=new Set(data.events.filter(e=>e.kind==='first' && e.day===today()).map(e=>e.id)).size;
+  let remaining=5-used-s.items.filter(item=>item.kind==='first' && !remove.has(item.id)).length;
+  for(const item of s.items){
+   if(item.kind!=='new' || remove.has(item.id))continue;
+   if(remaining>0)remaining--;else remove.add(item.id);
+  }
+ }
+ if((state.weakOnly || state.recommended) && s.trail?.some(item=>outside(item.id))){s.trail=s.trail.filter(item=>!outside(item.id));s.lookback=0}
 
  if(remove.size){
   const original=s.items[0];
@@ -1125,29 +1147,42 @@ function probability(c){const r=Memory.recall(c,today());return r===null?(c.dueD
 function gapText(n){return n===0?'今天':n===1?'明天':n+' 天后'}
 function dateText(d=today(),full=false){const dt=new Date(d*86400000);return new Intl.DateTimeFormat('zh-CN',{timeZone:'UTC',month:'long',day:'numeric',...(full?{weekday:'long'}:{})}).format(dt)}
 function when(d){if(d===null)return '尚未学习';const diff=d-today();return diff<0?'已到期':gapText(diff)}
-function navItem(key,active,compact){let label=navLabels[key];if(compact)label={today:'今日',library:'词库',progress:'进度',settings:'设置'}[key];return '<button type="button" class="nav-item '+(active===key?'on':'')+'" '+(active===key?'aria-current="page"':'')+' data-go="'+key+'"><span class="glyph">'+icon(key)+'</span><span>'+label+'</span></button>'}
+function navItem(key,active,compact){let label=navLabels[key];if(compact)label={study:'学习',library:'词库',progress:'进度',settings:'设置'}[key];return '<button type="button" class="nav-item '+(active===key?'on':'')+'" '+(active===key?'aria-current="page"':'')+' data-go="'+key+'"><span class="glyph">'+icon(key==='study'?'layers':key)+'</span><span>'+label+'</span></button>'}
 function frame(route){
- const active=route.startsWith('placement')?(history.state?.appFrom==='library'?'library':'today'):route==='study'||route==='summary'?'today':route;
+ const active=route.startsWith('placement')?(history.state?.appFrom==='library'?'library':'study'):['today','summary'].includes(route)?'study':route;
  document.body.dataset.page=route;
  document.body.classList.toggle('in-study',route==='study'||route==='summary');
  $('#rail').innerHTML=brand()+'<nav class="rail-nav" aria-label="主导航">'+Object.keys(navLabels).map(k=>navItem(k,active,true)).join('')+'</nav>';
  $('#dock').innerHTML=Object.keys(navLabels).map(k=>navItem(k,active,true)).join('');
 }
 function mast(title){const date='<span class="date">'+icon('today',true)+dateText(today(),true)+'</span>';return '<div class="top-mobile">'+brand()+date+'</div><header class="mast"><h1>'+title+'</h1>'+date+'</header>'}
+// Track the root card page so returning to study discards the entire auxiliary stack.
+function navigationDepth(pushing=false) {
+ const current=history.state?.studyDepth;
+ return Number.isInteger(current) ? current+(pushing?1:0) : null;
+}
+let returningToStudy=false;
 function goto(route,replace=false){
  if(!entryRoutes.includes(route))return;
  stopDetailMotion();displayedDetail=null;
  if(dialog.open)dialog.close();
- const previous=pageRoute();
- if(previous!==route){
+ const previous=pageRoute(), depth=navigationDepth();
+ if(route==='study' && (previous!=='study' || depth>0)){
+   if(depth>0){if(!returningToStudy){returningToStudy=true;history.go(-depth)}return}
+   history.replaceState({studyDepth:0},'','#study');
+ }else if(previous!==route){
    const from=replace?history.state?.appFrom:previous;
-   history[replace?'replaceState':'pushState']({appFrom:from},'', '#'+route);
+   history[replace?'replaceState':'pushState']({appFrom:from,studyDepth:navigationDepth(!replace)},'', '#'+route);
  }
  render(true);
 }
-function leaveStudy(){
- if(history.state?.appFrom){history.back();return}
- goto('today',true);
+function showStudyMenu(fromHistory=false){
+ if(!fromHistory)history.pushState({appFrom:'study',studyDepth:navigationDepth(true),wordfolioMenu:true},'',location.href);
+ dialog.dataset.kind='tools';
+ const items=[['library','library','词库'],['placement','search','词汇摸底'],['today','today','今日计划'],['progress','progress','学习进度'],['settings','settings','设置']];
+ $('#sheet-body').innerHTML='<header class="m3-sheet-title"><h2 id="sheet-title">更多</h2><button type="button" class="ui-btn ui-icon iconbtn" data-act="close" aria-label="关闭更多">'+icon('close')+'</button></header><div class="study-tools">'+items.map(([route,glyph,label])=>'<button type="button" class="ui-btn ui-text study-tool" data-tool="'+route+'">'+icon(glyph)+'<span>'+label+'</span>'+icon('right',true)+'</button>').join('')+'</div>';
+ if(!dialog.open)dialog.showModal();
+ dialog.querySelector('[data-tool]')?.focus({preventScroll:true});
 }
 let pendingBookChange=null;
 function bookSwitchButton(extra='library-switch'){
@@ -1156,7 +1191,7 @@ function bookSwitchButton(extra='library-switch'){
 function libraryAppBar(title='我的词库'){return '<header class="library-appbar"><h1>'+esc(title)+'</h1>'+bookSwitchButton()+'</header>'}
 function showBookPicker(fromHistory=false){
  stopDetailMotion();displayedDetail=null;
- if(!fromHistory)history.pushState({...history.state,wordfolioBookPicker:true},'',location.href);
+ if(!fromHistory)history.pushState({...history.state,studyDepth:navigationDepth(true),wordfolioBookPicker:true},'',location.href);
  dialog.dataset.kind='books';
  const totals=new Map();
  for(const card of data.cards)for(const key of card.books)totals.set(key,(totals.get(key)||0)+1);
@@ -1176,9 +1211,13 @@ function showBookPicker(fromHistory=false){
  if(current && current.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom)current.scrollIntoView({block:'center'});
 }
 
-function pageRoute(){const key=location.hash.slice(1);return entryRoutes.includes(key)?key:'today'}
+function pageRoute(){const key=location.hash.slice(1);return entryRoutes.includes(key)?key:'study'}
 window.addEventListener('popstate',event=>{
   returningDetail=false;
+  if(returningToStudy){
+    returningToStudy=false;displayedDetail=null;
+    history.replaceState({studyDepth:0},'','#study');render(true);return;
+  }
   const previous=displayedDetail;
   const outgoing=previous && detailSurface();
   const next=event.state?.wordfolioDetail;
@@ -1202,12 +1241,13 @@ window.addEventListener('popstate',event=>{
   if(pendingBookChange){
     const key=pendingBookChange;pendingBookChange=null;
     if(setActiveBook(key)){
-      history.replaceState(null,'',location.href);render();
+      history.replaceState({appFrom:event.state?.appFrom,studyDepth:navigationDepth()},'',location.href);render();
       main.querySelector('[data-act="books"]')?.focus({preventScroll:true});
       return;
     }
   }
   if(event.state?.wordfolioBookPicker){showBookPicker(true);return}
+  if(event.state?.wordfolioMenu){showStudyMenu(true);return}
   if(!samePage)render(true);
   if(pageRoute()==='library'){
     const saved=event.state?.libraryContext;
@@ -1221,7 +1261,7 @@ window.addEventListener('popstate',event=>{
 });
 function closeDetail(){
   if(returningDetail)return;
-  if(history.state?.wordfolioDetail||history.state?.wordfolioBookPicker){
+  if(history.state?.wordfolioDetail||history.state?.wordfolioBookPicker||history.state?.wordfolioMenu){
     returningDetail=true;history.back();
   }else if(dialog.open)dialog.close();
 }
@@ -1232,14 +1272,15 @@ document.addEventListener('keydown',event=>{
   }
 });
 dialog.addEventListener('cancel',event=>{event.preventDefault();closeDetail()});
-function render(moveFocus=false){endCardDrag(false);let r=pageRoute();if(r==='study'&&!data.session||r==='summary'&&!scopedResults().length){r='today';history.replaceState(null,'','#today')}
+function render(moveFocus=false){endCardDrag(false);let r=pageRoute();if(r==='summary'&&!scopedResults().length){r='study';history.replaceState({studyDepth:navigationDepth()},'','#study')}
+ if(r==='study'){restoreLegacyPlacementScope();ensureStudySession()}
  if(r==='placement-test' && !byId(placementState().prompt?.id)){r='placement';history.replaceState(history.state,'','#placement')}
  const roots=Object.keys(navLabels);
  const changesTab=roots.includes(renderedRoute) && roots.includes(r) && r!==renderedRoute;
  const oldPill=changesTab?document.querySelector((matchMedia('(min-width:600px)').matches?'#rail':'#dock')+' .on .glyph')?.getBoundingClientRect():null;
  const direction=roots.indexOf(r)-roots.indexOf(renderedRoute);
  renderedRoute=r;frame(r);const views={today:home,library:libraryPage,progress:progressPage,settings:settingsPage,study:studyPage,summary:summaryPage,placement:placementPage,'placement-test':placementTestPage};
- main.innerHTML=views[r]();document.title='词序 Wordfolio · '+(navLabels[r]||({study:'本组练习',summary:'本组小结',placement:'词汇摸底','placement-test':'逐词摸底'}[r]));
+ main.innerHTML=views[r]();document.title='词序 Wordfolio · '+(navLabels[r]||({today:'今日计划',summary:'本组小结',placement:'词汇摸底','placement-test':'逐词摸底'}[r]));
  if(r==='library')updateLibraryDetail();
  watchStudyScroll(r);
  if(changesTab){
@@ -1487,8 +1528,7 @@ function folioSeed(card) {
   return hash >>> 0;
 }
 function cardTone(card) { return folioInks[folioSeed(card) % folioInks.length]; }
-function cardArt(card) {
-  if (folioArtCache.has(card.word)) return folioArtCache.get(card.word);
+function coverContours(card) {
   // Closed offset contours give each word a reproducible engraved cover.
   const seed = folioSeed(card);
   const phase = ((seed >>> 9) % 48) / 16;
@@ -1503,12 +1543,40 @@ function cardArt(card) {
       const y = 61 + ring * .22 + Math.sin(t) * radius * .89;
       points.push(x.toFixed(1) + ' ' + y.toFixed(1));
     }
-    paths.push('<path d="M'+points.join('L')+'Z" stroke-width="'+(ring % 4 === 0 ? '.72' : '.43')+'"/>');
+    paths.push({d:'M'+points.join('L')+'Z', width:ring % 4 === 0 ? .72 : .43});
   }
+  return paths;
+}
+function cardArt(card) {
+  if (folioArtCache.has(card.word)) return folioArtCache.get(card.word);
+  const paths=coverContours(card).map(path=>'<path d="'+path.d+'" stroke-width="'+path.width+'"/>');
   const art = '<svg viewBox="0 0 160 134" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" opacity=".74" aria-hidden="true" focusable="false">'+paths.join('')+'</svg>';
   if(folioArtCache.size>=32)folioArtCache.delete(folioArtCache.keys().next().value);
   folioArtCache.set(card.word, art);
   return art;
+}
+const studyPatterns=new Map();
+const foilColors=['#f3d6eb','#d0defe','#f2dab6','#cae5c6'];
+function studyCoverPattern(card) {
+  if(studyPatterns.has(card.word))return studyPatterns.get(card.word);
+  // A single painted background follows the card through Android WebView's swipe animation.
+  const canvas=document.createElement('canvas');
+  canvas.width=480;canvas.height=402;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return 'none';
+  ctx.scale(3,3);
+  const foil=foilColors[folioSeed(card)%folioInks.length];
+  const fade=ctx.createLinearGradient(0,0,85,0);
+  fade.addColorStop(0,foil+'00');fade.addColorStop(1,foil);
+  ctx.globalAlpha=.74;ctx.strokeStyle=fade;
+  for(const contour of coverContours(card)){
+    ctx.lineWidth=contour.width;
+    ctx.stroke(new Path2D(contour.d));
+  }
+  const pattern="url('"+canvas.toDataURL('image/png')+"')";
+  if(studyPatterns.size>=8)studyPatterns.delete(studyPatterns.keys().next().value);
+  studyPatterns.set(card.word,pattern);
+  return pattern;
 }
 function miniCoverArt(card) {
   // At thumbnail size a few engraved rings are sufficient. The full cover is drawn on open.
@@ -1763,7 +1831,8 @@ function settingsPage() {
   const native=window.WordfolioAndroid;
   const version=/*wordfolio-native:version*/ '';
   const lexiconNotice=/*wordfolio-native:license*/ "";
-  const versionText=native ? '版本 '+esc(version) : '浏览器预览版';
+  const available=native?.availableVersion?.(version);
+  const versionText=native ? '版本 '+esc(version)+(available?' · 可更新至 '+esc(available):'') : '浏览器预览版';
   const credits=native && typeof native.sentenceCredits==='function'
     ? '<details class="settings-license"><summary>双语例句署名</summary><pre class="settings-credits" tabindex="0" role="region" aria-label="双语例句署名列表"></pre></details>' : '';
   const license=lexiconNotice?'<details class="settings-license"><summary>词库来源与许可</summary><pre>'+esc(lexiconNotice)+'</pre></details>':'';
@@ -1774,7 +1843,7 @@ function settingsPage() {
   return '<div class="page settings-page"><header class="settings-header"><h1>设置</h1></header>'+
     '<section class="settings-block"><h2>学习</h2><div class="settings-panel settings-row"><div><h3>当前词书</h3><p>切换学习词书</p></div>'+bookSwitchButton()+'</div></section>'+
     '<section class="settings-block"><h2>应用更新</h2><div class="settings-panel"><div class="settings-info"><span class="settings-mark" aria-hidden="true">'+brandIcon+'</span><div><h3>词序 Wordfolio</h3><p>'+versionText+'</p></div></div>'+
-    (native?'<p>启动时最多每 24 小时检查一次正式版本。</p>':'')+updateAction+license+credits+'</div></section></div>';
+    (native?'<p>每 24 小时最多在后台检查一次更新。</p>':'')+updateAction+license+credits+'</div></section></div>';
 }
 
 function progressPage() {
@@ -1794,8 +1863,17 @@ function progressPage() {
     '<section id="pg-words" class="pg-words" aria-label="所选日期的复习词">'+dayWords(day)+'</section>'+
     '<section class="pg-history"><h2>练习记录</h2><div class="list">'+(historyItems || '<p class="pg-empty">完成第一组练习后，这里会出现本组记录。</p>')+'</div></section></div></div>';
 }
-function begin(){if(!data.session){const q=upcoming();if(!q.length){goto(placementState().weakOnly?'placement':'today');return}data.session={eventStart:data.events.length,ids:q.map(e=>e.id),kinds:q.map(e=>e.kind),items:q,done:[],missed:[],revealed:false,last:null,undo:null}}save();goto('study')}
-function heading(title,extra='',back='today'){return '<header class="focus-head"><button class="ui-btn ui-icon iconbtn" data-go="'+back+'" aria-label="返回今日">'+icon('back')+'</button><h1>'+title+'</h1><span class="counter">'+extra+'</span></header>'}
+function ensureStudySession(extra=false) {
+ if(data.session)return;
+ let queue=upcoming();
+ const extraNew=extra && !queue.length;
+ if(extraNew)queue=Memory.makeQueue(practiceCards(),today(),5);
+ if(!queue.length)return;
+ data.session={eventStart:data.events.length,extraNew,ids:queue.map(e=>e.id),kinds:queue.map(e=>e.kind),items:queue,done:[],missed:[],revealed:false,last:null,undo:null};
+ save();
+}
+function begin(){goto('study')}
+function heading(title,extra='',back='study'){return '<header class="focus-head"><button class="ui-btn ui-icon iconbtn" data-go="'+back+'" aria-label="返回学习">'+icon('back')+'</button><h1>'+title+'</h1><span class="counter">'+extra+'</span></header>'}
 function soundButton(c){return '<button class="ui-btn ui-icon speaker" data-sound="'+esc(c.id)+'" aria-label="播放 '+esc(c.word)+' 的发音">'+icon('sound',true)+'</button>'}
 function studyScheduleChoice(card, grade, day) {
   const delay = Memory.interval(card, grade, day);
@@ -1809,6 +1887,7 @@ function studyScheduleChoice(card, grade, day) {
 }
 
 const placementLabels = {known:'会', unknown:'不会', unsure:'不确定'};
+const placementRoundSize=12;
 let placementFilter='all', placementSearch='', placementPageIndex=0;
 
 function placementState(key=data.activeBook) {
@@ -1822,9 +1901,45 @@ function isWeak(state,id) {
   const value=placedRating(state,id);
   return value==='unknown' || value==='unsure';
 }
+// Catalog order follows the book's source order. The four slices are sampling strata, not proficiency levels.
+function placementBands(cards,state,round=null) {
+  const bands=Array.from({length:Math.min(4,cards.length)},()=>({unseen:[],asked:0,weak:0,seen:0}));
+  const asked=round && new Set(round.ids);
+  cards.forEach((card,i)=>{
+    const band=bands[Math.floor(i*bands.length/cards.length)],rating=placedRating(state,card.id);
+    if(!rating && !asked?.has(card.id))band.unseen.push(card);
+    if(asked?.has(card.id))band.asked++;
+    if(rating && (!asked || asked.has(card.id))){
+      band.seen++;
+      if(rating!=='known')band.weak++;
+    }
+  });
+  return bands;
+}
 function practiceCards() {
-  const state=placementState(), cards=scopedCards();
-  return state.weakOnly ? cards.filter(card=>isWeak(state,card.id)) : cards;
+  const state=placementState(),cards=scopedCards();
+  if(state.weakOnly)return cards.filter(card=>isWeak(state,card.id));
+  if(!state.recommended)return cards;
+  const weak=cards.filter(card=>isWeak(state,card.id));
+  const bands=placementBands(cards,state).sort((a,b)=>b.weak/(b.seen||1)-a.weak/(a.seen||1));
+  const unseen=[],taken=bands.map(()=>0);
+  let more=true;
+  while(more){
+    more=false;
+    bands.forEach((band,i)=>{
+      // Draw twice from a stratum with an observed gap, then continue across the book.
+      const count=band.weak ? 2 : 1;
+      for(let j=0;j<count && taken[i]<band.unseen.length;j++)unseen.push(band.unseen[taken[i]++]);
+      if(taken[i]<band.unseen.length)more=true;
+    });
+  }
+  const ordered=[];
+  for(let w=0,u=0;w<weak.length || u<unseen.length;){
+    if(w<weak.length)ordered.push(weak[w++]);
+    if(u<unseen.length)ordered.push(unseen[u++]);
+    if(u<unseen.length)ordered.push(unseen[u++]);
+  }
+  return ordered;
 }
 function placementCounts(cards,state) {
   const counts={total:cards.length,tested:0,known:0,unknown:0,unsure:0};
@@ -1834,19 +1949,34 @@ function placementCounts(cards,state) {
   }
   return counts;
 }
-function setPlacementMode(weakOnly,explicit=true) {
-  const state=placementState();
+function practiceScope(state=placementState()){
+  return state.weakOnly ? 'weak' : state.recommended ? 'suggested' : 'full';
+}
+function setPracticeScope(mode,explicit=true) {
+  const state=placementState(),old=practiceScope(state);
   if(explicit)state.scopeChosen=true;
-  if(state.weakOnly===weakOnly)return;
-  // A parked group can resume when its own mode returns. A later practice in either mode
-  // must never be undone or requested a second time by that parked group.
-  const current=data.session;
-  if(current)current.placementPausedAt=data.events.length;
-  data.session=state.parkedSession || null;
-  state.parkedSession=current;
-  state.weakOnly=weakOnly;
+  if(old===mode)return;
+  const parked=state.parkedModes ??= {};
+  // 1.2 kept the inactive one of two groups in a single slot.
+  if(state.parkedSession)parked[old==='weak'?'full':'weak']=state.parkedSession;
+  delete state.parkedSession;
+  if(data.session)data.session.placementPausedAt=data.events.length;
+  parked[old]=data.session;
+  data.session=parked[mode]||null;
+  delete parked[mode];
+  state.weakOnly=mode==='weak';state.recommended=mode==='suggested';
   resumeBookSession();
   save();
+}
+function restoreLegacyPlacementScope() {
+  const state=placementState();
+  // 1.2 implicitly enabled weak-only even on a first correct answer, parking full-book study.
+  if(!state.weakOnly || state.scopeChosen || !Object.hasOwn(state,'parkedSession'))return;
+  const ratings=Object.values(state.ratings);
+  if(ratings.length && ratings.every(value=>value==='known'))setPracticeScope('full',false);
+}
+function setPlacementMode(weakOnly,explicit=true) {
+  setPracticeScope(weakOnly ? 'weak' : 'full',explicit);
 }
 function definitionsOverlap(card,used) {
   const meaning=card.meaning.trim().normalize('NFKC');
@@ -1869,9 +1999,38 @@ function placementChoices(card,cards) {
   }
   return choices;
 }
+function createPlacementRound(state,cards,legacy=null) {
+  const remaining=cards.filter(card=>!placedRating(state,card.id)).length;
+  const ids=legacy ? [legacy.id] : [];
+  const limit=Math.min(placementRoundSize,remaining+(legacy && placedRating(state,legacy.id)?1:0));
+  state.round={limit,ids,finished:false};
+  return state.round;
+}
+function currentPlacementRound(state,cards) {
+  const legacy=state.prompt?.retest ? state.interrupted : state.prompt;
+  if(!state.round && legacy && cards.some(card=>card.id===legacy.id))createPlacementRound(state,cards,legacy);
+  return state.round;
+}
+function samplePlacementCard(cards,state,round) {
+  const bands=placementBands(cards,state,round).filter(b=>b.unseen.length);
+  if(!bands.length)return null;
+  // First cover every available stratum twice. Use the remaining questions to probe observed gaps.
+  const coverage=Math.min(...bands.map(b=>b.asked));
+  if(coverage<2)bands.sort((a,b)=>a.asked-b.asked);
+  else bands.sort((a,b)=>(b.weak+1)/(b.asked+1)-(a.weak+1)/(a.asked+1) || a.asked-b.asked);
+  const pool=bands[0].unseen;
+  return pool[Math.floor(Math.random()*pool.length)];
+}
 function newPlacementQuestion(id=null) {
   const state=placementState(),cards=scopedCards();
-  const card=id ? cards.find(c=>c.id===id) : cards.find(c=>!placedRating(state,c.id));
+  let card;
+  if(id)card=cards.find(c=>c.id===id);
+  else{
+    const round=currentPlacementRound(state,cards) || createPlacementRound(state,cards);
+    if(!round.finished && round.ids.length<round.limit)card=samplePlacementCard(cards,state,round);
+    if(card)round.ids.push(card.id);
+    else{round.limit=round.ids.length;round.finished=true}
+  }
   state.prompt=card ? {id:card.id,choices:placementChoices(card,cards),retest:Boolean(id),revealed:false,feedback:null} : null;
   return state.prompt;
 }
@@ -1880,7 +2039,7 @@ function setPlacedRating(id,value) {
   const state=placementState();
   Object.defineProperty(state.ratings,id,{value,writable:true,enumerable:true,configurable:true});
   // While drilling weak words, a correction can make an unfinished card ineligible.
-  if(state.weakOnly && value==='known' && data.session)resumeBookSession();
+  if((state.weakOnly || state.recommended) && value==='known' && data.session)resumeBookSession();
 }
 function answerPlacement(kind,id=null) {
   const state=placementState(),q=state.prompt;
@@ -1896,13 +2055,15 @@ function answerPlacement(kind,id=null) {
   } else if(kind==='known' && q.choices.length===1 && q.revealed){
     value='known';feedback='self';
   } else return;
+  if(!q.retest)currentPlacementRound(state,scopedCards());
   q.feedback=feedback;
   setPlacedRating(q.id,value);
-  if(!state.scopeChosen && !state.weakOnly)setPlacementMode(true,false);
   save();render(true);
 }
 function startPlacement(id=null) {
-  const state=placementState();
+  const state=placementState(),cards=scopedCards();
+  const round=currentPlacementRound(state,cards);
+  if(!id && round?.finished && !state.prompt)createPlacementRound(state,cards);
   if(id || !state.prompt || !byId(state.prompt.id)?.books.includes(data.activeBook))newPlacementQuestion(id);
   save();goto(state.prompt?'placement-test':'placement');
 }
@@ -1913,12 +2074,13 @@ function exitPlacementTest() {
 function nextPlacement() {
   const state=placementState(),q=state.prompt;
   if(!q?.feedback)return;
-  // A one-off retest returns to the interrupted regular question if it is still untested.
+  // Restore a paused round after a one-word retest, including its feedback screen.
   const retest=q.retest;
+  if(!retest)currentPlacementRound(state,scopedCards());
   state.prompt=null;
   if(retest && state.interrupted){
     const saved=state.interrupted;
-    if(saved.id!==q.id && (saved.feedback || !placedRating(state,saved.id)))state.prompt=saved;
+    if(saved.feedback || !placedRating(state,saved.id))state.prompt=saved;
   }
   delete state.interrupted;
   if(!retest)newPlacementQuestion();
@@ -1927,8 +2089,9 @@ function nextPlacement() {
   else render(true);
 }
 function placementEntry() {
-  const state=placementState(), counts=placementCounts(scopedCards(),state);
-  return '<button type="button" class="ui-btn ui-outline placement-entry" data-go="placement">'+icon('layers')+'<span><b>词汇摸底</b><small>已测 '+counts.tested+' / '+counts.total+' 词'+(state.weakOnly?' · 只学薄弱词':'')+'</small></span>'+icon('right',true)+'</button>';
+  const state=placementState(),cards=scopedCards(),round=currentPlacementRound(state,cards);
+  const info=round && !round.finished ? '本轮已答 '+round.ids.filter(id=>placedRating(state,id)).length+' / '+round.limit+' 题' : '每轮最多 '+placementRoundSize+' 题';
+  return '<button type="button" class="ui-btn ui-outline placement-entry" data-go="placement">'+icon('layers')+'<span><b>词汇摸底</b><small>'+info+'</small></span>'+icon('right',true)+'</button>';
 }
 function placementRows() {
   const state=placementState(),needle=placementSearch.trim().toLowerCase();
@@ -1949,21 +2112,42 @@ function placementHeader(title,back) {
   return '<header class="placement-header"><button type="button" class="ui-btn ui-icon" data-act="'+back+'" aria-label="返回上一页">'+icon('back')+'</button><div><p>'+esc(activeBookLabel())+'</p><h1>'+title+'</h1></div></header>';
 }
 function placementPage() {
-  const state=placementState(), c=placementCounts(scopedCards(),state);
-  const available=c.unknown+c.unsure;
+  const state=placementState(),cards=scopedCards(),c=placementCounts(cards,state),round=currentPlacementRound(state,cards);
+  const sample=round ? placementCounts(round.ids.map(byId).filter(Boolean),state) : null;
+  const finished=round?.finished,hasWeak=c.unknown+c.unsure>0,untested=c.total-c.tested;
   const filters=[['all','全部',c.tested],['known','会',c.known],['unknown','不会',c.unknown],['unsure','不确定',c.unsure]];
-  const more=c.tested<c.total || state.prompt;
-  const practice=state.weakOnly && (data.session || upcoming().length) ? '<button type="button" class="ui-btn ui-filled placement-next" data-act="start">练习薄弱词'+icon('arrow',true)+'</button>' : '';
-  const scope='<section class="placement-section"><h2>学习范围</h2><button type="button" class="ui-btn ui-outline placement-mode" role="switch" aria-checked="'+state.weakOnly+'" data-act="placement-mode"><span><b>只学薄弱词</b><small>只练标为「不会」或「不确定」的 '+available+' 个词</small></span><i aria-hidden="true"></i></button></section>';
+  const button=(act,label,primary=false)=>'<button type="button" class="ui-btn '+(primary?'ui-filled':'ui-outline')+'" data-act="'+act+'">'+label+'</button>';
+  let title,description,actions='',meter='';
+  if(finished){
+    title='本轮完成 · '+sample.tested+' 题';
+    description='会 '+sample.known+' · 不会 '+sample.unknown+' · 不确定 '+sample.unsure;
+    if(hasWeak)actions+=button('placement-weak','练习薄弱词',true);
+    if(untested)actions+=button('placement-suggested','学推荐新词',!hasWeak);
+    else if(!hasWeak)actions+=button('placement-full','返回全书学习',true);
+    if(state.prompt?.retest)actions+=button('placement-start','继续重测');
+    else if(untested)actions+=button('placement-start','再抽一轮');
+  }else{
+    const limit=round?.limit ?? Math.min(placementRoundSize,untested);
+    title=round ? '本轮已答 '+sample.tested+' / '+limit+' 题' : limit ? '抽 '+limit+' 个词，找到学习起点' : '本书已全部测过';
+    description=round ? '退出后可以接着本题继续。' : limit ? '从词书不同部分抽词，完成后可直接练习或查看推荐新词。' : '可从下方记录中选择单词重测。';
+    if(round)meter='<progress aria-label="本轮已答题数" value="'+sample.tested+'" max="'+Math.max(1,limit)+'"></progress>';
+    if(limit || state.prompt)actions+=button('placement-start',state.prompt?.retest?'继续重测':round?'继续本轮':'开始短测',true);
+    if(hasWeak)actions+=button('placement-weak','练习薄弱词');
+    if(c.tested && untested)actions+=button('placement-suggested','学推荐新词');
+    if(!limit && !hasWeak)actions+=button('placement-full','返回全书学习',true);
+  }
+  const scopes=[['full','全书学习'],['suggested','推荐新词'],['weak','只学薄弱词']];
+  const scope='<section class="placement-section"><h2>学习范围</h2><div class="chips" role="group" aria-label="学习范围">'+scopes.map(([key,label])=>'<button type="button" class="ui-btn ui-filter chip" aria-pressed="'+(practiceScope(state)===key)+'" data-placement-scope="'+key+'">'+label+'</button>').join('')+'</div><p class="placement-copy">'+(state.weakOnly?'只练实测不会或不确定的词。':state.recommended?'先复习到期词，再从本书推荐未学词。已测会的词会跳过。':'按本书的学习计划练习。')+'</p></section>';
   return '<div class="page focus-shell placement-page">'+placementHeader('词汇摸底','placement-back')+
-    '<section class="placement-panel"><h2>已测 '+c.tested+' <small>/ '+c.total+' 词</small></h2><progress aria-label="已完成摸底的单词数" max="'+Math.max(1,c.total)+'" value="'+c.tested+'"></progress><p>会 '+c.known+' · 不会 '+c.unknown+' · 不确定 '+c.unsure+' · 未测 '+(c.total-c.tested)+'</p>'+
-    (more?'<button type="button" class="ui-btn ui-filled" data-act="placement-start">'+(c.tested || state.prompt?'继续摸底':'开始摸底')+icon('arrow',true)+'</button>':'<p>本词库已全部测完。选择下方任一词条可重测。</p>')+'</section>'+scope+practice+
-    '<section class="placement-section"><h2>摸底结果</h2>'+(c.tested?'<p class="placement-copy">点选词条可以重测或修正结果。</p><label class="searchbox">'+icon('search',true)+'<input type="search" data-placement-search placeholder="搜索已测单词" aria-label="搜索已测单词" value="'+esc(placementSearch)+'"></label><div class="chips">'+filters.map(([key,label,n])=>'<button type="button" data-placement-filter="'+key+'" aria-pressed="'+(placementFilter===key)+'" class="ui-btn ui-filter chip '+(placementFilter===key?'on':'')+'">'+label+' '+n+'</button>').join('')+'</div><div id="placement-results">'+placementRows()+'</div>':'<p class="placement-copy">作答后，这里会列出每个词的结果。</p>')+'</section></div>';
+    '<section class="placement-panel"><h2>'+title+'</h2>'+meter+'<p>'+description+'</p><div class="placement-actions">'+actions+'</div></section>'+scope+
+    '<section class="placement-section"><h2>已测记录'+(c.tested?' · '+c.tested+' 词':'')+'</h2>'+(c.tested?'<p class="placement-copy">点词条可重测或修正判断。</p><label class="searchbox">'+icon('search',true)+'<input type="search" data-placement-search placeholder="搜索已测单词" aria-label="搜索已测单词" value="'+esc(placementSearch)+'"></label><div class="chips">'+filters.map(([key,label,n])=>'<button type="button" data-placement-filter="'+key+'" aria-pressed="'+(placementFilter===key)+'" class="ui-btn ui-filter chip '+(placementFilter===key?'on':'')+'">'+label+' '+n+'</button>').join('')+'</div><div id="placement-results">'+placementRows()+'</div>':'<p class="placement-copy">你的答题结果会保存在这里。</p>')+'</section></div>';
 }
 function placementTestPage() {
   const state=placementState(),q=state.prompt;
   if(!q || !byId(q.id))return placementPage();
-  const card=byId(q.id),c=placementCounts(scopedCards(),state), single=q.choices.length===1;
+  const card=byId(q.id),round=currentPlacementRound(state,scopedCards()),single=q.choices.length===1;
+  const last=!q.retest && round?.ids.length===round?.limit;
+  const progress=q.retest?'单词重测':'第 '+round.ids.length+' / '+round.limit+' 题';
   const show=q.revealed || Boolean(q.feedback), rating=placedRating(state,q.id);
   const definition=show?'<div class="placement-answer"><h3>正确释义</h3><p>'+esc(card.meaning)+'</p></div>':'';
   const resultLabels={correct:'答对了',wrong:'所选释义不匹配',unsure:'已标为不确定',unknown:'已标为不会',self:'已完成自评'};
@@ -1973,18 +2157,41 @@ function placementTestPage() {
   let actions;
   if(q.feedback){
     const picked=q.feedback==='wrong' && byId(q.picked) ? '<p>你的选择 · '+esc(byId(q.picked).meaning)+'</p>' : '';
-    actions='<div class="placement-feedback"><h2 data-placement-focus tabindex="-1">'+resultLabels[q.feedback]+'</h2>'+picked+definition+'<p>当前判断 · '+placementLabels[rating]+'</p>'+amend+'</div><button type="button" class="ui-btn ui-filled placement-next" data-act="placement-next">'+(q.retest?'返回结果':c.tested===c.total?'查看结果':'下一词')+icon('arrow',true)+'</button>';
+    actions='<div class="placement-feedback"><h2 data-placement-focus tabindex="-1">'+resultLabels[q.feedback]+'</h2>'+picked+definition+'<p>当前判断 · '+placementLabels[rating]+'</p>'+amend+'</div><button type="button" class="ui-btn ui-filled placement-next" data-act="placement-next">'+(q.retest?'返回结果':last?'查看本轮结果':'下一题')+icon('arrow',true)+'</button>';
   }else if(single){
     actions='<h2>回想这个词的释义</h2>'+(show?definition+'<div class="placement-marks">'+mark('unknown')+mark('unsure')+mark('known')+'</div>':'<button type="button" class="ui-btn ui-filled" data-act="placement-reveal">揭晓并自评</button>');
   }else{
     actions='<h2>选择正确的中文释义</h2><div class="placement-choices">'+q.choices.map(choice).join('')+'</div><div class="placement-marks">'+mark('unknown')+mark('unsure')+'</div>';
   }
-  return '<div class="page focus-shell placement-page">'+placementHeader(q.retest?'重新测试':'逐词摸底','placement-exit')+'<div class="placement-count">已测 '+c.tested+' / '+c.total+' 词</div>'+
+  return '<div class="page focus-shell placement-page">'+placementHeader(q.retest?'重新测试':'词汇短测','placement-exit')+'<div class="placement-count">'+progress+'</div>'+
     '<article class="placement-cover '+esc(cardTone(card))+'"><div class="placement-art" aria-hidden="true">'+cardArt(card)+'</div><div><h2 lang="'+esc(card.lang||BOOKS[data.activeBook].lang||'en')+'"'+(!q.feedback?' data-placement-focus tabindex="-1"':'')+'>'+esc(card.word)+'</h2>'+(card.ipa?'<p>'+esc(card.ipa)+'</p>':'')+'</div>'+soundButton(card)+'</article><section class="placement-section">'+actions+'</section></div>';
 }
 
+function studyBar(completed=0,count=0) {
+ const meter=count ? '<span class="review-count" aria-label="已练 '+completed+' 个，共 '+count+' 个">'+completed+' / '+count+' 已练</span>' : '';
+ const track=count ? '<div class="review-track" role="progressbar" aria-label="本组已练单词" aria-valuemin="0" aria-valuemax="'+count+'" aria-valuenow="'+completed+'"><span style="width:'+completed/count*100+'%"></span></div>' : '';
+ return '<header class="review-top"><div class="review-top-inner"><h1 class="study-book-heading">'+bookSwitchButton('study-book')+'</h1>'+meter+'<button type="button" class="ui-btn ui-icon study-more" data-act="more" aria-label="更多" aria-haspopup="dialog">'+icon('more')+'</button></div>'+track+'</header>';
+}
+function studyRestPage() {
+ const cards=practiceCards(), day=today();
+ const weak=placementState().weakOnly;
+ const next=cards.reduce((earliest,card)=>card.dueDay>day && (earliest===null || card.dueDay<earliest)?card.dueDay:earliest,null);
+ const extra=cards.filter(c=>c.lastDay===null && c.dueDay===null).length;
+ const noWeak=weak && !cards.length;
+ const heading=noWeak?'还没有待练的薄弱词':'今日计划已完成';
+ const counts=weak?placementCounts(scopedCards(),placementState()):null;
+ const suggested=weak && counts.tested>0 && counts.tested<counts.total;
+ const detail=noWeak?(counts.tested?'已测的词都标记为「会」。':'做一轮摸底，找到值得练的词。'):next!==null?'下次复习在 '+dateText(next)+'。':extra?'今天的新词已学完。':'这本词书暂时没有待练的词。';
+ let action;
+ if(extra)action=button('再学 '+Math.min(5,extra)+' 个新词','extra-study');
+ else if(suggested)action=button('学推荐新词','placement-suggested');
+ else if(noWeak)action=counts.tested?button('继续全书学习','placement-full'):button('词汇摸底','placement');
+ else action=button('查看学习进度','progress');
+ return '<div class="m3-study">'+studyBar()+'<section class="study-rest"><span class="study-rest-icon" aria-hidden="true">'+icon(noWeak?'search':'check')+'</span><h2>'+heading+'</h2><p>'+detail+'</p>'+action+'</section></div>';
+}
 function studyPage() {
   const session = data.session;
+  if(!session)return studyRestPage();
   const trail = studyTrail(session);
   const lookback = session.lookback || 0;
   const browsing = lookback > 0;
@@ -1993,7 +2200,6 @@ function studyPage() {
   const day = today();
   const teaching = item.kind === 'new';
   const revealed = browsing || teaching || session.revealed;
-  const title = activeBookLabel();
   const stage = browsing ? '回看词卡' : {new:'认识新词', first:'新词回忆', retry:'组内再练', review:'到期复习'}[item.kind] || '词义回忆';
   const focusWord = browsing || !session.revealed ? ' tabindex="-1" data-study-focus' : '';
   const focusAnswer = !browsing && session.revealed && !teaching ? ' tabindex="-1" data-study-focus' : '';
@@ -2027,14 +2233,7 @@ function studyPage() {
   const lastDue = session.last && (session.last.due < day ? '已到期' : gapText(session.last.due - day) + '复习');
   const feedback = !browsing && session.last ? `<div class="review-snackbar"><span>${esc(session.last.word)}<span aria-hidden="true"> · </span>${lastDue}</span><button type="button" class="ui-btn ui-text ui-on-dark" data-act="undo" aria-label="${session.last.grade===null?'撤销上次浏览':'撤销上题评分'}">撤销</button></div>` : '';
   return `<div class="m3-study">
-    <header class="review-top">
-      <div class="review-top-inner">
-        <button type="button" class="ui-btn ui-icon review-back" data-go="today" aria-label="返回上一页并保存练习">${icon('back')}</button>
-        <h1>${esc(title)}练习</h1>
-        <span class="review-count" aria-label="已练 ${completed} 个，共 ${count} 个">${completed} / ${count} 已练</span>
-      </div>
-      <div class="review-track" role="progressbar" aria-label="本组已练单词" aria-valuemin="0" aria-valuemax="${count}" aria-valuenow="${completed}"><span style="width:${completed / count * 100}%"></span></div>
-    </header>
+    ${studyBar(completed,count)}
     <div class="review-scroll">
       <div class="review-content folio-position"><div class="folio-deck">
         ${face==='answer' ? `<div class="folio-underlay" aria-hidden="true"><div class="folio-guide">
@@ -2042,8 +2241,7 @@ function studyPage() {
           <strong class="folio-guide-more">继续滑动</strong><strong class="folio-guide-done">松手确认</strong>
         </div></div>` : ''}
         <article class="folio-card ${esc(cardTone(card))}${revealed?' is-revealed':''}" aria-label="${browsing?'回看的词卡':'当前词卡'}" data-folio-state="${face}" data-folio-swipe${teaching||browsing?'':' data-folio-toggle'}>
-          <div class="folio-surface">
-            <div class="folio-art" aria-hidden="true">${cardArt(card)}</div>
+          <div class="folio-surface" style="--study-pattern:${studyCoverPattern(card)}">
             <div class="folio-meta">
               <span class="review-stage">${icon(teaching?'book':item.kind==='retry'?'again':'layers',true)}${stage}</span>
               <button type="button" class="ui-btn ui-icon ui-on-cover review-sound" data-sound="${esc(card.id)}" aria-label="播放 ${esc(card.word)} 的发音">${icon('sound')}</button>
@@ -2125,12 +2323,16 @@ function moveStudyWord(direction) {
 function undoLast(){const u=data.session?.undo;if(!u)return;data.cards=data.cards.map(c=>c.id===u.card.id?{...c,halfLife:u.card.halfLife,lastDay:u.card.lastDay,dueDay:u.card.dueDay}:c);data.events.length=u.eventLength;data.session=u.session;data.session.last=null;save();render(true)}
 function summaryPage(){
  const r=scopedResults().at(-1),rev=r.kinds.filter(k=>k==='review').length;
+ const next=upcoming();
+ const extra=next.length?0:Math.min(5,practiceCards().filter(c=>c.lastDay===null && c.dueDay===null).length);
+ const nextAction=next.length?button('继续下一组 '+icon('arrow',true),'study','ink wide')
+   :extra?button('再学 '+extra+' 个新词 '+icon('arrow',true),'extra-study','ink wide'):button('返回学习','study','ink wide');
  const dates=new Map();for(const entry of r.schedule.slice().sort((a,b)=>a.due-b.due)){
   if(!dates.has(entry.due))dates.set(entry.due,[]);dates.get(entry.due).push(entry.id);
  }
  const groups=[...dates].map(([day,ids])=>'<details class="agenda"><summary><span>'+dateText(day)+'</span><span>'+ids.length+' 个词 '+icon('right',true)+'</span></summary><div class="agenda-words">'+ids.map(id=>'<button class="ui-btn ui-outline" type="button" data-detail="'+esc(id)+'" data-mode="curve">'+esc(byId(id).word)+'</button>').join('')+'</div></details>').join('');
  const missed=r.missed.length?'<div class="section-head"><h2>优先巩固</h2></div><div class="list">'+r.missed.map(id=>'<button class="word-row" data-detail="'+esc(id)+'" data-mode="curve"><span class="row-word">'+esc(byId(id).word)+'</span><span class="row-spacer"></span><span class="row-value">'+dateText(r.schedule.find(e=>e.id===id).due)+' 复习</span>'+icon('right',true)+'</button>').join('')+'</div>':'';
- return '<div class="page focus-shell summary">'+heading('本组小结',dateText(r.day))+'<div class="sum-cover"><p>'+icon('check',true)+' 本组已完成</p><h2>'+r.ids.length+'<span>个不同词</span></h2><p>复习 '+rev+' 个 · 新学 '+(r.ids.length-rev)+' 个 · '+r.missed.length+' 个需巩固</p>'+(r.browsed?.length?'<p>'+r.browsed.length+' 个已浏览未自评</p>':'')+'</div>'+missed+'<div class="section-head"><h2>复习日程</h2><span class="caption">按日期查看词条</span></div><div class="list summary-rows">'+groups+'</div>'+button('返回今日 '+icon('arrow',true),'today','ink wide')+'</div>';
+ return '<div class="page focus-shell summary">'+heading('本组小结',dateText(r.day))+'<div class="sum-cover"><p>'+icon('check',true)+' 本组已完成</p><h2>'+r.ids.length+'<span>个不同词</span></h2><p>复习 '+rev+' 个 · 新学 '+(r.ids.length-rev)+' 个 · '+r.missed.length+' 个需巩固</p>'+(r.browsed?.length?'<p>'+r.browsed.length+' 个已浏览未自评</p>':'')+'</div>'+missed+'<div class="section-head"><h2>复习日程</h2><span class="caption">按日期查看词条</span></div><div class="list summary-rows">'+groups+'</div>' +nextAction+'</div>';
 }
 // Only the tapped row and its destination participate in the container transform.
 let detailMotion = null, motionRevision = 0, displayedDetail = null, returningDetail = false;
@@ -2215,7 +2417,7 @@ function openDetail(id,mode,fromHistory=false,button=null){
     }
     const replacing=pageRoute()==='library' && mode==='word' && state.wordfolioDetail?.mode==='word';
     if(pageRoute()==='library' && mode==='word')state.libraryWord=id;
-    history[replacing?'replaceState':'pushState']({...state,wordfolioDetail:detail},'',location.href);
+    history[replacing?'replaceState':'pushState']({...state,studyDepth:navigationDepth(!replacing),wordfolioDetail:detail},'',location.href);
   }
   transitionCard(sourceSurface(button || sourceButton(detail)),()=>showDetailView(detail));
 }
@@ -2333,12 +2535,13 @@ function endCardDrag(recenter=true) {
 document.addEventListener('pointerdown',event=>{
   if (drag) {endCardDrag();ignoreDragClick=true;return}
   ignoreDragClick=false;
-  const card=event.target.closest('[data-folio-swipe]');
+  const touchedCard=event.target.closest('[data-folio-swipe]');
+  const card=touchedCard || event.target.closest('.review-scroll')?.querySelector('[data-folio-swipe]');
   if (!card || !event.isPrimary || event.button!==0 || event.target.closest('button,a,input')
       || (event.pointerType==='touch' && (event.clientX<20 || event.clientX>window.innerWidth-20))) return;
   card.getAnimations().forEach(animation=>animation.cancel());
   const rect=card.getBoundingClientRect();
-  drag={card,id:event.pointerId,x:event.clientX,y:event.clientY,axis:null,
+  drag={card,id:event.pointerId,x:event.clientX,y:event.clientY,axis:null,inCard:Boolean(touchedCard),
     scrollText:!!card.closest('[data-long-card]')&&!event.target.closest('.folio-surface'),
     rect,threshold:Math.min(112,Math.max(64,rect.width*.24)),offset:0,tilt:0};
 });
@@ -2353,7 +2556,7 @@ document.addEventListener('pointermove',event=>{
     else if (Math.abs(dy)>Math.abs(dx)*1.2) drag.axis='y';
     else return;
     ignoreDragClick=true;
-    if(drag.axis==='y' && drag.scrollText){endCardDrag(false);return}
+    if((drag.axis==='y' && drag.scrollText) || (drag.axis==='x' && !drag.inCard)){endCardDrag(false);return}
     card.setPointerCapture(event.pointerId);
   }
   if(drag.axis==='y'){
@@ -2411,7 +2614,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(!b){if(e.target.closest('[data-folio-toggle]') && !window.getSelection()?.toString())toggleDefinition();return}
  if(b.dataset.act==='placement-back'){if(history.state?.appFrom)history.back();else goto('today',true);return}
  if(b.dataset.act==='placement-exit')return exitPlacementTest();
- if(b.dataset.act==='placement-mode'){setPlacementMode(!placementState().weakOnly);render();main.querySelector('[data-act="placement-mode"]').focus({preventScroll:true});return}
+ if(b.dataset.placementScope){const mode=b.dataset.placementScope;setPracticeScope(mode);render();main.querySelector('[data-placement-scope="'+mode+'"]').focus({preventScroll:true});return}
+ if(['placement-weak','placement-suggested','placement-full'].includes(b.dataset.act)){setPracticeScope(b.dataset.act.slice(10));begin();return}
  if(b.dataset.act==='placement-start')return startPlacement();
  if(b.dataset.act==='placement-next')return nextPlacement();
  if(b.dataset.act==='placement-reveal'){placementState().prompt.revealed=true;save();render(true);return}
@@ -2426,7 +2630,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(b.dataset.book&&Object.hasOwn(BOOKS,b.dataset.book)){
    pendingBookChange=b.dataset.book;closeDetail();return;
  }
- if(b.dataset.go==='today'&&pageRoute()==='study')return leaveStudy();
+ if(b.dataset.act==='more')return showStudyMenu();
+ if(b.dataset.tool && history.state?.wordfolioMenu)return goto(b.dataset.tool,true);
+ if(b.dataset.act==='extra-study'){ensureStudySession(true);return begin()}
  if(b.dataset.go)return goto(b.dataset.go);
  if(b.dataset.detail)return openDetail(b.dataset.detail,b.dataset.mode,false,b);
  if(b.dataset.scenario)return selectForecast(b.dataset.scenario);
@@ -2440,12 +2646,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  const act=b.dataset.act;if(act==='start')begin();else if(act==='reveal')toggleDefinition();else if(act==='undo'){undoLast();presentNextCard();$('#study-announcement').textContent='已撤销上一步，恢复原复习计划。'}else if(act==='close')closeDetail();else if(entryRoutes.includes(act))goto(act)
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDetail()}});
-if(!location.hash)history.replaceState(null,'','#today');
+if(!location.hash || (location.hash==='#study' && !history.state))history.replaceState({studyDepth:0},'','#study');
 if(pageRoute()==='library'&&history.state?.libraryContext){
  const context=history.state.libraryContext;if(!context.book||context.book===data.activeBook){filter=context.filter;search=context.search;libraryPageNumber=context.page||1}
 }
 render();
 if(history.state?.wordfolioBookPicker){showBookPicker(true)}
+else if(history.state?.wordfolioMenu){showStudyMenu(true)}
 else if(history.state?.wordfolioDetail&&byId(history.state.wordfolioDetail.id)){
  const {id,mode}=history.state.wordfolioDetail;openDetail(id,mode,true);
 }

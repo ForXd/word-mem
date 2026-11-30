@@ -1,18 +1,18 @@
 # 词序 Wordfolio
 
-面向考试备考、医学英语和多语种学习的 Android 离线背词工具。先按词书做摸底测试，再专练薄弱词。一次学一张词卡，点按可查看或收起释义，上滑下一词，下滑回看上一词。想给自己评分时，揭晓后可左滑「没记住」或右滑「记住了」。遗忘曲线会根据自评调整下次复习日期。
+面向考试备考、医学英语和多语种学习的 Android 离线背词工具。打开即进入当前词书的学习卡，未完成的练习会回到上次那张。点按可查看或收起释义，上滑下一词，下滑回看上一词。想给自己评分时，揭晓后可左滑「没记住」或右滑「记住了」。遗忘曲线会根据自评调整下次复习日期。
 
-[下载最新 APK](https://github.com/ForXd/word-mem/releases/latest) · [交互与排期设计](docs/android-word-learning-plan.md) · [摸底测试与薄弱词练习](docs/word-memory-placement.png) · [上下滑动演示](docs/word-memory-vertical.gif) · [各页按钮与更新弹窗](docs/word-memory-controls.png)
+[下载最新 APK](https://github.com/ForXd/word-mem/releases/latest) · [交互与排期设计](docs/android-word-learning-plan.md) · [启动词卡和短测结果](docs/word-memory-quick-start.png) · [上下滑动演示](docs/word-memory-vertical.gif) · [各页按钮与更新弹窗](docs/word-memory-controls.png)
 
 ## 安装与学习
 
-支持 Android 8.0（API 26）及以上。下载 Release 中的 APK 并按系统提示安装。在**首页右上角**点当前词书名即可选书，「设置 → 当前词书」也可以切换。每本书分别保存摸底结果、学习模式和未完成的题目。
+支持 Android 8.0（API 26）及以上。下载 Release 中的 APK 并按系统提示安装。在**学习页顶部**点当前词书名即可选书，「设置 → 当前词书」也可以切换。每本书分别保存摸底结果、学习模式和未完成的题目。
 
 ### 摸底与练习
 
-1. 在「今日」或「词库」点**词汇摸底**。看词选中文释义，也可以直接点「不会」或「不确定」。
-2. 答完查看正确释义。答对记为「会」，选错记为「不会」。在「修正判断」里可以改分类，往后也能从结果列表逐词重测。
-3. 首次作答后，该书会开启**只学薄弱词**。点「练习薄弱词」即可按遗忘曲线练「不会」与「不确定」的词。未测词留在摸底队列。需要恢复原计划时，在摸底页关闭该开关。
+1. 打开 App 即可上滑学习、下滑回看。点顶部的词书名切换词书。点「更多」可以查词、查看今日计划与进度，或进入设置。
+2. 想找学习起点时，打开「更多 → 词汇摸底 → 开始短测」。每轮从当前词书抽取最多 12 个词，可中途离开后续答。结果分别显示本轮的会、不会和不确定。
+3. 点「练习薄弱词」专练已确认不熟的词。点「学推荐新词」会优先复习到期词，再从抽样中较不熟悉的部分推荐未学词。未测词保持原状，可以按需再抽一轮或重测某个词。
 
 ### 离线词书
 
@@ -35,7 +35,7 @@
 
 ## 更新
 
-启动时最多每 24 小时自动检查一次。从 1.0.0 升级时，打开旧版「进度」底部的「检查应用更新」，直接覆盖安装即可。1.1.0 起进入「设置 → 检查应用更新」。安装包来自本项目的 GitHub 正式 Release。应用核对文件大小、SHA-256、包名、版本和签名，安装由 Android 系统确认。覆盖安装会保留本地学习记录。
+启动时最多每 24 小时在后台检查一次。发现新版本会显示在设置里，可以在练习结束后再更新。从 1.0.0 升级时，打开旧版「进度」底部的「检查应用更新」，直接覆盖安装即可。1.1.0 起进入「设置 → 检查应用更新」。1.3.0 的设置入口位于词卡右上角「更多」。安装包来自本项目的 GitHub 正式 Release。应用核对文件大小、SHA-256、包名、版本和签名，安装由 Android 系统确认。覆盖安装会保留本地学习记录。
 
 ## 构建
 
@@ -45,7 +45,7 @@
 
 ```sh
 ./gradlew :app:assembleRelease
-python3 scripts/prepare_release.py app/build/outputs/apk/release/app-release.apk 1.2.0 --out app/build/distribution
+python3 scripts/prepare_release.py app/build/outputs/apk/release/app-release.apk 1.3.0 --out app/build/distribution
 ```
 
-将生成的 APK 和 `update.json` 一起附到与版本对应的正式标签（如 `v1.2.0`）。应用先读取 Releases API；网络故障时可以使用最新 Release 的 `update.json` 获取同一安装包。更新流程参考了 [pocket-live](https://github.com/ForXd/pocket-live)。
+将生成的 APK 和 `update.json` 一起附到与版本对应的正式标签（如 `v1.3.0`）。应用先读取 Releases API；网络故障时可以使用最新 Release 的 `update.json` 获取同一安装包。更新流程参考了 [pocket-live](https://github.com/ForXd/pocket-live)。

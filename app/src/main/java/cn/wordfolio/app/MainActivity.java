@@ -2,6 +2,7 @@ package cn.wordfolio.app;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
@@ -61,6 +62,15 @@ public class MainActivity extends Activity {
         Bundle webState = state != null ? state.getBundle(WEB_STATE) : null;
         if (webState == null || web.restoreState(webState) == null) web.loadUrl(PAGE);
         if (state == null) updater.check(false);
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (Intent.ACTION_MAIN.equals(intent.getAction()) && intent.hasCategory(Intent.CATEGORY_LAUNCHER)
+                && web.getUrl() != null && isLocalPage(Uri.parse(web.getUrl()))) {
+            web.evaluateJavascript("if (typeof begin === 'function') begin()", null);
+        }
     }
 
     private void configureWindow() {
@@ -173,6 +183,10 @@ public class MainActivity extends Activity {
             } catch (IOException missingCredits) {
                 return "未能读取本地例句署名。";
             }
+        }
+
+        @JavascriptInterface public String availableVersion(String installed) {
+            return updater.availableVersion(installed);
         }
 
         @JavascriptInterface public void checkForUpdates() {

@@ -73,14 +73,23 @@ public final class ReleaseUpdater {
                 boolean ready = cached != null && release != null && cached.digest.equals(release.digest);
                 post(() -> {
                     busy = checking = false;
-                    prefs.edit().putLong("checked", now).apply();
-                    if (release != null) offer(release, ready);
-                    else if (showCheckResult) message("检查更新", "当前版本 " + current + "，暂无更高的正式版本。");
+                    prefs.edit().putLong("checked", now)
+                            .putString("availableVersion", release == null ? "" : release.version).apply();
+                    // A background check must not interrupt a learner's first card.
+                    if (showCheckResult) {
+                        if (release != null) offer(release, ready);
+                        else message("检查更新", "当前版本 " + current + "，暂无更高的正式版本。");
+                    }
                 });
             } catch (Exception e) {
                 post(() -> {busy = checking = false; if (showCheckResult) message("检查更新失败", reason(e));});
             }
         });
+    }
+
+    String availableVersion(String installed) {
+        String candidate = prefs.getString("availableVersion", "");
+        return GithubRelease.newer(candidate, installed) ? candidate : "";
     }
 
     private GithubRelease checkRemote(String installed, GithubRelease cached) throws Exception {

@@ -53,8 +53,8 @@ android {
         applicationId = "cn.wordfolio.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10200
-        versionName = "1.2.0"
+        versionCode = 10300
+        versionName = "1.3.0"
     }
     val storePath = providers.environmentVariable("WORDFOLIO_KEYSTORE").orNull
     if (storePath != null) {
