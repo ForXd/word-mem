@@ -46,7 +46,7 @@ function fixture(kinds) {
     function pageRoute() {return route}
   `);
   for (const name of ['studyTrail', 'rememberFace', 'learn', 'grade', 'moveStudyWord',
-    'undoLast', 'completeSession', 'libraryMatches']) run(fromApp(name));
+    'undoLast', 'completeSession', 'searchText', 'libraryMatches']) run(fromApp(name));
   return {ctx, run, day};
 }
 

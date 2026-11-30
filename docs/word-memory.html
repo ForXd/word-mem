@@ -454,16 +454,17 @@ svg.fc-graph{width:100%;height:120px;max-height:none;display:block;overflow:visi
   box-shadow:0 0 0 1px color-mix(in srgb,var(--md-outline-variant) 72%,transparent),0 3px 5px -3px #25193833,0 18px 36px -21px #25193855;
 }
 .m3-study .folio-surface{
-  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
   min-height:clamp(220px,36dvh,300px);padding:16px clamp(18px,5.5cqw,32px) 29px;
   background:linear-gradient(117deg,var(--folio-deep,#39296a) 8%,var(--folio-mid,#50417e) 100%);
   color:#fff;
 }
 .m3-study .folio-art{
-  position:absolute;pointer-events:none;inset:0 0 0 25%;z-index:-1;
+  position:absolute;pointer-events:none;inset:0 0 0 25%;z-index:0;
   color:var(--folio-foil,#c5b2e9);mask-image:linear-gradient(90deg,transparent 0%,#000 53%);
 }
 .m3-study .folio-art svg{display:block;position:absolute;inset:0;width:100%;height:100%;color:inherit}
+.m3-study .folio-surface>:is(.folio-meta,.folio-word-block){position:relative;z-index:1}
 .m3-study .folio-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .m3-study .folio-meta .review-stage{
   padding:0;min-height:0;gap:7px;border-radius:0;background:transparent;color:#fff;
@@ -809,6 +810,7 @@ html[data-detail-motion=return]::view-transition-group(*){animation-duration:240
 .settings-license pre{font:400 .82rem/1.55 var(--md-type);white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* Page the deck on vertical swipes; extended definitions retain native scrolling. */
+.m3-study{position:relative;z-index:1;background:var(--md-surface)}
 .m3-study .folio-card[data-folio-swipe],.m3-study .folio-surface{touch-action:pinch-zoom}
 .m3-study .review-scroll[data-long-card] .folio-card[data-folio-swipe]{touch-action:pan-y pinch-zoom}
 .folio-page-hint{display:none;position:absolute;z-index:3;left:50%;top:18%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;background:var(--md-surface);color:var(--md-on-surface);border-radius:999px;padding:8px 14px;font:600 .83rem/1.4 var(--md-type)}
@@ -819,6 +821,53 @@ html[data-detail-motion=return]::view-transition-group(*){animation-duration:240
 .study-gesture-note{justify-content:center;text-align:center}
 .m3-study .study-forms{margin:12px 0 0;font-size:.875rem;line-height:1.55;color:var(--md-on-surface-variant);overflow-wrap:anywhere}
 .m3-study .study-forms b{font-weight:600}
+#wordfolio .book-group{margin-block:16px 8px}
+#wordfolio .book-group h3{margin:0 2px 8px;font-size:.9rem;color:var(--md-on-surface-variant)}
+#wordfolio .book-picker-head{position:sticky;top:0;z-index:2;background:var(--md-surface);padding-block:8px}
+#wordfolio .book-choices{gap:5px}
+#wordfolio .book-option{min-height:62px}
+#wordfolio .wf-book span{overflow-wrap:anywhere}
+@media(min-width:650px){#wordfolio dialog[data-kind=books]{width:min(620px,calc(100% - 48px))}#wordfolio .book-choices{grid-template-columns:1fr 1fr}}
+.placement-page{max-width:660px;margin-inline:auto;overflow-wrap:anywhere}
+.placement-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.placement-header h1{font:600 1.7rem/1.25 var(--md-type);margin:0}
+.placement-header p,.placement-count,.placement-copy,.placement-panel p,.placement-entry small,.placement-mode small{color:var(--md-on-surface-variant);font-size:.875rem;line-height:1.5;margin:.25rem 0}
+.placement-panel,.placement-feedback{background:var(--md-surface-low);border:1px solid var(--md-outline-variant);border-radius:20px;padding:18px}
+.placement-panel h2,.placement-section h2{margin:0 0 10px;font:600 1.15rem/1.35 var(--md-type)}
+.placement-panel h2 small{font-size:.875rem;color:var(--md-on-surface-variant)}
+.placement-panel progress{width:100%;height:.6rem;accent-color:var(--md-primary)}
+.placement-panel .ui-filled,.placement-next{margin-top:12px}
+#wordfolio .placement-entry.ui-btn,#wordfolio .placement-mode.ui-btn{color:var(--md-on-surface);white-space:normal;justify-content:space-between;text-align:start;gap:12px;width:100%;border-radius:16px;padding:12px 16px}
+.placement-entry>span,.placement-mode>span{flex:1;display:grid;line-height:1.4}
+.placement-entry small,.placement-mode small{font-weight:400}
+.placement-entry .ic,.placement-mode i{flex:none}
+.placement-section{margin-top:20px}
+.placement-section .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.placement-section .chips .ui-filter{min-width:48px}
+.placement-mode i{width:42px;height:26px;background:var(--md-surface-high);border:2px solid var(--md-outline-variant);border-radius:50px;display:flex;align-items:center;padding-inline:3px}
+.placement-mode i::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--md-on-surface-variant)}
+.placement-mode[aria-checked=true] i{background:var(--md-primary);border-color:var(--md-primary);justify-content:flex-end}
+.placement-mode[aria-checked=true] i::after{background:var(--md-on-primary)}
+.placement-count{margin-bottom:8px}
+.placement-cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:136px;padding:20px;border-radius:22px;background:linear-gradient(115deg,var(--folio-deep,#39296a),var(--folio-mid,#50417e));color:white}
+.placement-art{position:absolute;z-index:-1;inset:0 0 0 52%;color:var(--folio-foil,#d4c5f7);opacity:.46}
+.placement-art svg{width:100%;height:100%}
+.placement-cover>div:not(.placement-art){position:relative;z-index:1;min-width:0;overflow-wrap:anywhere}
+.placement-cover h2{font:600 clamp(1.8rem,8vw,3rem)/1.12 var(--md-type);margin:0}
+.placement-cover p{margin:.4rem 0 0}
+#wordfolio .placement-cover .ui-icon{--btn-bg:#ffffff24;--btn-ink:white;--btn-stroke:#ffffff40}
+.placement-choices{display:grid;gap:8px}
+#wordfolio .placement-choices .placement-choice{min-height:48px;white-space:normal;text-align:start;justify-content:flex-start;line-height:1.5;border-radius:16px;padding:10px 16px}
+.placement-marks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.placement-marks button{flex:1}
+.placement-answer h3{font-size:.85rem;color:var(--md-on-surface-variant);margin:12px 0 2px}
+.placement-answer p,.placement-feedback p{line-height:1.55;margin:6px 0}
+.placement-adjust summary{width:fit-content;min-height:48px;align-content:center;font-weight:600;color:var(--md-primary);cursor:pointer}
+.m3-home .placement-entry{margin-top:12px}
+
+body[data-page=placement-test] :is(#rail,#dock){display:none}
+body[data-page=placement-test] #shell{display:block}
+body[data-page=placement-test] #main{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 </style>
 </head>
 <body id="wordfolio">
@@ -923,7 +972,7 @@ const Memory = (() => {
 const $ = selector => document.querySelector(selector);
 const storageKey = 'wordfolio-study-v2';
 const today = () => Memory.dayKey();
-const entryRoutes = ['today','library','progress','settings','study','summary'];
+const entryRoutes = ['today','library','progress','settings','study','summary','placement','placement-test'];
 const navLabels = {today:'今日学习',library:'我的词库',progress:'学习进度',settings:'设置'};
 const paths = {
  settings:'<path d="m9.6 3-.5 2a8 8 0 0 0-1.8 1L5.4 5.4 3 9.5l1.6 1.4a9 9 0 0 0 0 2.2L3 14.5l2.4 4.1 1.9-.6a8 8 0 0 0 1.8 1l.5 2h4.8l.5-2a8 8 0 0 0 1.8-1l1.9.6 2.4-4.1-1.6-1.4a9 9 0 0 0 0-2.2L21 9.5l-2.4-4.1-1.9.6a8 8 0 0 0-1.8-1l-.5-2z"/><circle cx="12" cy="12" r="3"/>',
@@ -946,24 +995,43 @@ const esc = value => String(value).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;
 function brand(){return '<div class="brand" aria-label="词序 Wordfolio"><span aria-hidden="true" class="brand-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7.7 9.3 4.8l2.2 10.4-5 3.4zM10.8 4.1 17.5 3l-2 13.3-3.2 3.7zM19 4.9l3 1.1-5.1 13.5-3.7 2z" fill="currentColor"/></svg></span><span class="brand-name" lang="en">Wordfolio</span></div>'}
 const main=$('#main'), dialog=$('#sheet');
 const BOOKS = {
- ielts: {label:'雅思词汇',short:'雅思',exam:'IELTS'},
- toefl: {label:'托福词汇',short:'托福',exam:'TOEFL'}
+ ielts:{label:'雅思词汇',short:'雅思',exam:'IELTS',group:'英语考试'},
+ toefl:{label:'托福词汇',short:'托福',exam:'TOEFL',group:'英语考试'},
+ medlit:{label:'医学文献常用词',short:'医学文献',exam:'论文与研究方法',group:'医学与临床研究'},
+ medwork:{label:'医学职场词汇',short:'医学职场',exam:'临床沟通与交接',group:'医学与临床研究'},
+ gcp:{label:'GCP 常用词汇',short:'GCP',exam:'药物临床试验质量管理规范',group:'医学与临床研究'},
+ fda:{label:'FDA 指南词汇',short:'FDA 指南',exam:'监管与申报',group:'医学与临床研究'},
+ ja_b1:{label:'日语 B1',short:'日语 B1',exam:'中级应用',group:'日语'},
+ ja_b2:{label:'日语 B2',short:'日语 B2',exam:'中高级应用',group:'日语'},
+ fr_b1:{label:'法语 B1',short:'法语 B1',exam:'中级应用',group:'法语'},
+ fr_b2:{label:'法语 B2',short:'法语 B2',exam:'中高级应用',group:'法语'},
+ es_b1:{label:'西班牙语 B1',short:'西语 B1',exam:'中级应用',group:'西班牙语'},
+ es_b2:{label:'西班牙语 B2',short:'西语 B2',exam:'中高级应用',group:'西班牙语'}
 };
 const nativeWords = /*wordfolio-native:lexicon*/ [];
+const specialistWords = /*wordfolio-native:specialist*/ [];
+const languageWords = /*wordfolio-native:languages*/ [];
+const coursePreview = /*wordfolio-demo:courses*/ [{"id":"clinical:cohort-study","word":"cohort study","meaning":"队列研究，按暴露等特征分组，比较随后发生的结局","pos":"名词短语","books":["medlit"],"lang":"en-US","example":"The cohort study followed nurses from three hospitals for ten years.","translation":"这项队列研究对三家医院的护士随访了十年。"},{"id":"clinical:handoff","word":"handoff","meaning":"交接，把患者当前状况、待办事项和照护责任转交给接班人员","pos":"名词","books":["medwork"],"lang":"en-US","example":"During handoff, the nurse identified the result that was still pending.","translation":"交班时，护士指出哪项检查结果尚未回报。"},{"id":"clinical:good-clinical-practice","word":"Good Clinical Practice","meaning":"药物临床试验质量管理规范（GCP），保护参与者权益并保证试验结果可靠的一套原则","pos":"名词短语","books":["gcp","fda","medlit"],"lang":"en-US","example":"The training covered Good Clinical Practice and the role of the investigator.","translation":"培训涵盖了药物临床试验质量管理规范和研究者的职责。"},{"id":"clinical:guidance-document","word":"guidance document","meaning":"指导文件，说明 FDA 对某一监管问题的解释、政策或建议的文件","pos":"名词短语","books":["fda"],"lang":"en-US","example":"The guidance document describes the agency's recommended approach.","translation":"这份指导文件介绍了监管机构建议采用的做法。"},{"id":"clinical:case-control-study","word":"case-control study","meaning":"病例对照研究，从有无目标结局出发，比较既往暴露","pos":"名词短语","books":["medlit"],"lang":"en-US","example":"The case-control study compared past exposures in people with and without the condition.","translation":"这项病例对照研究比较了患病者和未患病者过去的暴露情况。"},{"id":"clinical:shift-report","word":"shift report","meaning":"交班报告，交接班时说明本班工作和患者重点变化","pos":"名词短语","books":["medwork"],"lang":"en-US","example":"The shift report included a change in the patient's walking ability.","translation":"交班报告提到了患者步行能力的变化。"},{"id":"clinical:clinical-trial","word":"clinical trial","meaning":"临床试验，按预定研究方案对人体干预及其结局进行评价的研究","pos":"名词短语","books":["gcp","fda","medlit"],"lang":"en-US"},{"id":"clinical:draft-guidance","word":"draft guidance","meaning":"指南草案，公开征求意见、内容仍可能调整的指导文件草案","pos":"名词短语","books":["fda"],"lang":"en-US","example":"The group submitted comments on the draft guidance.","translation":"该小组就指南草案提交了意见。"},{"id":"clinical:rounds","word":"rounds","meaning":"查房，临床团队按计划查看患者、讨论病情与照护安排","pos":"名词","books":["medwork"],"lang":"en-US","example":"The pharmacist joined the team for morning rounds.","translation":"药师参加了团队的晨间查房。"},{"id":"clinical:trial-participant","word":"trial participant","meaning":"试验参与者，参加临床试验并接受研究安排的人","pos":"名词短语","books":["gcp","fda","medlit"],"lang":"en-US"},{"id":"clinical:randomized-controlled-trial","word":"randomized controlled trial","meaning":"随机对照试验（RCT），以随机方式分配干预并比较组间结局","pos":"名词短语","books":["medlit","gcp","fda"],"lang":"en-US","example":"The randomized controlled trial compared two approaches to rehabilitation.","translation":"这项随机对照试验比较了两种康复方式。"},{"id":"clinical:triage","word":"triage","meaning":"分诊，按病情紧急程度确定就诊优先次序","pos":"名词","books":["medwork"],"lang":"en-US","example":"The nurse documented the time of triage.","translation":"护士记录了分诊时间。"},{"id":"ja:経路","word":"経路","meaning":"出行路线","pos":"名词","books":["ja_b1"],"lang":"ja-JP","ipa":"けいろ","example":"渋滞を避けるため、別の経路を選びました。","translation":"为了避开堵车，我们选了另一条路线。"},{"id":"fr:itinéraire","word":"itinéraire","meaning":"出行路线","pos":"阳性名词","books":["fr_b1"],"lang":"fr-FR","example":"Pour éviter les embouteillages, nous avons choisi un autre itinéraire.","translation":"为了避开堵车，我们选了另一条路线。","forms":"l’itinéraire"},{"id":"es:itinerario","word":"itinerario","meaning":"出行路线","pos":"阳性名词","books":["es_b1"],"lang":"es-ES","example":"Para evitar los atascos, elegimos otro itinerario.","translation":"为了避开堵车，我们选了另一条路线。","forms":"el itinerario"},{"id":"ja:乗り換え","word":"乗り換え","meaning":"交通换乘","pos":"名词","books":["ja_b1"],"lang":"ja-JP","ipa":"のりかえ","example":"ホームが変わったので、乗り換えに10分かかります。","translation":"站台变了，换乘需要十分钟。"},{"id":"fr:correspondance","word":"correspondance","meaning":"交通换乘","pos":"阴性名词","books":["fr_b1"],"lang":"fr-FR","example":"Le quai a changé, il faut dix minutes pour la correspondance.","translation":"站台变了，换乘需要十分钟。","forms":"la correspondance"},{"id":"es:transbordo","word":"transbordo","meaning":"交通换乘","pos":"阳性名词","books":["es_b1"],"lang":"es-ES","example":"El andén ha cambiado y el transbordo lleva diez minutos.","translation":"站台变了，换乘需要十分钟。","forms":"el transbordo"},{"id":"ja:往復","word":"往復","meaning":"往返行程","pos":"名词","books":["ja_b1"],"lang":"ja-JP","ipa":"おうふく"},{"id":"fr:aller-retour","word":"aller-retour","meaning":"往返行程","pos":"阳性名词","books":["fr_b1"],"lang":"fr-FR","forms":"l’aller-retour"},{"id":"es:ida y vuelta","word":"ida y vuelta","meaning":"往返行程","pos":"阴性名词","books":["es_b1"],"lang":"es-ES","forms":"la ida y vuelta"},{"id":"ja:終電","word":"終電","meaning":"末班车","pos":"名词","books":["ja_b1"],"lang":"ja-JP","ipa":"しゅうでん"},{"id":"fr:dernier train","word":"dernier train","meaning":"末班车","pos":"阳性名词","books":["fr_b1"],"lang":"fr-FR","forms":"le dernier train"},{"id":"es:último tren","word":"último tren","meaning":"末班车","pos":"阳性名词","books":["es_b1"],"lang":"es-ES","forms":"el último tren"},{"id":"ja:争点","word":"争点","meaning":"争议焦点","pos":"名词","books":["ja_b2"],"lang":"ja-JP","ipa":"そうてん"},{"id":"fr:point de désaccord","word":"point de désaccord","meaning":"争议焦点","pos":"阳性名词","books":["fr_b2"],"lang":"fr-FR","forms":"le point de désaccord"},{"id":"es:punto de discordia","word":"punto de discordia","meaning":"争议焦点","pos":"阳性名词","books":["es_b2"],"lang":"es-ES","forms":"el punto de discordia"},{"id":"ja:論拠","word":"論拠","meaning":"论据","pos":"名词","books":["ja_b2"],"lang":"ja-JP","ipa":"ろんきょ"},{"id":"fr:argument à l’appui","word":"argument à l’appui","meaning":"论据","pos":"阳性名词","books":["fr_b2"],"lang":"fr-FR","forms":"l’argument à l’appui"},{"id":"es:argumento de apoyo","word":"argumento de apoyo","meaning":"论据","pos":"阳性名词","books":["es_b2"],"lang":"es-ES","forms":"el argumento de apoyo"},{"id":"ja:反論","word":"反論","meaning":"反驳意见","pos":"名词","books":["ja_b2"],"lang":"ja-JP","ipa":"はんろん"},{"id":"fr:contre-argument","word":"contre-argument","meaning":"反驳意见","pos":"阳性名词","books":["fr_b2"],"lang":"fr-FR","forms":"le contre-argument"},{"id":"es:contraargumento","word":"contraargumento","meaning":"反驳意见","pos":"阳性名词","books":["es_b2"],"lang":"es-ES","forms":"el contraargumento"},{"id":"ja:仮説","word":"仮説","meaning":"假设","pos":"名词","books":["ja_b2"],"lang":"ja-JP","ipa":"かせつ","example":"二つの地域を比較して、この仮説を検証します。","translation":"我们将通过比较两个地区来检验这一假设。"},{"id":"fr:hypothèse","word":"hypothèse","meaning":"假设","pos":"阴性名词","books":["fr_b2"],"lang":"fr-FR","example":"Nous testerons cette hypothèse en comparant deux régions.","translation":"我们将通过比较两个地区来检验这一假设。","forms":"l’hypothèse"},{"id":"es:hipótesis","word":"hipótesis","meaning":"假设","pos":"阴性名词","books":["es_b2"],"lang":"es-ES","example":"Pondremos a prueba esta hipótesis comparando dos regiones.","translation":"我们将通过比较两个地区来检验这一假设。","forms":"la hipótesis"}];
+function courseCard(entry) {
+ return {ipa:'',pos:'',example:'',translation:'',forms:'',lang:'en-US',...entry,halfLife:null,lastDay:null,dueDay:null};
+}
 function installedWordList() {
-  return nativeWords.map(([word,ipa,pos,meaning,example,translation,books,forms=''])=>({
-    id:word,word,ipa,pos,meaning,example,translation,books,forms,halfLife:null,lastDay:null,dueDay:null
-  }));
+  return nativeWords.map(([word,ipa,pos,meaning,example,translation,books,forms=''])=>
+    courseCard({id:word,word,ipa,pos,meaning,example,translation,books,forms})
+  ).concat(specialistWords.map(courseCard),languageWords.map(courseCard));
+}
+function availableWordList() {
+ return window.WordfolioAndroid ? installedWordList() : Memory.seed(today()).concat(coursePreview.map(courseCard));
 }
 function fresh(){
- return {version:4,activeBook:'ielts',cards:window.WordfolioAndroid ? installedWordList() : Memory.seed(today()),session:null,parked:{},results:[],events:[]};
+ return {version:4,activeBook:'ielts',cards:availableWordList(),session:null,parked:{},results:[],events:[]};
 }
 function restore(){
  try{
   const saved=JSON.parse(localStorage.getItem(storageKey));
   if(!saved || !Array.isArray(saved.events) || !Array.isArray(saved.results))return fresh();
   if((saved.version===3 || saved.version===4) && Array.isArray(saved.cards) && Object.hasOwn(BOOKS,saved.activeBook)){
-    const catalog=window.WordfolioAndroid ? installedWordList() : Memory.seed(today());
+    const catalog=availableWordList();
     const historyByWord=new Map(saved.cards.map(record=>[record.id,record]));
     saved.cards=catalog.map(card=>{
       const prior=historyByWord.get(card.id);
@@ -1010,9 +1078,15 @@ function completeSession(s){
 function resumeBookSession(){
  const s=data.session;
  if(!s)return;
- const otherEvents=data.events.slice(s.eventStart).filter(event=>event.book!==data.activeBook);
+ const start=s.eventStart ?? 0;
+ const otherEvents=data.events.slice(start).filter((event,i)=>event.book!==data.activeBook || (s.placementPausedAt!=null && start+i>=s.placementPausedAt));
+ delete s.placementPausedAt;
  const assessed=new Set(otherEvents.map(event=>event.id));
- const remove=new Set(s.items.filter(item=>assessed.has(item.id)).map(item=>item.id));
+ const state=placementState();
+ const outside=id=>state.weakOnly && !isWeak(state,id);
+ const remove=new Set(s.items.filter(item=>assessed.has(item.id) || outside(item.id)).map(item=>item.id));
+ if(state.weakOnly && s.trail?.some(item=>outside(item.id))){s.trail=s.trail.filter(item=>!outside(item.id));s.lookback=0}
+
  if(remove.size){
   const original=s.items[0];
   s.items=s.items.filter(item=>!remove.has(item.id));
@@ -1021,7 +1095,7 @@ function resumeBookSession(){
   if(original!==s.items[0])s.revealed=false;
  }
  // An undo snapshot from another visit must never rewind later events.
- if(s.undo&&(remove.size||s.undo.eventLength+1!==data.events.length)){s.undo=null;s.last=null}
+ if(s.undo&&(remove.size||outside(s.undo.card.id)||s.undo.eventLength+1!==data.events.length)){s.undo=null;s.last=null}
  if(!s.items.length){if(s.done.length)completeSession(s);else data.session=null}
 }
 function setActiveBook(key){
@@ -1029,7 +1103,7 @@ function setActiveBook(key){
  data.parked[data.activeBook]=data.session;
  data.activeBook=key;data.session=data.parked[key]||null;delete data.parked[key];
  resumeBookSession();
- filter='all';search='';libraryPageNumber=1;chosen=null;save();return true;
+ filter='all';search='';libraryPageNumber=1;placementFilter='all';placementSearch='';placementPageIndex=0;chosen=null;save();return true;
 }
 let renderedRoute=null, data=restore(), filter='all', search='', chosen=null, scenario='current', noticeTimer;
 const wordsPerPage=32;
@@ -1046,14 +1120,14 @@ function save(){
 function notify(message){const el=$('#notice');el.className='notice-visible';el.textContent=message;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{el.textContent='';el.className=''},3200)}
 function byId(id){return data.cards[cardIndexById.get(id)]}
 function recentEvents(day=today()){return data.events.filter(e=>e.book===data.activeBook&&e.day===day&&!e.retry)}
-function upcoming(){const freshCount=new Set(data.events.filter(e=>e.day===today()&&e.kind==='first').map(e=>e.id)).size;return Memory.makeQueue(scopedCards(),today(),Math.max(0,5-freshCount))}
+function upcoming(){const freshCount=new Set(data.events.filter(e=>e.day===today()&&e.kind==='first').map(e=>e.id)).size;return Memory.makeQueue(practiceCards(),today(),Math.max(0,5-freshCount))}
 function probability(c){const r=Memory.recall(c,today());return r===null?(c.dueDay===null?'新词':'待自评'):Math.round(r*100)+'%'}
 function gapText(n){return n===0?'今天':n===1?'明天':n+' 天后'}
 function dateText(d=today(),full=false){const dt=new Date(d*86400000);return new Intl.DateTimeFormat('zh-CN',{timeZone:'UTC',month:'long',day:'numeric',...(full?{weekday:'long'}:{})}).format(dt)}
 function when(d){if(d===null)return '尚未学习';const diff=d-today();return diff<0?'已到期':gapText(diff)}
 function navItem(key,active,compact){let label=navLabels[key];if(compact)label={today:'今日',library:'词库',progress:'进度',settings:'设置'}[key];return '<button type="button" class="nav-item '+(active===key?'on':'')+'" '+(active===key?'aria-current="page"':'')+' data-go="'+key+'"><span class="glyph">'+icon(key)+'</span><span>'+label+'</span></button>'}
 function frame(route){
- const active=route==='study'||route==='summary'?'today':route;
+ const active=route.startsWith('placement')?(history.state?.appFrom==='library'?'library':'today'):route==='study'||route==='summary'?'today':route;
  document.body.dataset.page=route;
  document.body.classList.toggle('in-study',route==='study'||route==='summary');
  $('#rail').innerHTML=brand()+'<nav class="rail-nav" aria-label="主导航">'+Object.keys(navLabels).map(k=>navItem(k,active,true)).join('')+'</nav>';
@@ -1084,14 +1158,22 @@ function showBookPicker(fromHistory=false){
  stopDetailMotion();displayedDetail=null;
  if(!fromHistory)history.pushState({...history.state,wordfolioBookPicker:true},'',location.href);
  dialog.dataset.kind='books';
- const options=Object.entries(BOOKS).map(([key,book])=>{
-   const count=bookCounts(key);
-   return '<button class="ui-btn ui-outline ui-option book-option" type="button" aria-pressed="'+(key===data.activeBook)+'" data-book="'+esc(key)+'"><span class="book-avatar" aria-hidden="true">'+icon('library')+'</span><span class="book-text"><b>'+esc(book.label)+'</b><small>'+esc(book.exam)+' · '+count.total+(window.WordfolioAndroid?' 个词':' 个示例词')+'</small></span><span class="book-radio" aria-hidden="true"></span></button>';
- }).join('');
- $('#sheet-body').innerHTML='<header class="m3-sheet-title"><h2 id="sheet-title">选择词书</h2><button class="ui-btn ui-icon iconbtn" data-act="close" aria-label="关闭词书选择">'+icon('close')+'</button></header><div class="book-choices" role="group" aria-label="备考词书">'+options+'</div>';
+ const totals=new Map();
+ for(const card of data.cards)for(const key of card.books)totals.set(key,(totals.get(key)||0)+1);
+ const groups=new Map();
+ for(const [key,book] of Object.entries(BOOKS)){
+   if(!totals.has(key))continue;
+   if(!groups.has(book.group))groups.set(book.group,[]);
+   const active=key===data.activeBook;
+   groups.get(book.group).push('<button class="ui-btn ui-outline ui-option book-option" type="button" aria-pressed="'+active+'" data-book="'+esc(key)+'"><span class="book-avatar" aria-hidden="true">'+icon('book')+'</span><span class="book-text"><b>'+esc(book.label)+'</b><small>'+esc(book.exam)+' · '+totals.get(key)+(window.WordfolioAndroid?' 个词':' 个示例词')+'</small></span><span class="book-radio" aria-hidden="true"></span></button>');
+ }
+ const options=Array.from(groups,([label,buttons])=>'<section class="book-group"><h3>'+esc(label)+'</h3><div class="book-choices">'+buttons.join('')+'</div></section>').join('');
+ $('#sheet-body').innerHTML='<header class="m3-sheet-title book-picker-head"><h2 id="sheet-title">选择词书</h2><button class="ui-btn ui-icon iconbtn" data-act="close" aria-label="关闭词书选择">'+icon('close')+'</button></header>'+options;
  if(!dialog.open)dialog.showModal();
  fitCharts();
- dialog.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+ const current=dialog.querySelector('.book-option[aria-pressed=true]');
+ current?.focus({preventScroll:true});
+ if(current && current.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom)current.scrollIntoView({block:'center'});
 }
 
 function pageRoute(){const key=location.hash.slice(1);return entryRoutes.includes(key)?key:'today'}
@@ -1151,12 +1233,13 @@ document.addEventListener('keydown',event=>{
 });
 dialog.addEventListener('cancel',event=>{event.preventDefault();closeDetail()});
 function render(moveFocus=false){endCardDrag(false);let r=pageRoute();if(r==='study'&&!data.session||r==='summary'&&!scopedResults().length){r='today';history.replaceState(null,'','#today')}
+ if(r==='placement-test' && !byId(placementState().prompt?.id)){r='placement';history.replaceState(history.state,'','#placement')}
  const roots=Object.keys(navLabels);
  const changesTab=roots.includes(renderedRoute) && roots.includes(r) && r!==renderedRoute;
  const oldPill=changesTab?document.querySelector((matchMedia('(min-width:600px)').matches?'#rail':'#dock')+' .on .glyph')?.getBoundingClientRect():null;
  const direction=roots.indexOf(r)-roots.indexOf(renderedRoute);
- renderedRoute=r;frame(r);const views={today:home,library:libraryPage,progress:progressPage,settings:settingsPage,study:studyPage,summary:summaryPage};
- main.innerHTML=views[r]();document.title='词序 Wordfolio · '+(navLabels[r]||({study:'本组练习',summary:'本组小结'}[r]));
+ renderedRoute=r;frame(r);const views={today:home,library:libraryPage,progress:progressPage,settings:settingsPage,study:studyPage,summary:summaryPage,placement:placementPage,'placement-test':placementTestPage};
+ main.innerHTML=views[r]();document.title='词序 Wordfolio · '+(navLabels[r]||({study:'本组练习',summary:'本组小结',placement:'词汇摸底','placement-test':'逐词摸底'}[r]));
  if(r==='library')updateLibraryDetail();
  watchStudyScroll(r);
  if(changesTab){
@@ -1170,7 +1253,7 @@ function render(moveFocus=false){endCardDrag(false);let r=pageRoute();if(r==='st
  }
  fitCharts();
  if(moveFocus){
-   const focusTarget=r==='study'?main.querySelector('[data-study-focus]'):null;
+   const focusTarget=r==='study'?main.querySelector('[data-study-focus]'):r==='placement-test'?main.querySelector('[data-placement-focus]'):null;
    (focusTarget||main).focus({preventScroll:true});
    window.scrollTo(0,0);
  }
@@ -1443,9 +1526,9 @@ function folioListEntry(card, view) {
   return `<button type="button" class="word-row mh-word-row folio-entry ${cardTone(card)}"
       data-detail="${esc(card.id)}" data-mode="word">
     <span class="folio-mini" aria-hidden="true">${miniCoverArt(card)}
-      <span class="folio-initial" lang="en">${esc(card.word.slice(0, 1))}</span>
+      <span class="folio-initial" lang="${esc(card.lang||'en-US')}">${esc(card.word.slice(0, 1))}</span>
     </span>
-    <span class="folio-entry-text"><span class="row-word" lang="en">${esc(card.word)}</span>
+    <span class="folio-entry-text"><span class="row-word" lang="${esc(card.lang||'en-US')}">${esc(card.word)}</span>
       <span class="folio-entry-sub">${esc(subtitle)}</span></span>
     <span class="folio-entry-rate">${card.lastDay===null ? metric : '<span class="folio-sr">预计回忆率 </span>'+metric}</span>
     <span class="folio-entry-arrow" aria-hidden="true">${icon('right',true)}${icon('check',true)}</span>
@@ -1472,12 +1555,12 @@ function folioLookupCard(card, {mobile=false}={}) {
       ${mobile?'':`<button type="button" class="ui-btn ui-icon ui-on-cover iconbtn lookup-collapse" data-act="close" aria-label="收起 ${esc(card.word)} 的词卡">${icon('close')}</button>`}
       <span aria-hidden="true" class="folio-cover-art">${cardArt(card)}</span>
       <span class="folio-cover-source">${icon('book',true)}${esc(activeBookLabel())}</span>
-      <${titleTag} class="dt-word" lang="en">${esc(card.word)}</${titleTag}>
-      <div class="folio-cover-voice"><span lang="en">${esc(card.ipa)}</span>${soundButton(card)}</div>
+      <${titleTag} class="dt-word" lang="${esc(card.lang||'en-US')}">${esc(card.word)}</${titleTag}>
+      <div class="folio-cover-voice"><span lang="${esc(card.lang||'en-US')}">${esc(card.ipa)}</span>${soundButton(card)}</div>
     </header>
     <div class="folio-lookup-paper"><div class="folio-meaning"><span>${esc(card.pos)}</span>
       <strong>${esc(card.meaning)}</strong></div>
-      ${card.example ? '<div class="folio-context"><p lang="en">'+exampleHTML+'</p>'+(card.translation ? '<p lang="zh">'+esc(card.translation)+'</p>' : '')+'</div>' : ''}
+      ${card.example ? '<div class="folio-context"><p lang="'+esc(card.lang||'en-US')+'">'+exampleHTML+'</p>'+(card.translation ? '<p lang="zh">'+esc(card.translation)+'</p>' : '')+'</div>' : ''}
       ${card.forms ? '<p class="word-forms"><b>词形</b> '+esc(card.forms)+'</p>' : ''}
     </div>
     ${mobile ? '' : `<footer class="folio-lookup-memory"><div><small>预计回忆率</small>
@@ -1503,7 +1586,7 @@ function updateLibraryDetail() {
   pane.innerHTML = selected ? folioLookupCard(selected) : '<div class="library-placeholder">'+icon('library')+'<p>选择词条查看释义和例句</p></div>';
 }
 function weekScheduleFigure(selectedDay=null) {
-  const cards=scopedCards(), day=today();
+  const cards=practiceCards(), day=today();
   const counts=Array.from({length:7},(_,n)=>cards.filter(card=>card.dueDay===day+n+1).length);
   const peak=Math.max(1,...counts);
   const total=counts.reduce((n,count)=>n+count,0);
@@ -1544,19 +1627,21 @@ function homePlan(session, queue, pending) {
   const remaining = retryOnly ? pending.length : session ? queue.length - session.done.length : queue.length;
   const countLabel = retryOnly ? '待巩固' : '待练词';
   const finished = queue.length === 0;
+  const weakScope = placementState().weakOnly;
+  const checkPlacement = finished && weakScope;
   const ring = homePlanRing(remaining, countLabel, session ? session.done.length : finished ? 1 : reviews, finished ? 1 : queue.length, Boolean(session)||finished);
-  const title = finished ? '今日计划已完成' : retryOnly ? '再巩固一次' : session ? '继续本组练习' : '本组学习计划';
+  const title = checkPlacement ? '当前没有待练薄弱词' : finished ? '今日计划已完成' : retryOnly ? '再巩固一次' : session ? '继续本组练习' : '本组学习计划';
   let breakdown;
   if (finished) {
-    const next = scopedCards().filter(card => card.dueDay !== null && card.dueDay > today()).sort((a,b) => a.dueDay-b.dueDay)[0];
-    breakdown = '<p class="mh-explainer">'+(next ? '下次复习在 '+dateText(next.dueDay) : '已完成当前词书的学习计划。')+'</p>';
+    const next = practiceCards().filter(card => card.dueDay !== null && card.dueDay > today()).sort((a,b) => a.dueDay-b.dueDay)[0];
+    breakdown = '<p class="mh-explainer">'+(next ? '下次复习在 '+dateText(next.dueDay) : checkPlacement ? '继续摸底，可以发现更多需要练习的词。' : '已完成当前词书的学习计划。')+'</p>';
   } else if (session) {
     breakdown = '<p class="mh-explainer">已练 '+session.done.length+' / '+queue.length+' 个词</p>';
   } else {
     breakdown = '<div class="mh-legend"><span><i></i>到期复习 <b>'+reviews+'</b></span><span><i></i>学习新词 <b>'+newCount+'</b></span></div>';
   }
   return '<section class="mh-plan" aria-labelledby="mh-plan-heading"><div class="mh-plan-main"><div class="mh-plan-content"><div class="mh-plan-symbol" aria-hidden="true">'+icon('layers')+'</div><h2 id="mh-plan-heading">'+title+'</h2>'+breakdown+'</div>'+ring+'</div>' +
-    '<button type="button" class="ui-btn ui-filled mh-start" data-act="'+(finished?'progress':'start')+'">'+(finished ? icon('progress') : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke-linejoin="round"/></svg>')+'<span>'+(finished?'查看学习进度':session?'继续练习':'开始练习')+'</span></button></section>';
+    '<button type="button" class="ui-btn ui-filled mh-start" data-act="'+(checkPlacement?'placement':finished?'progress':'start')+'">'+(finished ? icon('progress') : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke-linejoin="round"/></svg>')+'<span>'+(checkPlacement?'查看词汇摸底':finished?'查看学习进度':session?'继续练习':'开始练习')+'</span></button></section>';
 }
 
 function homeCurve(card) {
@@ -1566,7 +1651,7 @@ function homeCurve(card) {
   const due=card.dueDay<=today()?'今日待复习':'下次 '+dateText(card.dueDay);
   const score=Math.round(100*Memory.recall(card,today()));
   return '<section class="curve-panel mh-curve fc-panel" aria-labelledby="mh-curve-title"><div class="fc-top"><h2 id="mh-curve-title">遗忘曲线</h2><button type="button" class="ui-btn ui-icon fc-open" aria-label="查看 '+esc(card.word)+' 的记忆预测和复习日期" data-detail="'+esc(card.id)+'" data-mode="curve">'+icon('diag',true)+'</button></div>'+
-    '<div class="fc-metrics"><div class="fc-item"><strong lang="en">'+esc(card.word)+'</strong><span>'+last+'</span></div><div class="fc-score"><strong>'+score+'<small>%</small></strong><span>今日预计回忆率</span></div></div>'+
+    '<div class="fc-metrics"><div class="fc-item"><strong lang="'+esc(card.lang||'en-US')+'">'+esc(card.word)+'</strong><span>'+last+'</span></div><div class="fc-score"><strong>'+score+'<small>%</small></strong><span>今日预计回忆率</span></div></div>'+
     '<div class="fc-canvas">'+axisChart(card)+'</div><div class="fc-tail"><span class="fc-key"><i></i>复习阈值 85%</span><span class="fc-due">'+icon('clock',true)+due+'</span></div></section>';
 }
 function homeUpcomingWeek() {
@@ -1577,14 +1662,15 @@ function home() {
   const session = data.session;
   const queue = session ? session.ids.map((id,i)=>({id,kind:session.kinds[i]})) : upcoming();
   const pending = session ? Array.from(new Set(session.items.map(item=>item.id))).map(byId) : queue.map(item=>byId(item.id));
-  const curveCard = pending.find(card=>card.halfLife!==null) || scopedCards().filter(card=>card.halfLife!==null).sort((a,b)=>a.dueDay-b.dueDay)[0];
+  const curveCard = pending.find(card=>card.halfLife!==null) || practiceCards().filter(card=>card.halfLife!==null).sort((a,b)=>a.dueDay-b.dueDay)[0];
   const dayLabel = dateText(today(),true).replace('星期',' · 星期');
   const appbar = '<header class="mh-appbar"><div><p>'+dayLabel+'</p><h1>今日学习</h1></div>'+bookSwitchButton('mh-book-switch')+'</header>';
   const queueSection = '<section class="mh-priority"><div class="mh-section-heading"><h2>优先练习</h2><button type="button" class="ui-btn ui-text" data-go="library">查看词库 '+icon('right',true)+'</button></div><div class="mh-word-list">'+(pending.length ? pending.slice(0,4).map(homePriorityRow).join('') : '<p class="mh-empty">'+icon('check')+'本组已全部完成</p>')+'</div></section>';
-  return '<div class="m3-home">'+appbar+'<div class="mh-body">'+homePlan(session,queue,pending)+homeCurve(curveCard)+queueSection+homeUpcomingWeek()+'</div></div>';
+  return '<div class="m3-home">'+appbar+'<div class="mh-body">'+homePlan(session,queue,pending)+placementEntry()+homeCurve(curveCard)+(pending.length || !placementState().weakOnly ? queueSection : '')+homeUpcomingWeek()+'</div></div>';
 }
+function searchText(value){return String(value||'').toLowerCase().normalize('NFKC').replace(/[À-ž]/gi,ch=>ch.normalize('NFD').replace(/[\u0300-\u036f]/g,''))}
 function libraryMatches() {
-  const needle=search.trim().toLowerCase();
+  const needle=searchText(search.trim());
   const missed=new Set();
   if(filter==='missed'){
     for(const event of data.events){
@@ -1594,7 +1680,7 @@ function libraryMatches() {
     }
   }
   return scopedCards().filter(card=>
-    (!needle || card.word.toLowerCase().includes(needle) || card.meaning.includes(needle))
+    (!needle || searchText(card.word).includes(needle) || card.meaning.includes(needle) || (card.lang==='ja-JP' && searchText(card.ipa).includes(needle)))
     && (filter==='all' || (filter==='due' && card.dueDay!==null && card.dueDay<=today())
        || (filter==='missed' && missed.has(card.id))));
 }
@@ -1620,7 +1706,7 @@ function turnLibraryPage(step){
   const focus=words.querySelector('[data-word-page="'+step+'"]:not(:disabled)') || words.querySelector('[data-word-page]:not(:disabled)');
   focus?.focus({preventScroll:true});
 }
-function libraryPage(){return '<div class="page">'+libraryAppBar()+'<div class="toolbar"><label class="searchbox">'+icon('search',true)+'<input type="search" value="'+esc(search)+'" placeholder="搜索单词或中文释义" aria-label="搜索单词或中文释义"></label><div class="chips">'+[['all','全部'],['due','待复习'],['missed','易错词']].map(([k,t])=>'<button class="ui-btn ui-filter chip '+(filter===k?'on':'')+'" aria-pressed="'+(filter===k)+'" data-filter="'+k+'">'+icon('check',true)+t+'</button>').join('')+'</div></div><div class="library-layout"><div class="list" id="words">'+libraryRows()+'</div><aside id="library-detail" aria-label="单词详情" aria-live="polite"></aside></div></div>'}
+function libraryPage(){return '<div class="page">'+libraryAppBar()+placementEntry()+'<div class="toolbar"><label class="searchbox">'+icon('search',true)+'<input type="search" value="'+esc(search)+'" placeholder="搜索单词或中文释义" aria-label="搜索单词或中文释义"></label><div class="chips">'+[['all','全部'],['due','待复习'],['missed','易错词']].map(([k,t])=>'<button class="ui-btn ui-filter chip '+(filter===k?'on':'')+'" aria-pressed="'+(filter===k)+'" data-filter="'+k+'">'+icon('check',true)+t+'</button>').join('')+'</div></div><div class="library-layout"><div class="list" id="words">'+libraryRows()+'</div><aside id="library-detail" aria-label="单词详情" aria-live="polite"></aside></div></div>'}
 function libraryContext(){return {book:data.activeBook,filter,search,page:libraryPageNumber,scroll:window.scrollY}}
 function libraryFilterChanged(){
  const state={...history.state,libraryContext:libraryContext()};
@@ -1641,12 +1727,12 @@ function progressDay() {
   const saved = history.state?.progressDay;
   const start = today() + 1;
   if (saved?.book === data.activeBook && saved.day >= start && saved.day < start + 7) return saved.day;
-  const days = scopedCards().map(card=>card.dueDay).filter(day=>day >= start && day < start + 7);
+  const days = practiceCards().map(card=>card.dueDay).filter(day=>day >= start && day < start + 7);
   return days.length ? Math.min(...days) : start;
 }
 
 function dayWords(day) {
-  const cards = scopedCards().filter(card=>card.dueDay===day);
+  const cards = practiceCards().filter(card=>card.dueDay===day);
   const entries = cards.length
     ? cards.map(card=>folioListEntry(card,'library')).join('')
     : '<p class="pg-empty">这天还没有排期的词。</p>';
@@ -1686,7 +1772,7 @@ function settingsPage() {
     ? '<button type="button" class="ui-btn ui-filled settings-action" data-act="check-updates">'+icon('update',true)+'检查应用更新</button>'
     : '<a class="ui-btn ui-filled settings-action" href="https://github.com/ForXd/word-mem/releases/latest" target="_blank" rel="noopener">查看 Android 发布版本'+icon('diag',true)+'</a>';
   return '<div class="page settings-page"><header class="settings-header"><h1>设置</h1></header>'+
-    '<section class="settings-block"><h2>学习</h2><div class="settings-panel settings-row"><div><h3>当前词书</h3><p>切换备考词库</p></div>'+bookSwitchButton()+'</div></section>'+
+    '<section class="settings-block"><h2>学习</h2><div class="settings-panel settings-row"><div><h3>当前词书</h3><p>切换学习词书</p></div>'+bookSwitchButton()+'</div></section>'+
     '<section class="settings-block"><h2>应用更新</h2><div class="settings-panel"><div class="settings-info"><span class="settings-mark" aria-hidden="true">'+brandIcon+'</span><div><h3>词序 Wordfolio</h3><p>'+versionText+'</p></div></div>'+
     (native?'<p>启动时最多每 24 小时检查一次正式版本。</p>':'')+updateAction+license+credits+'</div></section></div>';
 }
@@ -1708,10 +1794,9 @@ function progressPage() {
     '<section id="pg-words" class="pg-words" aria-label="所选日期的复习词">'+dayWords(day)+'</section>'+
     '<section class="pg-history"><h2>练习记录</h2><div class="list">'+(historyItems || '<p class="pg-empty">完成第一组练习后，这里会出现本组记录。</p>')+'</div></section></div></div>';
 }
-function begin(){if(!data.session){const q=upcoming();if(!q.length){goto('today');return}data.session={eventStart:data.events.length,ids:q.map(e=>e.id),kinds:q.map(e=>e.kind),items:q,done:[],missed:[],revealed:false,last:null,undo:null}}save();goto('study')}
+function begin(){if(!data.session){const q=upcoming();if(!q.length){goto(placementState().weakOnly?'placement':'today');return}data.session={eventStart:data.events.length,ids:q.map(e=>e.id),kinds:q.map(e=>e.kind),items:q,done:[],missed:[],revealed:false,last:null,undo:null}}save();goto('study')}
 function heading(title,extra='',back='today'){return '<header class="focus-head"><button class="ui-btn ui-icon iconbtn" data-go="'+back+'" aria-label="返回今日">'+icon('back')+'</button><h1>'+title+'</h1><span class="counter">'+extra+'</span></header>'}
 function soundButton(c){return '<button class="ui-btn ui-icon speaker" data-sound="'+esc(c.id)+'" aria-label="播放 '+esc(c.word)+' 的发音">'+icon('sound',true)+'</button>'}
-function definition(c){return '<div class="definition"><h3><small>'+c.pos+'</small>'+c.meaning+'</h3><p lang="en" class="example">'+c.example+'</p><p class="translation">'+c.translation+'</p></div>'}
 function studyScheduleChoice(card, grade, day) {
   const delay = Memory.interval(card, grade, day);
   const date = dateText(day + delay);
@@ -1721,6 +1806,181 @@ function studyScheduleChoice(card, grade, day) {
     <span class="review-choice-title">${grade==='again' ? icon('back')+label : label+icon('arrow')}</span>
     <span class="review-choice-date">${gapText(delay)} · ${date}</span>
   </button>`;
+}
+
+const placementLabels = {known:'会', unknown:'不会', unsure:'不确定'};
+let placementFilter='all', placementSearch='', placementPageIndex=0;
+
+function placementState(key=data.activeBook) {
+  const all=data.placements ??= {};
+  return all[key] ??= {ratings:{},weakOnly:false,prompt:null,parkedSession:null};
+}
+function placedRating(state,id) {
+  return Object.hasOwn(state.ratings,id) ? state.ratings[id] : null;
+}
+function isWeak(state,id) {
+  const value=placedRating(state,id);
+  return value==='unknown' || value==='unsure';
+}
+function practiceCards() {
+  const state=placementState(), cards=scopedCards();
+  return state.weakOnly ? cards.filter(card=>isWeak(state,card.id)) : cards;
+}
+function placementCounts(cards,state) {
+  const counts={total:cards.length,tested:0,known:0,unknown:0,unsure:0};
+  for(const card of cards) {
+    const value=placedRating(state,card.id);
+    if(Object.hasOwn(placementLabels,value)){counts[value]++;counts.tested++}
+  }
+  return counts;
+}
+function setPlacementMode(weakOnly,explicit=true) {
+  const state=placementState();
+  if(explicit)state.scopeChosen=true;
+  if(state.weakOnly===weakOnly)return;
+  // A parked group can resume when its own mode returns. A later practice in either mode
+  // must never be undone or requested a second time by that parked group.
+  const current=data.session;
+  if(current)current.placementPausedAt=data.events.length;
+  data.session=state.parkedSession || null;
+  state.parkedSession=current;
+  state.weakOnly=weakOnly;
+  resumeBookSession();
+  save();
+}
+function definitionsOverlap(card,used) {
+  const meaning=card.meaning.trim().normalize('NFKC');
+  const parts=[meaning,...meaning.split(/[;；，,、\n]/)].map(s=>s.trim()).filter(Boolean);
+  if(!parts.length || parts.some(s=>used.has(s)))return true;
+  for(const s of parts)used.add(s);
+  return false;
+}
+function placementChoices(card,cards) {
+  const choices=[card.id], senses=new Set();
+  definitionsOverlap(card,senses);
+  const offset=Math.floor(Math.random()*cards.length);
+  for(let i=0;i<cards.length && choices.length<4;i++){
+    const option=cards[(offset+i)%cards.length];
+    if(option.id!==card.id && !definitionsOverlap(option,senses))choices.push(option.id);
+  }
+  for(let i=choices.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [choices[i],choices[j]]=[choices[j],choices[i]];
+  }
+  return choices;
+}
+function newPlacementQuestion(id=null) {
+  const state=placementState(),cards=scopedCards();
+  const card=id ? cards.find(c=>c.id===id) : cards.find(c=>!placedRating(state,c.id));
+  state.prompt=card ? {id:card.id,choices:placementChoices(card,cards),retest:Boolean(id),revealed:false,feedback:null} : null;
+  return state.prompt;
+}
+function setPlacedRating(id,value) {
+  if(!Object.hasOwn(placementLabels,value))return;
+  const state=placementState();
+  Object.defineProperty(state.ratings,id,{value,writable:true,enumerable:true,configurable:true});
+  // While drilling weak words, a correction can make an unfinished card ineligible.
+  if(state.weakOnly && value==='known' && data.session)resumeBookSession();
+}
+function answerPlacement(kind,id=null) {
+  const state=placementState(),q=state.prompt;
+  if(!q || q.feedback)return;
+  let value, feedback;
+  if(kind==='choice'){
+    if(q.choices.length<2 || !q.choices.includes(id))return;
+    value=id===q.id ? 'known' : 'unknown';
+    feedback=id===q.id ? 'correct' : 'wrong';
+    q.picked=id;
+  } else if(kind==='unknown' || kind==='unsure'){
+    value=kind;feedback=kind;
+  } else if(kind==='known' && q.choices.length===1 && q.revealed){
+    value='known';feedback='self';
+  } else return;
+  q.feedback=feedback;
+  setPlacedRating(q.id,value);
+  if(!state.scopeChosen && !state.weakOnly)setPlacementMode(true,false);
+  save();render(true);
+}
+function startPlacement(id=null) {
+  const state=placementState();
+  if(id || !state.prompt || !byId(state.prompt.id)?.books.includes(data.activeBook))newPlacementQuestion(id);
+  save();goto(state.prompt?'placement-test':'placement');
+}
+function exitPlacementTest() {
+  if(history.state?.appFrom==='placement')history.back();
+  else goto('placement',true);
+}
+function nextPlacement() {
+  const state=placementState(),q=state.prompt;
+  if(!q?.feedback)return;
+  // A one-off retest returns to the interrupted regular question if it is still untested.
+  const retest=q.retest;
+  state.prompt=null;
+  if(retest && state.interrupted){
+    const saved=state.interrupted;
+    if(saved.id!==q.id && (saved.feedback || !placedRating(state,saved.id)))state.prompt=saved;
+  }
+  delete state.interrupted;
+  if(!retest)newPlacementQuestion();
+  save();
+  if(retest || !state.prompt)exitPlacementTest();
+  else render(true);
+}
+function placementEntry() {
+  const state=placementState(), counts=placementCounts(scopedCards(),state);
+  return '<button type="button" class="ui-btn ui-outline placement-entry" data-go="placement">'+icon('layers')+'<span><b>词汇摸底</b><small>已测 '+counts.tested+' / '+counts.total+' 词'+(state.weakOnly?' · 只学薄弱词':'')+'</small></span>'+icon('right',true)+'</button>';
+}
+function placementRows() {
+  const state=placementState(),needle=placementSearch.trim().toLowerCase();
+  const cards=scopedCards().filter(c=>{
+    const result=placedRating(state,c.id);
+    return result && (placementFilter==='all' || result===placementFilter)
+      && (!needle || c.word.toLowerCase().includes(needle) || c.meaning.includes(needle));
+  });
+  if(!cards.length)return '<p class="placement-copy">'+(needle?'没有匹配的测试记录。':'暂无这类测试记录。')+'</p>';
+  const size=20,pages=Math.ceil(cards.length/size);
+  placementPageIndex=Math.max(0,Math.min(placementPageIndex,pages-1));
+  const offset=placementPageIndex*size;
+  const rows=cards.slice(offset,offset+size).map(c=>'<button type="button" class="word-row" data-placement-retest="'+esc(c.id)+'"><span class="row-word">'+esc(c.word)+'</span><span class="row-spacer"></span><span class="row-value">'+placementLabels[placedRating(state,c.id)]+'</span>'+icon('right',true)+'</button>').join('');
+  const pager=pages>1?'<nav class="word-pages" aria-label="摸底结果分页"><button type="button" class="ui-btn ui-icon" data-placement-page="-1" aria-label="上一页"'+(placementPageIndex===0?' disabled':'')+'>'+icon('back')+'</button><span>'+ (placementPageIndex+1)+' / '+pages+'</span><button type="button" class="ui-btn ui-icon" data-placement-page="1" aria-label="下一页"'+(placementPageIndex===pages-1?' disabled':'')+'>'+icon('arrow')+'</button></nav>':'';
+  return pager+'<div class="list">'+rows+'</div>';
+}
+function placementHeader(title,back) {
+  return '<header class="placement-header"><button type="button" class="ui-btn ui-icon" data-act="'+back+'" aria-label="返回上一页">'+icon('back')+'</button><div><p>'+esc(activeBookLabel())+'</p><h1>'+title+'</h1></div></header>';
+}
+function placementPage() {
+  const state=placementState(), c=placementCounts(scopedCards(),state);
+  const available=c.unknown+c.unsure;
+  const filters=[['all','全部',c.tested],['known','会',c.known],['unknown','不会',c.unknown],['unsure','不确定',c.unsure]];
+  const more=c.tested<c.total || state.prompt;
+  const practice=state.weakOnly && (data.session || upcoming().length) ? '<button type="button" class="ui-btn ui-filled placement-next" data-act="start">练习薄弱词'+icon('arrow',true)+'</button>' : '';
+  const scope='<section class="placement-section"><h2>学习范围</h2><button type="button" class="ui-btn ui-outline placement-mode" role="switch" aria-checked="'+state.weakOnly+'" data-act="placement-mode"><span><b>只学薄弱词</b><small>只练标为「不会」或「不确定」的 '+available+' 个词</small></span><i aria-hidden="true"></i></button></section>';
+  return '<div class="page focus-shell placement-page">'+placementHeader('词汇摸底','placement-back')+
+    '<section class="placement-panel"><h2>已测 '+c.tested+' <small>/ '+c.total+' 词</small></h2><progress aria-label="已完成摸底的单词数" max="'+Math.max(1,c.total)+'" value="'+c.tested+'"></progress><p>会 '+c.known+' · 不会 '+c.unknown+' · 不确定 '+c.unsure+' · 未测 '+(c.total-c.tested)+'</p>'+
+    (more?'<button type="button" class="ui-btn ui-filled" data-act="placement-start">'+(c.tested || state.prompt?'继续摸底':'开始摸底')+icon('arrow',true)+'</button>':'<p>本词库已全部测完。选择下方任一词条可重测。</p>')+'</section>'+scope+practice+
+    '<section class="placement-section"><h2>摸底结果</h2>'+(c.tested?'<p class="placement-copy">点选词条可以重测或修正结果。</p><label class="searchbox">'+icon('search',true)+'<input type="search" data-placement-search placeholder="搜索已测单词" aria-label="搜索已测单词" value="'+esc(placementSearch)+'"></label><div class="chips">'+filters.map(([key,label,n])=>'<button type="button" data-placement-filter="'+key+'" aria-pressed="'+(placementFilter===key)+'" class="ui-btn ui-filter chip '+(placementFilter===key?'on':'')+'">'+label+' '+n+'</button>').join('')+'</div><div id="placement-results">'+placementRows()+'</div>':'<p class="placement-copy">作答后，这里会列出每个词的结果。</p>')+'</section></div>';
+}
+function placementTestPage() {
+  const state=placementState(),q=state.prompt;
+  if(!q || !byId(q.id))return placementPage();
+  const card=byId(q.id),c=placementCounts(scopedCards(),state), single=q.choices.length===1;
+  const show=q.revealed || Boolean(q.feedback), rating=placedRating(state,q.id);
+  const definition=show?'<div class="placement-answer"><h3>正确释义</h3><p>'+esc(card.meaning)+'</p></div>':'';
+  const resultLabels={correct:'答对了',wrong:'所选释义不匹配',unsure:'已标为不确定',unknown:'已标为不会',self:'已完成自评'};
+  const choice=id=>'<button type="button" class="ui-btn ui-outline placement-choice" data-placement-choice="'+esc(id)+'">'+esc(byId(id).meaning)+'</button>';
+  const mark=value=>'<button type="button" class="ui-btn ui-tonal" data-placement-mark="'+value+'">'+placementLabels[value]+'</button>';
+  const amend='<details class="placement-adjust"><summary>修正判断</summary><div class="chips">'+Object.entries(placementLabels).map(([key,label])=>'<button type="button" class="ui-btn ui-filter chip '+(rating===key?'on':'')+'" aria-pressed="'+(rating===key)+'" data-placement-amend="'+key+'">'+label+'</button>').join('')+'</div></details>';
+  let actions;
+  if(q.feedback){
+    const picked=q.feedback==='wrong' && byId(q.picked) ? '<p>你的选择 · '+esc(byId(q.picked).meaning)+'</p>' : '';
+    actions='<div class="placement-feedback"><h2 data-placement-focus tabindex="-1">'+resultLabels[q.feedback]+'</h2>'+picked+definition+'<p>当前判断 · '+placementLabels[rating]+'</p>'+amend+'</div><button type="button" class="ui-btn ui-filled placement-next" data-act="placement-next">'+(q.retest?'返回结果':c.tested===c.total?'查看结果':'下一词')+icon('arrow',true)+'</button>';
+  }else if(single){
+    actions='<h2>回想这个词的释义</h2>'+(show?definition+'<div class="placement-marks">'+mark('unknown')+mark('unsure')+mark('known')+'</div>':'<button type="button" class="ui-btn ui-filled" data-act="placement-reveal">揭晓并自评</button>');
+  }else{
+    actions='<h2>选择正确的中文释义</h2><div class="placement-choices">'+q.choices.map(choice).join('')+'</div><div class="placement-marks">'+mark('unknown')+mark('unsure')+'</div>';
+  }
+  return '<div class="page focus-shell placement-page">'+placementHeader(q.retest?'重新测试':'逐词摸底','placement-exit')+'<div class="placement-count">已测 '+c.tested+' / '+c.total+' 词</div>'+
+    '<article class="placement-cover '+esc(cardTone(card))+'"><div class="placement-art" aria-hidden="true">'+cardArt(card)+'</div><div><h2 lang="'+esc(card.lang||BOOKS[data.activeBook].lang||'en')+'"'+(!q.feedback?' data-placement-focus tabindex="-1"':'')+'>'+esc(card.word)+'</h2>'+(card.ipa?'<p>'+esc(card.ipa)+'</p>':'')+'</div>'+soundButton(card)+'</article><section class="placement-section">'+actions+'</section></div>';
 }
 
 function studyPage() {
@@ -1751,7 +2011,7 @@ function studyPage() {
     <div class="folio-swipe-hint" data-swipe-grade="good" aria-hidden="true">${icon('check')}记住了${swipeWhen('good')}</div>`;
   const explanation = revealed ? `<section class="review-answer folio-answer" aria-label="释义和例句">
       <div class="folio-definition-top"><h3 id="folio-definition"${focusAnswer}>${card.pos?`<span>${esc(card.pos)}</span>`:''}${esc(card.meaning)}</h3>${hideMeaning}</div>
-      ${card.example? `<div class="review-example"><p lang="en">${esc(card.example)}</p>${card.translation?`<p>${esc(card.translation)}</p>`:''}</div>` : ''}
+      ${card.example? `<div class="review-example"><p lang="${esc(card.lang||'en-US')}">${esc(card.example)}</p>${card.translation?`<p>${esc(card.translation)}</p>`:''}</div>` : ''}
       ${card.forms?`<p class="study-forms"><b>词形</b> ${esc(card.forms)}</p>`:''}
     </section>` : '<p class="review-prompt folio-prompt">回想中文意思，轻点词卡查看释义。</p>';
   const nextLabel=browsing && lookback===1 ? '返回当前词' : !browsing && !teaching && session.items.length===1 ? '完成本组' : '下一词';
@@ -1789,8 +2049,8 @@ function studyPage() {
               <button type="button" class="ui-btn ui-icon ui-on-cover review-sound" data-sound="${esc(card.id)}" aria-label="播放 ${esc(card.word)} 的发音">${icon('sound')}</button>
             </div>
             <div class="folio-word-block">
-              <h2 class="review-word${longWord}" lang="en"${focusWord}>${esc(card.word)}</h2>
-              ${card.ipa?`<div class="review-pronunciation"><span lang="en">${esc(card.ipa)}</span></div>`:''}
+              <h2 class="review-word${longWord}" lang="${esc(card.lang||'en-US')}"${focusWord}>${esc(card.word)}</h2>
+              ${card.ipa?`<div class="review-pronunciation"><span lang="${esc(card.lang||'en-US')}">${esc(card.ipa)}</span></div>`:''}
             </div>
           </div>
           ${explanation}
@@ -1963,11 +2223,19 @@ function drawDetail(){dialog.dataset.kind='word';const c=byId(chosen.id),fresh=c
  cancelAnimationFrame(forecastFrame);
  const initial=forecastResult(c,scenario);
 
- $('#sheet-body').innerHTML='<div class="section-head"><h2 id="sheet-title">'+(wordMode?'单词详情':'记忆预测')+'</h2><button class="ui-btn ui-icon iconbtn" data-act="close" aria-label="关闭详情">'+icon('close')+'</button></div>'+(wordMode?folioLookupCard(c,{mobile:true}):'<div class="row-between"><span class="dt-word" lang="en">'+esc(c.word)+'</span>'+soundButton(c)+'</div>')+
+ $('#sheet-body').innerHTML='<div class="section-head"><h2 id="sheet-title">'+(wordMode?'单词详情':'记忆预测')+'</h2><button class="ui-btn ui-icon iconbtn" data-act="close" aria-label="关闭详情">'+icon('close')+'</button></div>'+(wordMode?folioLookupCard(c,{mobile:true}):'<div class="row-between"><span class="dt-word" lang="'+esc(c.lang||'en-US')+'">'+esc(c.word)+'</span>'+soundButton(c)+'</div>')+
  '<p class="sheet-copy">'+(fresh?(c.dueDay===null?'新词在首次练习后排期。':'已浏览，安排在 '+dateText(c.dueDay)+' 复习。自评后生成回忆率预测。'):'距上次练习 '+(today()-c.lastDay)+' 天，今天的预计回忆率为 '+probability(c)+'。')+'</p><div class="section-head"><h3 class="subhead">复习后会怎样？</h3></div><div class="sheet-switch" role="group" aria-label="预览评分后的复习安排">'+[['current','当前'],['again','没记住'],['good','记住了']].map(([k,t])=>'<button class="ui-btn ui-segment chip '+(scenario===k?'on':'')+'" aria-pressed="'+(scenario===k)+'" data-scenario="'+k+'">'+t+'</button>').join('')+'</div>'+
  '<div class="fc-result">'+initial.html+'</div><span class="fc-announcement folio-sr" role="status" aria-atomic="true">'+initial.spoken+'</span><p class="sheet-copy">切换结果可预览排期，实际评分在练习时记录。</p>';
 }
-function speak(id){if(window.WordfolioAndroid){window.WordfolioAndroid.speak(byId(id).word);return}if(!('speechSynthesis' in window)){notify('当前设备暂不支持朗读，可查看音标。');return}const voice=new SpeechSynthesisUtterance(byId(id).word);voice.lang='en-US';voice.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')notify('当前无法朗读，可查看音标。')};speechSynthesis.cancel();speechSynthesis.speak(voice)}
+function speak(id) {
+ const card=byId(id), lang=card.lang||'en-US';
+ if(window.WordfolioAndroid){window.WordfolioAndroid.speak(card.word,lang);return}
+ if(!('speechSynthesis' in window)){notify('当前设备暂不支持朗读。');return}
+ const voice=new SpeechSynthesisUtterance(card.word);
+ voice.lang=lang;
+ voice.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')notify('当前设备无法朗读该语言。')};
+ speechSynthesis.cancel();speechSynthesis.speak(voice);
+}
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const motionTime = {press:140, exit:180, enter:240};
 const settleEase = 'cubic-bezier(.2,.8,.2,1)';
@@ -2138,9 +2406,21 @@ document.addEventListener('click',event=>{
   }
 },true);
 
-document.addEventListener('input',e=>{if(e.target.matches('.searchbox input')){search=e.target.value;libraryPageNumber=1;$('#words').innerHTML=libraryRows();libraryFilterChanged()}});
+document.addEventListener('input',e=>{if(e.target.hasAttribute('data-placement-search')){placementSearch=e.target.value;placementPageIndex=0;$('#placement-results').innerHTML=placementRows();return}if(e.target.matches('.searchbox input')){search=e.target.value;libraryPageNumber=1;$('#words').innerHTML=libraryRows();libraryFilterChanged()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(!b){if(e.target.closest('[data-folio-toggle]') && !window.getSelection()?.toString())toggleDefinition();return}
+ if(b.dataset.act==='placement-back'){if(history.state?.appFrom)history.back();else goto('today',true);return}
+ if(b.dataset.act==='placement-exit')return exitPlacementTest();
+ if(b.dataset.act==='placement-mode'){setPlacementMode(!placementState().weakOnly);render();main.querySelector('[data-act="placement-mode"]').focus({preventScroll:true});return}
+ if(b.dataset.act==='placement-start')return startPlacement();
+ if(b.dataset.act==='placement-next')return nextPlacement();
+ if(b.dataset.act==='placement-reveal'){placementState().prompt.revealed=true;save();render(true);return}
+ if(b.dataset.placementChoice!==undefined)return answerPlacement('choice',b.dataset.placementChoice);
+ if(b.dataset.placementMark)return answerPlacement(b.dataset.placementMark);
+ if(b.dataset.placementAmend){const q=placementState().prompt;if(!q?.feedback)return;setPlacedRating(q.id,b.dataset.placementAmend);save();render(true);return}
+ if(b.dataset.placementRetest){const p=placementState();if(p.prompt && !p.prompt.retest)p.interrupted=p.prompt;startPlacement(b.dataset.placementRetest);return}
+ if(b.dataset.placementFilter){placementFilter=b.dataset.placementFilter;placementPageIndex=0;render();main.querySelector('[data-placement-filter="'+placementFilter+'"]').focus({preventScroll:true});return}
+ if(b.dataset.placementPage){placementPageIndex+=Number(b.dataset.placementPage);$('#placement-results').innerHTML=placementRows();$('#placement-results .word-row')?.focus();return}
  if(b.dataset.act==='check-updates'){window.WordfolioAndroid?.checkForUpdates();return}
  if(b.dataset.act==='books')return showBookPicker();
  if(b.dataset.book&&Object.hasOwn(BOOKS,b.dataset.book)){

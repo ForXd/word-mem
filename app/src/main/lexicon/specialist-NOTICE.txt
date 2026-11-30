@@ -1,0 +1,61 @@
+医学与监管专业英语词书
+
+本版收录 421 个专业概念，配有 50 组原创英中例句。医学文献 161 条，医学职场 135 条，临床试验 GCP 174 条，FDA 指南阅读 218 条。179 个概念出现在多本词书中，同一专业义项共用学习进度。例如，sensitivity 在医学文献中指诊断试验的灵敏度，sensitivity analysis 则另列为“敏感性分析”。
+
+词条由 Wordfolio 按阅读与工作场景选编，中文释义和英中例句均为本项目撰写。这些是语言学习用的主题选集。释义说明术语在相应场景中的含义，具体工作中的规则、适用范围和最新版本以相应机构文件为准。除已有的通用专业名称、缩写和机构名外，词库未转载第三方词典条文、发表论文中的例句或指南原文。
+
+医学文献
+研究设计、效应指标、临床结局、偏倚与研究报告。NCI（美国国家癌症研究所）及其 SEER 项目用于核对癌症结局与统计术语，NLM（美国国家医学图书馆）用于核对文献检索和研究登记用语，ICMJE 用于核对论文结构与报告惯例。
+NCI SEER Glossary of Statistical Terms
+https://seer.cancer.gov/cgi-bin/glossary/glossary.pl
+NCI Dictionary of Cancer Terms — median survival
+https://www.cancer.gov/publications/dictionaries/cancer-terms/def/median-survival
+PubMed User Guide
+https://pubmed.ncbi.nlm.nih.gov/help/
+ClinicalTrials.gov Glossary
+https://clinicaltrials.gov/study-basics/glossary
+ICMJE — Preparing a Manuscript for Submission to a Medical Journal
+https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html
+
+医学职场
+交接班、问诊、查房、常见检查、用药核对、患者沟通与团队配合。AHRQ（美国医疗保健研究与质量局）的 TeamSTEPPS® 和 Teach-Back 资料用于核对交接与信息确认概念。MedlinePlus 为常用医疗英语参考。
+AHRQ TeamSTEPPS® Pocket Guide
+https://www.ahrq.gov/teamstepps-program/resources/pocket-guide/index.html
+AHRQ Health Literacy Universal Precautions Toolkit — Use the Teach-Back Method
+https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html
+NLM MedlinePlus — Understanding Medical Words
+https://medlineplus.gov/medwords/
+
+临床试验 GCP
+试验参与者与研究团队、知情同意、方案实施、记录、监查、质量管理及安全报告。概念参考 ICH E6(R3) 原则与附件 1，采用 FDA 2025 年 9 月定稿版本。文中中文释义由本项目编写。
+ICH E6(R3) Good Clinical Practice，FDA 指南与全文
+https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e6r3-good-clinical-practice-gcp
+https://www.fda.gov/media/169090/download
+FDA Good Clinical Practice resources
+https://www.fda.gov/about-fda/center-drug-evaluation-and-research-cder/good-clinical-practice
+
+FDA 指南阅读
+包括常见申报与审评措辞、加快开发和审评的项目、受试者结局与药物安全，也收录美国医疗器械的基础上市途径。具体资格和法律义务取决于适用情形。
+FDA Guidance Documents
+https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidances
+Drugs@FDA Glossary of Terms
+https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-glossary-terms
+Expedited Programs for Serious Conditions — Drugs and Biologics
+https://www.fda.gov/regulatory-information/search-fda-guidance-documents/expedited-programs-serious-conditions-drugs-and-biologics
+Patient-Focused Drug Development Glossary
+https://www.fda.gov/drugs/development-approval-process-drugs/patient-focused-drug-development-glossary
+Electronic Common Technical Document
+https://www.fda.gov/drugs/electronic-regulatory-submission-and-review/electronic-common-technical-document-ectd
+How to Study and Market Your Device
+https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance/how-study-and-market-your-device
+De Novo Classification Request
+https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/de-novo-classification-request
+FDA Inspection Observations
+https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-references/inspection-observations
+
+资料使用
+NCI 表明其产品中的文字通常可以注明来源后再用，另有说明的内容按其各自条件处理。FDA 表明其网站内容通常为公有领域，另有注明者除外。上述政策仅描述相应机构自身的材料。ICH 文件、AHRQ 项目名称、第三方资料和标识按各自权利说明处理，本项目仅就术语概念提供参考出处。资料核对日期为 2026 年 11 月 30 日。
+NCI Reuse of Information Policy
+https://www.cancer.gov/policies/copyright-reuse
+FDA Website Policies，Linking to or Copying Information on the FDA Website
+https://www.fda.gov/about-fda/about-website/website-policies

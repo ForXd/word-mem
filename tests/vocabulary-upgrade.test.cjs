@@ -9,7 +9,9 @@ const html = read('docs/word-memory.html');
 const oldRows = JSON.parse(read('app/src/main/lexicon/curated.json'));
 const dictionary = read('app/src/main/lexicon/words.json');
 const script = html.slice(html.indexOf('const Memory ='), html.indexOf('function navItem'))
-  .replace('/*wordfolio-native:lexicon*/ []', () => dictionary);
+  .replace('/*wordfolio-native:lexicon*/ []', () => dictionary)
+  .replace('/*wordfolio-native:specialist*/ []', () => read('app/src/main/lexicon/specialist.json'))
+  .replace('/*wordfolio-native:languages*/ []', () => read('app/src/main/lexicon/languages.json'));
 const storageKey = 'wordfolio-study-v2';
 
 function boot(storage) {
@@ -39,10 +41,10 @@ test('1.0.0 records survive catalog expansion, sparse saving, and another restar
   };
   const storage = new Map([[storageKey,JSON.stringify(old)]]);
   const readState = boot(storage);
-  assert.equal(readState('data.cards.length'), 9109);
-  assert.equal(readState('new Set(data.cards.map(c=>c.word.toLowerCase())).size'),9109);
+  assert.equal(readState("data.cards.filter(c=>c.books.some(k=>k==='ielts'||k==='toefl')).length"),9109);
+  assert.equal(readState('new Set(data.cards.map(c=>c.id)).size'),readState('data.cards.length'));
   assert.deepEqual(readState("['ielts','toefl'].map(k=>scopedCards(k).length)"),[5056,6977]);
-  assert.equal(readState('data.cards.filter(c=>c.books.length===2).length'),2924);
+  assert.equal(readState("data.cards.filter(c=>c.books.includes('ielts') && c.books.includes('toefl')).length"),2924);
   const index = new Map(readState('data.cards').map(c => [c.id,c]));
   for(const previous of records) {
     const current = index.get(previous.id);

@@ -48,6 +48,8 @@ public class MainActivity extends Activity {
     private TextToSpeech speech;
     private boolean speechReady;
     private String pendingWord;
+    private Locale pendingLocale = Locale.US;
+    private Locale activeVoiceLocale;
     private OnBackInvokedCallback backCallback;
 
     @Override protected void onCreate(Bundle state) {
@@ -176,9 +178,14 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void checkForUpdates() {
             postLocalAction(() -> updater.check(true));
         }
-        @JavascriptInterface public void speak(String word) {
+        @JavascriptInterface public void speak(String word, String languageTag) {
             if (word == null || word.trim().isEmpty() || word.length() > 120) return;
-            postLocalAction(() -> speakEnglish(word.trim()));
+            Locale locale;
+            if ("ja-JP".equals(languageTag)) locale = Locale.JAPAN;
+            else if ("fr-FR".equals(languageTag)) locale = Locale.FRANCE;
+            else if ("es-ES".equals(languageTag)) locale = Locale.forLanguageTag("es-ES");
+            else locale = Locale.US;
+            postLocalAction(() -> requestSpeech(word.trim(), locale));
         }
 
         private void postLocalAction(Runnable action) {
@@ -189,8 +196,9 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void speakEnglish(String word) {
+    private void requestSpeech(String word, Locale locale) {
         pendingWord = word;
+        pendingLocale = locale;
         if (speech == null) {
             speech = new TextToSpeech(getApplicationContext(), result ->
                     mainHandler.post(() -> prepareSpeech(result)));
@@ -201,22 +209,7 @@ public class MainActivity extends Activity {
 
     private void prepareSpeech(int result) {
         if (isDestroyed() || speech == null) return;
-        if (result == TextToSpeech.SUCCESS) {
-            speechReady = speech.setLanguage(Locale.US) >= TextToSpeech.LANG_AVAILABLE;
-            // Prefer an installed English voice so the same word can be heard offline.
-            Set<Voice> voices = speech.getVoices();
-            if (voices != null) {
-                Voice choice = null;
-                for (Voice voice : voices) {
-                    if (!"en".equals(voice.getLocale().getLanguage()) || voice.isNetworkConnectionRequired()) continue;
-                    Set<String> features = voice.getFeatures();
-                    if (features != null && features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
-                    if (choice == null) choice = voice;
-                    if (Locale.US.equals(voice.getLocale())) {choice = voice; break;}
-                }
-                if (choice != null && speech.setVoice(choice) == TextToSpeech.SUCCESS) speechReady = true;
-            }
-        }
+        speechReady = result == TextToSpeech.SUCCESS;
         if (speechReady) {
             playPendingWord();
         } else {
@@ -229,17 +222,36 @@ public class MainActivity extends Activity {
         if (pendingWord == null) return;
         String word = pendingWord;
         pendingWord = null;
+        if (!pendingLocale.equals(activeVoiceLocale)) {
+            if (speech.setLanguage(pendingLocale) < TextToSpeech.LANG_AVAILABLE) {
+                activeVoiceLocale = null;
+                showSpeechUnavailable();
+                return;
+            }
+            // Prefer a locally installed voice in the learner's selected language.
+            Set<Voice> voices = speech.getVoices();
+            Voice choice = null;
+            if (voices != null) for (Voice voice : voices) {
+                if (!pendingLocale.getLanguage().equals(voice.getLocale().getLanguage()) || voice.isNetworkConnectionRequired()) continue;
+                if (voice.getFeatures() != null && voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
+                if (choice == null) choice = voice;
+                if (pendingLocale.equals(voice.getLocale())) {choice = voice; break;}
+            }
+            if (choice != null) speech.setVoice(choice);
+            activeVoiceLocale = pendingLocale;
+        }
         if (speech.speak(word, TextToSpeech.QUEUE_FLUSH, null, "word:" + word) == TextToSpeech.ERROR)
             showSpeechUnavailable();
     }
 
     private void showSpeechUnavailable() {
         if (!isFinishing() && !isDestroyed()) Toast.makeText(this,
-                "当前设备暂时无法朗读英文，可查看词卡上的音标。", Toast.LENGTH_SHORT).show();
+                "当前设备无法朗读该语言，可在系统语音设置中安装对应语音。", Toast.LENGTH_SHORT).show();
     }
 
     private void releaseSpeech() {
         speechReady = false;
+        activeVoiceLocale = null;
         pendingWord = null;
         if (speech != null) {speech.shutdown(); speech = null;}
     }

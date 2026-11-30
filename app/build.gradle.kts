@@ -5,6 +5,9 @@ abstract class BundleWebApp : DefaultTask() {
     @get:InputFile abstract val notice: RegularFileProperty
     @get:Input abstract val releaseVersion: Property<String>
     @get:InputFile abstract val words: RegularFileProperty
+    @get:InputFile abstract val specialist: RegularFileProperty
+    @get:InputFile abstract val languages: RegularFileProperty
+    @get:InputFiles abstract val courseNotices: ConfigurableFileCollection
     @get:OutputDirectory abstract val assets: DirectoryProperty
 
     @TaskAction fun bundle() {
@@ -15,18 +18,28 @@ abstract class BundleWebApp : DefaultTask() {
         output.parentFile.mkdirs()
         // Embedded JSON must not terminate the surrounding HTML script.
         val lexicon = words.get().asFile.readText().replace("<", "\\u003c")
-        val licenseText = groovy.json.JsonOutput.toJson(notice.get().asFile.readText()).replace("<", "\\u003c")
+        val notices = listOf(notice.get().asFile) + courseNotices.files.sortedBy { it.name }
+        val licenseText = groovy.json.JsonOutput.toJson(notices.joinToString("\n\n") { it.readText() }).replace("<", "\\u003c")
         val licenseMarker = "/*wordfolio-native:license*/ \"\""
         val versionMarker = "/*wordfolio-native:version*/ ''"
         check(template.contains(licenseMarker) && template.contains(versionMarker))
-        output.writeText(template.replace(marker, lexicon).replace(licenseMarker, licenseText)
-            .replace(versionMarker, groovy.json.JsonOutput.toJson(releaseVersion.get())))
+        var page = template.replace(marker, lexicon).replace(licenseMarker, licenseText)
+            .replace(versionMarker, groovy.json.JsonOutput.toJson(releaseVersion.get()))
+        for ((name, file) in listOf("specialist" to specialist, "languages" to languages)) {
+            val courseMarker = "/*wordfolio-native:$name*/ []"
+            check(page.contains(courseMarker)) { "Missing course insertion point: $name" }
+            page = page.replace(courseMarker, file.get().asFile.readText().replace("<", "\\u003c"))
+        }
+        output.writeText(page)
     }
 }
 androidComponents.onVariants { variant ->
     val bundle = tasks.register<BundleWebApp>("bundleWordfolio" + variant.name.replaceFirstChar { it.uppercase() }) {
         ui.set(rootProject.layout.projectDirectory.file("docs/word-memory.html"))
         words.set(layout.projectDirectory.file("src/main/lexicon/words.json"))
+        specialist.set(layout.projectDirectory.file("src/main/lexicon/specialist.json"))
+        languages.set(layout.projectDirectory.file("src/main/lexicon/languages.json"))
+        courseNotices.from("src/main/lexicon/specialist-NOTICE.txt", "src/main/lexicon/languages-NOTICE.txt")
         notice.set(layout.projectDirectory.file("src/main/lexicon/NOTICE.txt"))
         releaseVersion.set(variant.outputs.single().versionName)
     }
@@ -40,8 +53,8 @@ android {
         applicationId = "cn.wordfolio.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10100
-        versionName = "1.1.0"
+        versionCode = 10200
+        versionName = "1.2.0"
     }
     val storePath = providers.environmentVariable("WORDFOLIO_KEYSTORE").orNull
     if (storePath != null) {
