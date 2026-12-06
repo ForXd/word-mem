@@ -2,7 +2,7 @@
 
 面向考试备考、医学英语和多语种学习的 Android 离线背词工具。打开即进入当前词书的学习卡，未完成的练习会回到上次那张。点按可查看或收起释义，上滑下一词，下滑回看上一词。想给自己评分时，揭晓后可左滑「没记住」或右滑「记住了」。遗忘曲线会根据自评调整下次复习日期。
 
-[下载最新 APK](https://github.com/ForXd/word-mem/releases/latest) · [交互与排期设计](docs/android-word-learning-plan.md) · [1.5.0 学习页、更多与今日计划](docs/wordfolio-1.5.png)
+[下载最新 APK](https://github.com/ForXd/word-mem/releases/latest) · [交互与排期设计](docs/android-word-learning-plan.md) · [学习词卡正反面](docs/wordfolio-1.5.1.png)
 
 ## 安装与学习
 
@@ -57,7 +57,7 @@
 
 ```sh
 ./gradlew :app:assembleRelease
-python3 scripts/prepare_release.py app/build/outputs/apk/release/app-release.apk 1.5.0 --out app/build/distribution
+python3 scripts/prepare_release.py app/build/outputs/apk/release/app-release.apk 1.5.1 --out app/build/distribution
 ```
 
-将生成的 APK 和 `update.json` 一起附到与版本对应的正式标签（如 `v1.5.0`）。应用先读取 Releases API，网络故障时可以使用最新 Release 的 `update.json` 获取同一安装包。更新流程参考了 [pocket-live](https://github.com/ForXd/pocket-live)。
+将生成的 APK 和 `update.json` 一起附到与版本对应的正式标签（如 `v1.5.1`）。应用先读取 Releases API，网络故障时可以使用最新 Release 的 `update.json` 获取同一安装包。更新流程参考了 [pocket-live](https://github.com/ForXd/pocket-live)。

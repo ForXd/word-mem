@@ -441,13 +441,6 @@ svg.fc-graph{width:100%;height:120px;max-height:none;display:block;overflow:visi
   color:var(--md-on-surface);border-radius:24px;
   box-shadow:0 0 0 1px color-mix(in srgb,var(--md-outline-variant) 72%,transparent),0 3px 5px -3px #25193833,0 18px 36px -21px #25193855;
 }
-.m3-study .folio-surface{
-  position:relative;overflow:hidden;display:flex;flex-direction:column;
-  min-height:clamp(220px,36dvh,300px);padding:16px clamp(18px,5.5cqw,32px) 29px;
-  background:#100e10;
-  color:#fff;
-}
-.m3-study .folio-surface>:is(.folio-meta,.folio-word-block){position:relative;z-index:1}
 .m3-study .folio-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .m3-study .folio-meta .review-stage{
   padding:0;min-height:0;gap:7px;border-radius:0;background:transparent;color:#fff;
@@ -470,20 +463,6 @@ svg.fc-graph{width:100%;height:120px;max-height:none;display:block;overflow:visi
 .m3-study .folio-word-block .review-pronunciation{
   display:block;margin-top:9px;color:#f0eaf9;font:400 1.03rem/1.5 Roboto,Arial,sans-serif;overflow-wrap:anywhere;
 }
-.m3-study .folio-prompt,.m3-study .folio-answer{position:relative;max-width:none;margin:0;overflow-wrap:anywhere}
-.m3-study .folio-prompt{
-  color:var(--md-on-surface-variant);padding:18px clamp(18px,5.5cqw,32px);
-  font-size:.88rem;line-height:1.55
-}
-.m3-study .folio-answer{padding:21px clamp(18px,5.5cqw,32px) 24px;animation:none}
-.m3-study .folio-answer h3{margin:0 0 13px;gap:5px 10px;font-size:1.48rem;line-height:1.38;color:var(--md-on-surface);font-weight:620}
-.m3-study .folio-answer h3 span{font-size:.75rem;letter-spacing:.04em;font-weight:530;color:var(--md-on-surface-variant)}
-.m3-study .folio-answer .review-example{
- background:transparent;border-radius:0;border-top:1px solid var(--md-outline-variant);
- padding:13px 0 0
-}
-.m3-study .folio-answer .review-example p{font-size:1.06rem;line-height:1.47;color:var(--md-on-surface)}
-.m3-study .folio-answer .review-example p + p{font-size:.875rem;color:var(--md-on-surface-variant);margin-top:5px;line-height:1.55}
 .m3-study .review-controls-inner{max-width:560px}
 .m3-study .review-note{font-size:.79rem}
 .m3-study .review-grade-label{margin:0 0 8px}
@@ -493,15 +472,6 @@ svg.fc-graph{width:100%;height:120px;max-height:none;display:block;overflow:visi
 }
 .m3-study .review-choice:hover,.m3-study .review-choice:active{background:var(--md-primary-container)}
 .m3-study .folio-card[data-folio-swipe]{touch-action:pan-y pinch-zoom}
-.m3-study .folio-definition-top{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;margin-bottom:12px}
-.m3-study .folio-definition-top h3{flex:1 1 9rem;margin:0}
-.m3-study .folio-hide{
- display:inline-flex;align-items:center;justify-content:center;gap:2px;min-height:48px;min-width:48px;
- margin:-6px 0 -6px auto;padding:6px 3px;background:transparent;color:var(--md-primary);
- border:0;border-radius:10px;font-family:inherit;font-size:.82rem;font-weight:550;line-height:1.4
-}
-.m3-study .folio-hide:hover,.m3-study .folio-hide:active{background:var(--md-surface-high)}
-.m3-study .folio-hide .ic{transform:rotate(180deg)}
 .m3-study .folio-swipe-hint{
  position:absolute;z-index:3;left:50%;top:clamp(68px,10dvh,94px);transform:translate(-50%,-2px);
  display:inline-flex;align-items:center;gap:7px;border-radius:999px;max-width:96%;
@@ -513,19 +483,12 @@ svg.fc-graph{width:100%;height:120px;max-height:none;display:block;overflow:visi
 .m3-study .folio-card[data-swipe-intent="again"] [data-swipe-grade="again"],
 .m3-study .folio-card[data-swipe-intent="good"] [data-swipe-grade="good"]{opacity:1}
 @media(hover:hover){.folio-card[data-folio-toggle]{cursor:pointer}}
-@media(prefers-reduced-motion:no-preference){
- .folio-definition-top,.folio-answer .review-example{animation:folio-answer-entry .16s ease-out both}
- @keyframes folio-answer-entry{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
-}
 @media(min-width:680px){
  .m3-study .folio-position{max-width:640px}
- .m3-study .folio-surface{min-height:260px;padding-top:18px}
 }
 @media(max-height:675px){
  .m3-study .folio-position{padding-block:12px}
- .m3-study .folio-surface{min-height:170px;padding-block:11px 21px}
  .m3-study .folio-word-block{padding-top:15px}
- .m3-study .folio-answer{padding-block:14px 16px}
 }
 @media(max-width:355px){.m3-study .folio-position{padding-inline:max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-right,0px))}}
 .folio-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -976,33 +939,37 @@ body :is(#words,.mh-word-list) .folio-entry[aria-current=true] {background:var(-
 #wordfolio .study-book,#wordfolio .study-more {--btn-bg:transparent;--btn-ink:#f4e7dc}
 #wordfolio .study-book {padding-inline:0 8px;color:var(--ui-on-tonal)}
 .m3-study .folio-position {max-width:590px;padding-block:12px 18px}
-.m3-study .folio-card {background:#1c1919;border:1px solid #3c322c;box-shadow:none;border-radius:24px}
+.m3-study .folio-card {display:flex;flex-direction:column;min-height:clamp(265px,47vh,450px);
+  min-height:clamp(265px,47dvh,450px);background:#1b1818;border:1px solid #3c322c;box-shadow:none;border-radius:24px}
 .m3-study .folio-deck::before,.m3-study .folio-deck::after {content:none}
-.m3-study .folio-surface {min-height:0;padding:12px 18px 21px;background:#100e10}
-.m3-study .folio-meta {min-height:48px}
+.m3-study .folio-meta {min-height:48px;padding:12px 16px 0}
 .m3-study .folio-meta .review-stage {color:#ffbd8d;font-weight:650}
 .m3-study .folio-meta .review-stage .ic {color:inherit}
-.study-key {align-self:center;display:block;object-fit:contain;width:100%;height:clamp(110px,22dvh,220px);pointer-events:none;mix-blend-mode:lighten}
-.folio-card[data-folio-state=question] .study-key {height:clamp(150px,30dvh,290px)}
-.m3-study .folio-word-block {text-align:center;margin:0;padding-top:4px}
+.m3-study .study-core {
+  flex:1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+  padding:24px clamp(16px,5cqw,32px);text-align:center
+}
+.m3-study .folio-word-block {text-align:center;margin:0;padding:0}
 .m3-study .folio-word-block .review-word {font-weight:730;letter-spacing:-.05em;text-shadow:none}
-.m3-study .folio-word-block .review-pronunciation {color:#d9c4b5;margin-top:5px}
-.m3-study .folio-prompt {padding:16px;text-align:center;color:#e5d5ca}
-.m3-study .folio-answer {padding:17px 20px 19px;background:#241e1b}
-.m3-study .folio-answer .review-example {border-color:#473932}
+.m3-study .folio-word-block .review-pronunciation {color:#cab6aa;margin-top:7px}
+.study-meaning {margin:18px 0 0;color:#ffb784;font:650 clamp(1.45rem,7cqw,2.25rem)/1.38 var(--md-type);overflow-wrap:anywhere;text-wrap:balance}
+.study-meaning small {color:#c7b6ab;font:500 .78rem/1.4 var(--md-type)}
+.study-notes {margin:0 clamp(16px,5cqw,32px);padding:15px 0 19px;border-top:1px solid #43372f;overflow-wrap:anywhere}
+.study-notes p {margin:0;color:#e1d6cf;font:400 1rem/1.5 var(--md-type)}
+.study-notes .study-translation {margin-top:4px;color:#baaea6;font-size:.86rem}
+.m3-study .folio-prompt {margin:0;padding:12px 16px 20px;text-align:center;color:#bfb0a6;font-size:.86rem}
+.m3-study .flip-outgoing {position:absolute;left:0;z-index:2;pointer-events:none}
 #wordfolio .review-sound {--btn-bg:#231f1d;--btn-stroke:#554437;--btn-ink:#ffe0c7}
 .m3-study .review-controls-inner {gap:8px}
 .study-paging {flex-wrap:nowrap}
 #wordfolio .study-paging>[data-act=previous-word] {padding:0;--btn-bg:var(--ui-tonal);border-radius:15px}
-#wordfolio .study-paging .study-reveal {flex:2;min-width:0}
-#wordfolio .study-paging .review-primary {min-width:0}
+#wordfolio .study-paging .study-reveal {flex:1.4;min-width:0;padding-inline:10px;--btn-bg:#ffb579;--btn-ink:#2a1b11}
+#wordfolio .study-paging .review-primary {min-width:0;padding-inline:10px}
 #wordfolio .review-choices .ui-rating {border-radius:14px;--btn-ink:#ffdec1;--btn-bg:#3c2c24}
 #wordfolio .review-choices [data-grade=good] {--btn-ink:#2a1b11;--btn-bg:#ffb579}
 .review-snackbar {background:#332d2a;color:#fff8ef}
 .rest-key {width:min(100%,280px);height:auto;mix-blend-mode:lighten}
 @media(max-height:675px) {
-  .m3-study .study-key {height:85px}
-  .m3-study .folio-card[data-folio-state=question] .study-key {height:130px}
   .m3-study .folio-position {padding-block:8px}
 }
 
@@ -2344,18 +2311,17 @@ function studyPage() {
     : card.lastDay === null ? '直接翻到下一词，明天再复习。'
     : `距上次练习 ${Math.max(0, day - card.lastDay)} 天，预计回忆率 ${probability(card)}。`;
   const face = browsing ? 'history' : teaching ? 'teaching' : revealed ? 'answer' : 'question';
-  const hideMeaning = teaching || browsing ? '' : `<button type="button" class="ui-btn ui-text folio-hide" data-act="reveal" aria-expanded="true" aria-controls="folio-definition">收起释义${icon('expand',true)}</button>`;
   const swipeWhen = grade => '<small>'+gapText(Memory.interval(card,grade,day))+'复习</small>';
   const swipeFeedback = teaching || browsing ? '' : `<div class="folio-swipe-hint" data-swipe-grade="again" aria-hidden="true">${icon('again')}没记住${swipeWhen('again')}</div>
     <div class="folio-swipe-hint" data-swipe-grade="good" aria-hidden="true">${icon('check')}记住了${swipeWhen('good')}</div>`;
-  const explanation = revealed ? `<section class="review-answer folio-answer" aria-label="释义和例句">
-      <div class="folio-definition-top"><h3 id="folio-definition"${focusAnswer}>${card.pos?`<span>${esc(card.pos)}</span>`:''}${esc(card.meaning)}</h3>${hideMeaning}</div>
-      ${card.example? `<div class="review-example"><p lang="${esc(card.lang||'en-US')}">${esc(card.example)}</p>${card.translation?`<p>${esc(card.translation)}</p>`:''}</div>` : ''}
-      ${card.forms?`<p class="study-forms"><b>词形</b> ${esc(card.forms)}</p>`:''}
-    </section>` : '<p class="review-prompt folio-prompt">轻点词卡，揭晓释义</p>';
+  const meaning = revealed ? `<h3 class="study-meaning" id="folio-definition"${focusAnswer}>${card.pos?`<small>${esc(card.pos)}</small> `:''}${esc(card.meaning)}</h3>` : '';
+  const notes = revealed && (card.example || card.forms) ? `<section class="study-notes" aria-label="例句和词形">
+    ${card.example?`<p lang="${esc(card.lang||'en-US')}">${esc(card.example)}</p>${card.translation?`<p class="study-translation">${esc(card.translation)}</p>`:''}`:''}
+    ${card.forms?`<p class="study-forms"><b>词形</b> ${esc(card.forms)}</p>`:''}
+  </section>` : '';
   const nextLabel=browsing && lookback===1 ? '返回当前词' : !browsing && !teaching && session.items.length===1 ? '完成本组' : '下一词';
   const hasPrevious=lookback < trail.length;
-  const revealAction=face==='question' ? '<button type="button" class="ui-btn ui-filled study-reveal" data-act="reveal" aria-expanded="false">查看释义</button>' : '';
+  const revealAction=face==='question' ? '<button type="button" class="ui-btn ui-filled study-reveal" data-act="reveal" aria-expanded="false">查看释义</button>' : face==='answer' ? '<button type="button" class="ui-btn ui-text" data-act="reveal" aria-expanded="true" aria-controls="folio-definition">收起释义</button>' : '';
   const ratingActions=face==='answer' ? `<div role="group" aria-label="可选自评"><div class="review-choices">${studyScheduleChoice(card,'again',day)}${studyScheduleChoice(card,'good',day)}</div></div>` : '';
   const nextAction=teaching && !browsing ? 'learn' : 'next-word';
   const actions=`${ratingActions}<div class="study-paging">
@@ -2374,18 +2340,19 @@ function studyPage() {
           <strong class="folio-guide-more">继续滑动</strong><strong class="folio-guide-done">松手确认</strong>
         </div></div>` : ''}
         <article class="folio-card ${esc(cardTone(card))}${revealed?' is-revealed':''}" aria-label="${browsing?'回看的词卡':'当前词卡'}" data-folio-state="${face}" data-folio-swipe${teaching||browsing?'':' data-folio-toggle'}>
-          <div class="folio-surface">
-            <div class="folio-meta">
-              <span class="review-stage">${icon(teaching?'book':item.kind==='retry'?'again':'layers',true)}${stage}</span>
-              <button type="button" class="ui-btn ui-icon ui-on-cover review-sound" data-sound="${esc(card.id)}" aria-label="播放 ${esc(card.word)} 的发音">${icon('sound')}</button>
-            </div>
-            <img class="study-key" src="art/folio-key.webp" width="864" height="576" alt="" draggable="false">
-            <div class="folio-word-block">
+          <div class="folio-meta">
+            <span class="review-stage">${icon(teaching?'book':item.kind==='retry'?'again':'layers',true)}${stage}</span>
+            <button type="button" class="ui-btn ui-icon ui-on-cover review-sound" data-sound="${esc(card.id)}" aria-label="播放 ${esc(card.word)} 的发音">${icon('sound')}</button>
+          </div>
+          <div class="study-core">
+            <div class="folio-word-block folio-surface">
               <h2 class="review-word${longWord}" lang="${esc(card.lang||'en-US')}"${focusWord}>${esc(card.word)}</h2>
               ${card.ipa?`<div class="review-pronunciation"><span lang="${esc(card.lang||'en-US')}">${esc(card.ipa)}</span></div>`:''}
             </div>
+            ${meaning}
           </div>
-          ${explanation}
+          ${notes}
+          ${revealed?'':'<p class="folio-prompt">轻点词卡，揭晓释义</p>'}
           ${swipeFeedback}
           <span class="folio-page-hint" aria-hidden="true" data-step="next">${nextLabel}</span>
           <span class="folio-page-hint" aria-hidden="true" data-step="previous">${hasPrevious?'上一词':'本组第一张'}</span>
@@ -2614,13 +2581,31 @@ function toggleDefinition() {
   const session = data.session;
   const previous = main.querySelector('[data-folio-toggle]');
   if (!previous || !session || session.items[0].kind==='new') return;
-  const top = previous.getBoundingClientRect().top;
+  const rect = previous.getBoundingClientRect();
   session.revealed = !session.revealed;
   save();
   render(true);
   const card = main.querySelector('.folio-card');
-  const shift = Math.max(-96, Math.min(96, top - card.getBoundingClientRect().top));
-  animateFolio(card, [{transform:'translateY('+shift+'px)'},{transform:'none'}],motionTime.enter);
+  if (reducedMotion.matches || !card?.animate) return;
+  // State is already committed. Only the departing face is carried across the render.
+  previous.inert = true;
+  previous.setAttribute('aria-hidden','true');
+  previous.removeAttribute('data-folio-swipe');
+  previous.removeAttribute('data-folio-toggle');
+  previous.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+  previous.classList.add('flip-outgoing');
+  const bounds = card.getBoundingClientRect();
+  Object.assign(previous.style,{top:(rect.top-bounds.top)+'px',width:rect.width+'px',height:rect.height+'px'});
+  card.after(previous);
+  const direction = session.revealed ? 1 : -1;
+  const offset = (rect.top+rect.height/2) - (bounds.top+bounds.height/2);
+  const edge = (angle,dy=0)=>'translateY('+dy+'px) perspective(1000px) rotateY('+angle+'deg)';
+  const half = motionTime.press;
+  const exit = previous.animate([{transform:edge(0)},{transform:edge(direction*90,-offset/2)}],
+    {duration:half,easing:'ease-in',fill:'forwards'});
+  card.animate([{transform:edge(-direction*90,offset/2)},{transform:edge(0)}],
+    {delay:half,duration:half,easing:'ease-out',fill:'backwards'});
+  exit.finished.then(()=>previous.remove(),()=>previous.remove());
 }
 function gradeCard(value, gesture=null) {
   const card = main.querySelector('.folio-card[data-folio-state="answer"]');
