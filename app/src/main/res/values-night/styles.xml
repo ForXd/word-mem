@@ -3,7 +3,7 @@
         <item name="android:fontFamily">sans</item>
         <item name="android:colorAccent">@color/control_brand</item>
         <item name="android:alertDialogTheme">@style/WordfolioAlert</item>
-        <item name="android:windowBackground">#17131B</item>
+        <item name="android:windowBackground">@color/stage</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

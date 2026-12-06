@@ -3,7 +3,6 @@ package cn.wordfolio.app;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
-import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -82,9 +81,7 @@ public class MainActivity extends Activity {
     }
 
     private void configureWindow() {
-        boolean dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES;
-        int surface = Color.parseColor(dark ? "#141218" : "#fdf8fd");
+        int surface = getColor(R.color.stage);
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(surface);
         web.setBackgroundColor(surface);
@@ -93,8 +90,8 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
         if (Build.VERSION.SDK_INT >= 29) getWindow().setNavigationBarContrastEnforced(false);
         WindowInsetsControllerCompat systemBars = WindowCompat.getInsetsController(getWindow(), root);
-        systemBars.setAppearanceLightStatusBars(!dark);
-        systemBars.setAppearanceLightNavigationBars(!dark);
+        systemBars.setAppearanceLightStatusBars(false);
+        systemBars.setAppearanceLightNavigationBars(false);
         ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
             Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());

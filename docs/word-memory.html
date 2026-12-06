@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fdf8fd" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#131214">
 <title>词序 Wordfolio · 今日学习</title>
 <style>
 :root{
@@ -190,7 +189,6 @@ dialog .curve-chart{height:126px;max-height:none}
 .mh-plan{grid-area:plan;border-radius:24px;padding:20px;background:var(--mh-container);color:var(--mh-on-container);align-self:start}
 .mh-plan-main{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .mh-plan-content{min-width:0}
-.mh-plan-symbol{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin-block-end:8px;border-radius:12px;background:color-mix(in srgb,var(--mh-on-container) 8%,transparent);color:var(--mh-primary)}
 .mh-plan h2,.mh-curve h2,.mh-section-heading h2{font-size:1.125rem;font-weight:560;line-height:1.4;letter-spacing:0}
 .mh-plan h2{font-size:1.25rem}
 .mh-legend{display:grid;gap:3px;margin-block-start:8px}
@@ -199,12 +197,6 @@ dialog .curve-chart{height:126px;max-height:none}
 .mh-legend i{width:8px;height:8px;border-radius:50%;background:var(--mh-primary)}
 .mh-legend span:nth-child(2) i{background:var(--mh-accent)}
 .mh-explainer{margin-top:8px;font-size:.875rem;line-height:1.5}
-.mh-ring{position:relative;width:108px;max-width:40%;aspect-ratio:1;flex:none}
-.mh-ring svg{width:100%;height:100%;display:block}
-.mh-ring-track{stroke:var(--mh-ring-track)}.mh-ring-primary{stroke:var(--mh-primary)}.mh-ring-new{stroke:var(--mh-accent)}
-.m3-home .mh-ring-count{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.2}
-.m3-home .mh-ring-count b{font:480 clamp(1.6rem,7.25vw,2.55rem)/1 Roboto,"PingFang SC",system-ui,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
-.m3-home .mh-ring-count span{margin-top:3px;font-size:.75rem;line-height:1.3;letter-spacing:0}
 .mh-start{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;margin-top:17px;padding:9px 16px;border-radius:999px;background:var(--mh-primary);color:var(--mh-on-primary);font-size:.9375rem;line-height:1.5;font-weight:600}
 .mh-start:hover{background:color-mix(in srgb,var(--mh-primary) 91%,var(--mh-on-primary))}
 .mh-start .ic{width:18px;height:18px}
@@ -248,11 +240,11 @@ dialog .curve-chart{height:126px;max-height:none}
 @media(min-width:930px){
  .mh-appbar{padding-block:10px 17px;min-height:95px}.mh-appbar h1{font-size:2rem}
  .mh-body{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:"plan curve" "queue week";gap:24px}
- .mh-plan{padding:23px}.mh-ring{width:115px}.m3-home .mh-curve{padding:20px 21px 13px;align-self:stretch}
+ .mh-plan{padding:23px}.m3-home .mh-curve{padding:20px 21px 13px;align-self:stretch}
  .m3-home .mh-plot .curve-chart{height:112px}
  .mh-week{margin-top:5px}
 }
-@media(max-width:359px){.mh-appbar{gap:6px}.mh-appbar h1{font-size:1.65rem}.mh-book-switch{gap:4px;padding-inline:6px}.mh-plan{padding:16px}.mh-ring{width:92px}.mh-word-leading{width:31px;height:31px}.mh-word-row{gap:8px;padding-inline:10px}}
+@media(max-width:359px){.mh-appbar{gap:6px}.mh-appbar h1{font-size:1.65rem}.mh-book-switch{gap:4px;padding-inline:6px}.mh-plan{padding:16px}.mh-word-leading{width:31px;height:31px}.mh-word-row{gap:8px;padding-inline:10px}}
 @media(max-height:480px){.mh-appbar{position:static;min-height:64px}}
 .m3-home{max-width:660px;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) calc(98px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 @media(min-width:600px){.m3-home{padding:env(safe-area-inset-top,0px) clamp(20px,3vw,44px) max(30px,env(safe-area-inset-bottom,0px))}}
@@ -437,11 +429,7 @@ svg.fc-graph{width:100%;height:120px;max-height:none;display:block;overflow:visi
  .ink-plum{--folio-tint:#382b39;--folio-on-tint:#e7bddc}.ink-indigo{--folio-tint:#282e40;--folio-on-tint:#c1cff7}
  .ink-teal{--folio-tint:#203631;--folio-on-tint:#a6d7c2}.ink-ochre{--folio-tint:#392e25;--folio-on-tint:#e6c8a0}
 }
-.m3-home .mh-plan,.summary .sum-cover{background:linear-gradient(114deg,#35253f,#513653 70%,#66435b);color:#fff7fb}
-.m3-home .mh-plan{--mh-on-container:#fff6fc;--mh-primary:#ecd3ea;--mh-on-primary:#3d263e;--mh-accent:#b2cab9;--mh-ring-track:#795e79}
-.m3-home .mh-plan-symbol{color:#f0d9e9;background:#ffffff19}
-.m3-home .mh-plan .mh-start{background:#f3def0;color:#3d263e}
-.m3-home .mh-ring-count b,.m3-home .mh-ring-count span,.m3-home .mh-plan .mh-explainer,.summary .sum-cover :is(h2,span,p){color:inherit}
+.summary .sum-cover :is(h2,span,p){color:inherit}
 /* The cover and answer leaf share a single edge in every learning state. */
 .m3-study .review-scroll{scroll-padding-block:16px}
 .m3-study .folio-position{
@@ -456,8 +444,7 @@ svg.fc-graph{width:100%;height:120px;max-height:none;display:block;overflow:visi
 .m3-study .folio-surface{
   position:relative;overflow:hidden;display:flex;flex-direction:column;
   min-height:clamp(220px,36dvh,300px);padding:16px clamp(18px,5.5cqw,32px) 29px;
-  background:var(--study-pattern,none) right center / 75% 100% no-repeat,
-    linear-gradient(117deg,var(--folio-deep,#39296a) 8%,var(--folio-mid,#50417e) 100%);
+  background:#100e10;
   color:#fff;
 }
 .m3-study .folio-surface>:is(.folio-meta,.folio-word-block){position:relative;z-index:1}
@@ -853,7 +840,7 @@ html[data-detail-motion=return]::view-transition-group(*){animation-duration:240
 .placement-panel,.placement-feedback{background:var(--md-surface-low);border:1px solid var(--md-outline-variant);border-radius:20px;padding:18px}
 .placement-panel h2,.placement-section h2{margin:0 0 10px;font:600 1.15rem/1.35 var(--md-type)}
 .placement-panel h2 small{font-size:.875rem;color:var(--md-on-surface-variant)}
-.placement-panel progress{width:100%;height:.6rem;accent-color:var(--md-primary)}
+.placement-panel progress{display:block;clear:both;color-scheme:light;width:100%;height:.6rem;accent-color:#a34616}
 .placement-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .placement-next{margin-top:12px}
 #wordfolio .placement-entry.ui-btn,#wordfolio .placement-mode.ui-btn{color:var(--md-on-surface);white-space:normal;justify-content:space-between;text-align:start;gap:12px;width:100%;border-radius:16px;padding:12px 16px}
@@ -887,6 +874,138 @@ html[data-detail-motion=return]::view-transition-group(*){animation-duration:240
 body[data-page=placement-test] :is(#rail,#dock){display:none}
 body[data-page=placement-test] #shell{display:block}
 body[data-page=placement-test] #main{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+
+/* Warm paper for browsing, charcoal for recall, and a shared apricot accent. */
+:root {
+  --stage:#131214; --peach:#ffdfca; --flame:#ff965c;
+  --md-surface:#faf8f4; --md-surface-low:#fffdfa; --md-surface-high:#eee9e2; --md-surface-highest:#e7dfd4;
+  --md-on-surface:#211e1a; --md-on-surface-variant:#62594f; --md-outline:#88776a; --md-outline-variant:#dfd8ce;
+  --md-ripple:#39230912; --ui-brand:#26211d; --ui-on-brand:#fffaf5; --ui-tonal:#ede7df; --ui-on-tonal:#42372e;
+  --ui-selected:#ffdfca; --ui-on-selected:#5c2914; --ui-line:#c9bdb0; --ui-surface:var(--md-surface-low);
+  --ui-on-surface:var(--md-on-surface); --ui-secondary:var(--md-on-surface-variant); --ui-ink:#fff5ed;
+  --ui-radius:16px; --focus-ring:#a84615; --chart-orange:#ae4815;
+  --fc-panel:var(--md-surface-low); --fc-bottom:var(--fc-panel); --fc-ink:var(--md-on-surface);
+  --fc-muted:var(--md-on-surface-variant); --fc-accent:var(--chart-orange); --fc-shade:#e7a174;
+  --fc-alt:var(--md-outline); --fc-guide:#9b8270; --fc-threshold:#91652d; --fc-grid:var(--md-outline-variant);
+  --fc-tint:var(--ui-selected); --fc-edge:var(--md-outline-variant)
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --md-surface:#171617; --md-surface-low:#211f20; --md-surface-high:#302c2b; --md-surface-highest:#393330;
+    --md-on-surface:#fcf6ef; --md-on-surface-variant:#c0b5ab; --md-outline:#aa9b90; --md-outline-variant:#403934;
+    --ui-brand:#ffeadc; --ui-on-brand:#291b13; --ui-tonal:#342d29; --ui-on-tonal:#efdfd2;
+    --ui-selected:#593321; --ui-on-selected:#ffdbc0; --ui-line:#61554c; --focus-ring:#ffb482;
+    --chart-orange:#ffad78; --fc-guide:#a8907f; --fc-threshold:#e4b774
+  }
+}
+#wordfolio .ui-filled {border-radius:15px}
+#wordfolio :is(.ui-btn,summary,input):focus-visible {outline:3px solid var(--focus-ring);outline-offset:2px}
+#wordfolio .ui-option[aria-pressed=true] {--btn-stroke:var(--chart-orange)}
+#wordfolio .wf-book {border-radius:15px}
+#wordfolio :is(.mh-appbar,.library-appbar,.settings-header,.placement-header,.m3-sheet-title) :is(h1,h2) {
+  font-weight:750;letter-spacing:-.045em
+}
+#wordfolio .brand-icon,.settings-mark {background:var(--stage);color:var(--flame)}
+#dock,#rail {background:var(--md-surface-low)}
+#dock {border-top:1px solid var(--md-outline-variant)}
+#dock .nav-item.on .glyph,#rail .nav-item.on .glyph {background:var(--ui-selected);color:var(--ui-on-selected)}
+dialog::backdrop {background:#100e0bb3}
+#wordfolio .study-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#wordfolio .study-tool {display:grid;grid-template-columns:1fr auto;align-content:space-between;gap:10px;
+  padding:14px 16px;min-height:88px;border-radius:16px;background:var(--ui-tonal)}
+.study-tool>.ic:first-child {color:var(--chart-orange)}
+.study-tool>span {grid-row:2;text-align:start}
+.study-tool>.ic:last-child {grid-column:2;grid-row:2;align-self:center}
+#wordfolio .study-tool:first-child {grid-column:1/-1;grid-template-columns:auto 1fr auto;
+  align-items:center;gap:12px;min-height:58px;background:var(--peach);color:#33221b}
+.study-tool:first-child>.ic:first-child {color:#8a461f}
+.study-tool:first-child>span,.study-tool:first-child>.ic:last-child {grid-column:auto;grid-row:auto}
+#wordfolio .searchbox {background:var(--md-surface-low);border:1px solid var(--md-outline-variant);border-radius:15px}
+#wordfolio .searchbox input {color:var(--md-on-surface)}
+#wordfolio .searchbox:focus-within {outline:2px solid var(--focus-ring)}
+#wordfolio .searchbox input:focus-visible {outline:none}
+:is(.ink-plum,.ink-indigo,.ink-teal,.ink-ochre) {
+  --folio-deep:#362720; --folio-mid:#854729; --folio-foil:#ffce9a;
+  --folio-tint:var(--ui-tonal); --folio-on-tint:var(--chart-orange)
+}
+.ink-indigo {--folio-deep:#282729;--folio-mid:#494346;--folio-foil:#f0d8c6}
+.ink-teal {--folio-deep:#34382b;--folio-mid:#525740;--folio-foil:#e6e7b7}
+.ink-ochre {--folio-deep:#54331d;--folio-mid:#815c36;--folio-foil:#ffe0a2}
+body :is(#words,.mh-word-list) .folio-entry {background:var(--md-surface-low);box-shadow:none}
+body :is(#words,.mh-word-list) .folio-entry[aria-current=true] {background:var(--ui-selected);border-color:var(--chart-orange)}
+.folio-mini {border-radius:10px}
+#wordfolio .folio-entry-rate {color:var(--chart-orange)}
+.mh-body {grid-template-areas:"plan" "placement" "curve" "queue" "week"}
+.mh-body>.placement-entry {grid-area:placement;margin:0}
+.m3-home .mh-plan,.placement-panel {
+  --focus-ring:#98400c; background:var(--peach);color:#30211b;border:0;border-radius:24px
+}
+.m3-home .mh-plan {padding:20px;align-self:stretch}
+.mh-plan-main {display:grid;grid-template-columns:minmax(0,1fr) 39%;gap:0;align-items:center}
+.plan-friend {width:100%;height:auto;align-self:center}
+.mh-plan h2,.placement-panel h2 {font-weight:730;text-wrap:balance}
+.m3-home .mh-plan {--mh-primary:#593122;--mh-accent:#bd572c}
+.plan-count {display:flex;align-items:baseline;gap:8px;margin:8px 0 0;font-weight:600;font-size:.85rem}
+.plan-count strong {font:750 clamp(2.8rem,9vw,4.3rem)/1 var(--md-type);letter-spacing:-.075em}
+.m3-home .mh-plan .mh-explainer,.placement-panel p {color:#604637}
+#wordfolio .mh-plan .ui-filled,#wordfolio .placement-panel .ui-filled {
+  --btn-bg:#25201d;--btn-ink:#fff9f3;--btn-stroke:transparent;background:var(--btn-bg);color:var(--btn-ink)
+}
+.placement-panel {display:flow-root;padding:22px}
+.placement-friend {float:right;width:min(27%,115px);height:auto;margin:0 0 10px 14px}
+.placement-actions {clear:both}
+#wordfolio .placement-panel .ui-outline {--btn-ink:#3e3027;--btn-stroke:#a67e64}
+#wordfolio .placement-cover {background:var(--folio-deep)}
+.pg-today,.summary .sum-cover {background:#282321;color:#fff7f1}
+.pg-today .pg-stats span {color:#d7c7bb}
+.pg-today .pg-stats b {color:var(--flame);font-weight:720}
+#wordfolio .pg-today .ui-filled {--btn-bg:#fff7ef;--btn-ink:#261e1a}
+@media(min-width:930px) {.mh-body {grid-template-areas:"plan curve" "placement week" "queue week"}}
+
+/* The study stage stays dark in both system themes. */
+.m3-study {
+  --md-surface:var(--stage); --md-surface-low:#211f20; --md-surface-high:#342d29;
+  --md-on-surface:#fff8f2; --md-on-surface-variant:#c9bdb5; --md-outline-variant:#473b36;
+  --md-primary:var(--flame); --md-on-secondary-container:#f4e5da; --focus-ring:#ffc397;
+  --ui-brand:#fff7ef; --ui-on-brand:#251c16; --ui-tonal:#302a27; --ui-on-tonal:#f7e4d6
+}
+.review-top-inner,.review-track {max-width:580px}
+.review-top {padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+.review-track {height:3px;background:#3b3431}
+.review-track::after {display:none}
+#wordfolio .study-book,#wordfolio .study-more {--btn-bg:transparent;--btn-ink:#f4e7dc}
+#wordfolio .study-book {padding-inline:0 8px;color:var(--ui-on-tonal)}
+.m3-study .folio-position {max-width:590px;padding-block:12px 18px}
+.m3-study .folio-card {background:#1c1919;border:1px solid #3c322c;box-shadow:none;border-radius:24px}
+.m3-study .folio-deck::before,.m3-study .folio-deck::after {content:none}
+.m3-study .folio-surface {min-height:0;padding:12px 18px 21px;background:#100e10}
+.m3-study .folio-meta {min-height:48px}
+.m3-study .folio-meta .review-stage {color:#ffbd8d;font-weight:650}
+.m3-study .folio-meta .review-stage .ic {color:inherit}
+.study-key {align-self:center;display:block;object-fit:contain;width:100%;height:clamp(110px,22dvh,220px);pointer-events:none;mix-blend-mode:lighten}
+.folio-card[data-folio-state=question] .study-key {height:clamp(150px,30dvh,290px)}
+.m3-study .folio-word-block {text-align:center;margin:0;padding-top:4px}
+.m3-study .folio-word-block .review-word {font-weight:730;letter-spacing:-.05em;text-shadow:none}
+.m3-study .folio-word-block .review-pronunciation {color:#d9c4b5;margin-top:5px}
+.m3-study .folio-prompt {padding:16px;text-align:center;color:#e5d5ca}
+.m3-study .folio-answer {padding:17px 20px 19px;background:#241e1b}
+.m3-study .folio-answer .review-example {border-color:#473932}
+#wordfolio .review-sound {--btn-bg:#231f1d;--btn-stroke:#554437;--btn-ink:#ffe0c7}
+.m3-study .review-controls-inner {gap:8px}
+.study-paging {flex-wrap:nowrap}
+#wordfolio .study-paging>[data-act=previous-word] {padding:0;--btn-bg:var(--ui-tonal);border-radius:15px}
+#wordfolio .study-paging .study-reveal {flex:2;min-width:0}
+#wordfolio .study-paging .review-primary {min-width:0}
+#wordfolio .review-choices .ui-rating {border-radius:14px;--btn-ink:#ffdec1;--btn-bg:#3c2c24}
+#wordfolio .review-choices [data-grade=good] {--btn-ink:#2a1b11;--btn-bg:#ffb579}
+.review-snackbar {background:#332d2a;color:#fff8ef}
+.rest-key {width:min(100%,280px);height:auto;mix-blend-mode:lighten}
+@media(max-height:675px) {
+  .m3-study .study-key {height:85px}
+  .m3-study .folio-card[data-folio-state=question] .study-key {height:130px}
+  .m3-study .folio-position {padding-block:8px}
+}
+
 </style>
 </head>
 <body id="wordfolio">
@@ -1563,29 +1682,6 @@ function cardArt(card) {
   folioArtCache.set(card.word, art);
   return art;
 }
-const studyPatterns=new Map();
-const foilColors=['#f3d6eb','#d0defe','#f2dab6','#cae5c6'];
-function studyCoverPattern(card) {
-  if(studyPatterns.has(card.word))return studyPatterns.get(card.word);
-  // A single painted background follows the card through Android WebView's swipe animation.
-  const canvas=document.createElement('canvas');
-  canvas.width=480;canvas.height=402;
-  const ctx=canvas.getContext('2d');
-  if(!ctx)return 'none';
-  ctx.scale(3,3);
-  const foil=foilColors[folioSeed(card)%folioInks.length];
-  const fade=ctx.createLinearGradient(0,0,85,0);
-  fade.addColorStop(0,foil+'00');fade.addColorStop(1,foil);
-  ctx.globalAlpha=.74;ctx.strokeStyle=fade;
-  for(const contour of coverContours(card)){
-    ctx.lineWidth=contour.width;
-    ctx.stroke(new Path2D(contour.d));
-  }
-  const pattern="url('"+canvas.toDataURL('image/png')+"')";
-  if(studyPatterns.size>=8)studyPatterns.delete(studyPatterns.keys().next().value);
-  studyPatterns.set(card.word,pattern);
-  return pattern;
-}
 function miniCoverArt(card) {
   // At thumbnail size a few engraved rings are sufficient. The full cover is drawn on open.
   const seed=folioSeed(card), cx=33+(seed%17), cy=15+((seed>>>8)%21);
@@ -1682,20 +1778,6 @@ function weekScheduleFigure(selectedDay=null) {
 function forecastPanel(selectedDay) {
   return '<section class="forecast-area fc-week-panel"><h2>未来七天</h2>'+weekScheduleFigure(selectedDay)+'</section>';
 }
-function homePlanRing(remaining, label, primaryCount, total, isProgress) {
-  // For a fresh group, arc length shows the review/new mix. During a group it shows completion.
-  const share = total ? Math.max(0, Math.min(100, primaryCount / total * 100)) : 0;
-  const secondary = 100 - share;
-  const gap = secondary > 0 && share > 0 ? 1.5 : 0;
-  const ring = isProgress
-    ? '<circle class="mh-ring-track" cx="58" cy="58" r="50"/>' +
-      (share ? '<circle class="mh-ring-primary" cx="58" cy="58" r="50" pathLength="100" stroke-dasharray="'+share+' 100"/>' : '')
-    : '<circle class="mh-ring-primary" cx="58" cy="58" r="50" pathLength="100" stroke-dasharray="'+Math.max(0,share-gap)+' 100"/>' +
-      (secondary ? '<circle class="mh-ring-new" cx="58" cy="58" r="50" pathLength="100" stroke-dasharray="'+Math.max(0,secondary-gap)+' 100" stroke-dashoffset="'+(-share)+'"/>' : '');
-  return '<div class="mh-ring"><svg viewBox="0 0 116 116" aria-hidden="true"><g transform="rotate(-90 58 58)" fill="none" stroke-width="8">'+ring+'</g></svg>' +
-    '<div class="hero-count mh-ring-count"><b>'+remaining+'</b><span>'+label+'</span></div></div>';
-}
-
 function homePlan(session, queue, pending) {
   const newCount = queue.filter(item => item.kind === 'new').length;
   const reviews = queue.length - newCount;
@@ -1705,7 +1787,6 @@ function homePlan(session, queue, pending) {
   const finished = queue.length === 0;
   const weakScope = placementState().weakOnly;
   const checkPlacement = finished && weakScope;
-  const ring = homePlanRing(remaining, countLabel, session ? session.done.length : finished ? 1 : reviews, finished ? 1 : queue.length, Boolean(session)||finished);
   const title = checkPlacement ? '当前没有待练薄弱词' : finished ? '今日计划已完成' : retryOnly ? '再巩固一次' : session ? '继续本组练习' : '本组学习计划';
   let breakdown;
   if (finished) {
@@ -1716,7 +1797,7 @@ function homePlan(session, queue, pending) {
   } else {
     breakdown = '<div class="mh-legend"><span><i></i>到期复习 <b>'+reviews+'</b></span><span><i></i>学习新词 <b>'+newCount+'</b></span></div>';
   }
-  return '<section class="mh-plan" aria-labelledby="mh-plan-heading"><div class="mh-plan-main"><div class="mh-plan-content"><div class="mh-plan-symbol" aria-hidden="true">'+icon('layers')+'</div><h2 id="mh-plan-heading">'+title+'</h2>'+breakdown+'</div>'+ring+'</div>' +
+  return '<section class="mh-plan" aria-labelledby="mh-plan-heading"><div class="mh-plan-main"><div class="mh-plan-content"><h2 id="mh-plan-heading">'+title+'</h2><p class="plan-count"><strong>'+remaining+'</strong>'+countLabel+'</p>'+breakdown+'</div><img class="plan-friend" src="art/folio-companion.webp" width="448" height="448" alt=""></div>' +
     '<button type="button" class="ui-btn ui-filled mh-start" data-act="'+(checkPlacement?'placement':finished?'progress':'start')+'">'+(finished ? icon('progress') : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke-linejoin="round"/></svg>')+'<span>'+(checkPlacement?'查看词汇摸底':finished?'查看学习进度':session?'继续练习':'开始练习')+'</span></button></section>';
 }
 
@@ -2191,7 +2272,7 @@ function placementPage() {
   const scopes=[['full','全书学习'],['suggested','推荐新词'],['weak','只学薄弱词']];
   const scope='<section class="placement-section"><h2>学习范围</h2><div class="chips" role="group" aria-label="学习范围">'+scopes.map(([key,label])=>'<button type="button" class="ui-btn ui-filter chip" aria-pressed="'+(practiceScope(state)===key)+'" data-placement-scope="'+key+'">'+label+'</button>').join('')+'</div><p class="placement-copy">'+(state.weakOnly?'只练实测不会或不确定的词。':state.recommended?'先复习到期词，再从本书推荐未学词。已测会的词会跳过。':'按本书的学习计划练习。')+'</p></section>';
   return '<div class="page focus-shell placement-page">'+placementHeader('词汇摸底','placement-back')+
-    '<section class="placement-panel"><h2>'+title+'</h2>'+meter+'<p>'+description+'</p><div class="placement-actions">'+actions+'</div></section>'+scope+
+    '<section class="placement-panel"><img class="placement-friend" src="art/folio-companion.webp" width="448" height="448" alt=""><h2>'+title+'</h2>'+meter+'<p>'+description+'</p><div class="placement-actions">'+actions+'</div></section>'+scope+
     '<section class="placement-section"><h2>已测记录'+(c.tested?' · '+c.tested+' 词':'')+'</h2>'+(c.tested?'<p class="placement-copy">点词条可重测或修正判断。</p><label class="searchbox">'+icon('search',true)+'<input type="search" data-placement-search placeholder="搜索已测单词" aria-label="搜索已测单词" value="'+esc(placementSearch)+'"></label><div class="chips">'+filters.map(([key,label,n])=>'<button type="button" data-placement-filter="'+key+'" aria-pressed="'+(placementFilter===key)+'" class="ui-btn ui-filter chip '+(placementFilter===key?'on':'')+'">'+label+' '+n+'</button>').join('')+'</div><div id="placement-results">'+placementRows()+'</div>':'<p class="placement-copy">你的答题结果会保存在这里。</p>')+'</section></div>';
 }
 function placementTestPage() {
@@ -2239,7 +2320,7 @@ function studyRestPage() {
  else if(suggested)action=button('学推荐新词','placement-suggested');
  else if(noWeak)action=counts.tested?button('继续全书学习','placement-full'):button('词汇摸底','placement');
  else action=button('查看学习进度','progress');
- return '<div class="m3-study">'+studyBar()+'<section class="study-rest"><span class="study-rest-icon" aria-hidden="true">'+icon(noWeak?'search':'check')+'</span><h2>'+heading+'</h2><p>'+detail+'</p>'+action+'</section></div>';
+ return '<div class="m3-study">'+studyBar()+'<section class="study-rest"><img class="rest-key" src="art/folio-key.webp" width="864" height="576" alt=""><h2>'+heading+'</h2><p>'+detail+'</p>'+action+'</section></div>';
 }
 function studyPage() {
   const session = data.session;
@@ -2271,16 +2352,16 @@ function studyPage() {
       <div class="folio-definition-top"><h3 id="folio-definition"${focusAnswer}>${card.pos?`<span>${esc(card.pos)}</span>`:''}${esc(card.meaning)}</h3>${hideMeaning}</div>
       ${card.example? `<div class="review-example"><p lang="${esc(card.lang||'en-US')}">${esc(card.example)}</p>${card.translation?`<p>${esc(card.translation)}</p>`:''}</div>` : ''}
       ${card.forms?`<p class="study-forms"><b>词形</b> ${esc(card.forms)}</p>`:''}
-    </section>` : '<p class="review-prompt folio-prompt">回想中文意思，轻点词卡查看释义。</p>';
+    </section>` : '<p class="review-prompt folio-prompt">轻点词卡，揭晓释义</p>';
   const nextLabel=browsing && lookback===1 ? '返回当前词' : !browsing && !teaching && session.items.length===1 ? '完成本组' : '下一词';
   const hasPrevious=lookback < trail.length;
-  const revealAction=face==='question' ? '<button type="button" class="ui-btn ui-text" data-act="reveal" aria-expanded="false">查看释义</button>' : '';
+  const revealAction=face==='question' ? '<button type="button" class="ui-btn ui-filled study-reveal" data-act="reveal" aria-expanded="false">查看释义</button>' : '';
   const ratingActions=face==='answer' ? `<div role="group" aria-label="可选自评"><div class="review-choices">${studyScheduleChoice(card,'again',day)}${studyScheduleChoice(card,'good',day)}</div></div>` : '';
   const nextAction=teaching && !browsing ? 'learn' : 'next-word';
   const actions=`${ratingActions}<div class="study-paging">
-      <button type="button" class="ui-btn ui-text" data-act="previous-word"${hasPrevious?'':' disabled'}>上一词</button>
+      <button type="button" class="ui-btn ui-text" data-act="previous-word" aria-label="上一词"${hasPrevious?'':' disabled'}>${icon('back',true)}</button>
       ${revealAction}
-      <button type="button" class="ui-btn ui-filled review-primary" data-act="${nextAction}">${nextLabel}</button>
+      <button type="button" class="ui-btn ${revealAction || ratingActions ? 'ui-tonal' : 'ui-filled'} review-primary" data-act="${nextAction}">${nextLabel}${icon('arrow',true)}</button>
     </div>`;
   const lastDue = session.last && (session.last.due < day ? '已到期' : gapText(session.last.due - day) + '复习');
   const feedback = !browsing && session.last ? `<div class="review-snackbar"><span>${esc(session.last.word)}<span aria-hidden="true"> · </span>${lastDue}</span><button type="button" class="ui-btn ui-text ui-on-dark" data-act="undo" aria-label="${session.last.grade===null?'撤销上次浏览':'撤销上题评分'}">撤销</button></div>` : '';
@@ -2293,11 +2374,12 @@ function studyPage() {
           <strong class="folio-guide-more">继续滑动</strong><strong class="folio-guide-done">松手确认</strong>
         </div></div>` : ''}
         <article class="folio-card ${esc(cardTone(card))}${revealed?' is-revealed':''}" aria-label="${browsing?'回看的词卡':'当前词卡'}" data-folio-state="${face}" data-folio-swipe${teaching||browsing?'':' data-folio-toggle'}>
-          <div class="folio-surface" style="--study-pattern:${studyCoverPattern(card)}">
+          <div class="folio-surface">
             <div class="folio-meta">
               <span class="review-stage">${icon(teaching?'book':item.kind==='retry'?'again':'layers',true)}${stage}</span>
               <button type="button" class="ui-btn ui-icon ui-on-cover review-sound" data-sound="${esc(card.id)}" aria-label="播放 ${esc(card.word)} 的发音">${icon('sound')}</button>
             </div>
+            <img class="study-key" src="art/folio-key.webp" width="864" height="576" alt="" draggable="false">
             <div class="folio-word-block">
               <h2 class="review-word${longWord}" lang="${esc(card.lang||'en-US')}"${focusWord}>${esc(card.word)}</h2>
               ${card.ipa?`<div class="review-pronunciation"><span lang="${esc(card.lang||'en-US')}">${esc(card.ipa)}</span></div>`:''}
@@ -2312,7 +2394,7 @@ function studyPage() {
     </div>
     <footer class="review-controls">
       <div class="review-controls-inner">${feedback}
-        <div class="review-note study-gesture-note"><span>上滑下一词 · 下滑上一词</span></div>
+        <div class="review-note study-gesture-note"><span>${face==='answer'?'左滑没记住 · 右滑记住了':'上滑下一词 · 下滑上一词'}</span></div>
         <span class="folio-sr">${status}</span>
         ${actions}
       </div>

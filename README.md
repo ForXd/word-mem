@@ -2,7 +2,7 @@
 
 面向考试备考、医学英语和多语种学习的 Android 离线背词工具。打开即进入当前词书的学习卡，未完成的练习会回到上次那张。点按可查看或收起释义，上滑下一词，下滑回看上一词。想给自己评分时，揭晓后可左滑「没记住」或右滑「记住了」。遗忘曲线会根据自评调整下次复习日期。
 
-[下载最新 APK](https://github.com/ForXd/word-mem/releases/latest) · [交互与排期设计](docs/android-word-learning-plan.md) · [启动词卡和短测结果](docs/word-memory-quick-start.png) · [上下滑动演示](docs/word-memory-vertical.gif) · [各页按钮与更新弹窗](docs/word-memory-controls.png)
+[下载最新 APK](https://github.com/ForXd/word-mem/releases/latest) · [交互与排期设计](docs/android-word-learning-plan.md) · [1.5.0 学习页、更多与今日计划](docs/wordfolio-1.5.png)
 
 ## 安装与学习
 
@@ -30,7 +30,7 @@
 
 部分录音随 APK 安装，其余在第一次播放时下载，缓存后可离线重听。没有匹配录音、离线且没有缓存或音频无法播放时，应用会请求手机系统朗读。设置里的「录音来源与署名」可以按词查看作者、原始文件及许可。
 
-1.4.0 可匹配 6,365 条真人录音，其中美音 5,285 条、英音 702 条、法语 207 条、西班牙语 136 条、日语 35 条。安装包内置 43 条，可以离线用 **schedule** 或 **convey** 试听两种英语口音。医学和 GCP 专业短语的录音较少，更常使用系统朗读。
+当前版本可匹配 6,365 条真人录音，其中美音 5,285 条、英音 702 条、法语 207 条、西班牙语 136 条、日语 35 条。安装包内置 43 条，可以离线用 **schedule** 或 **convey** 试听两种英语口音。医学和 GCP 专业短语的录音较少，更常使用系统朗读。
 
 仓库内附[录音索引及逐条署名](app/src/main/assets/pronunciation/recordings.tsv)。维护词库时可运行 `python3 scripts/import_pronunciations.py --cache /tmp/wordfolio-pronunciation`，重新匹配 Wiktionary 词条和 Wikimedia Commons 文件。
 
@@ -57,7 +57,7 @@
 
 ```sh
 ./gradlew :app:assembleRelease
-python3 scripts/prepare_release.py app/build/outputs/apk/release/app-release.apk 1.4.0 --out app/build/distribution
+python3 scripts/prepare_release.py app/build/outputs/apk/release/app-release.apk 1.5.0 --out app/build/distribution
 ```
 
-将生成的 APK 和 `update.json` 一起附到与版本对应的正式标签（如 `v1.4.0`）。应用先读取 Releases API，网络故障时可以使用最新 Release 的 `update.json` 获取同一安装包。更新流程参考了 [pocket-live](https://github.com/ForXd/pocket-live)。
+将生成的 APK 和 `update.json` 一起附到与版本对应的正式标签（如 `v1.5.0`）。应用先读取 Releases API，网络故障时可以使用最新 Release 的 `update.json` 获取同一安装包。更新流程参考了 [pocket-live](https://github.com/ForXd/pocket-live)。

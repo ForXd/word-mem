@@ -1,10 +1,10 @@
 <resources>
-    <color name="control_brand">#673859</color>
+    <color name="control_brand">#231E1A</color>
     <color name="control_on_brand">#FFFFFF</color>
-    <color name="control_surface">#FFFBFE</color>
-    <color name="control_line">#BBAAB5</color>
+    <color name="control_surface">#FFFAF5</color>
+    <color name="control_line">#AE9D90</color>
     <color name="control_press_light">#24FFFFFF</color>
-    <color name="control_press_tint">#16673859</color>
+    <color name="control_press_tint">#19231E1A</color>
 
     <style name="WordfolioAlert" parent="@android:style/Theme.Material.Light.Dialog.Alert">
         <item name="android:colorAccent">@color/control_brand</item>

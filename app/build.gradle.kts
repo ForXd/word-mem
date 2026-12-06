@@ -1,7 +1,9 @@
+import java.util.Base64
 plugins { id("com.android.application") }
 
 abstract class BundleWebApp : DefaultTask() {
     @get:InputFile abstract val ui: RegularFileProperty
+    @get:InputFiles abstract val artwork: ConfigurableFileCollection
     @get:InputFile abstract val notice: RegularFileProperty
     @get:Input abstract val releaseVersion: Property<String>
     @get:InputFile abstract val words: RegularFileProperty
@@ -30,12 +32,20 @@ abstract class BundleWebApp : DefaultTask() {
             check(page.contains(courseMarker)) { "Missing course insertion point: $name" }
             page = page.replace(courseMarker, file.get().asFile.readText().replace("<", "\\u003c"))
         }
+        // Keep artwork offline inside the single HTML document allowed by the WebView.
+        for (image in artwork.files) {
+            val reference = "art/${image.name}"
+            check(page.contains(reference)) { "Missing artwork reference: $reference" }
+            val encoded = Base64.getEncoder().encodeToString(image.readBytes())
+            page = page.replace(reference, "data:image/webp;base64,$encoded")
+        }
         output.writeText(page)
     }
 }
 androidComponents.onVariants { variant ->
     val bundle = tasks.register<BundleWebApp>("bundleWordfolio" + variant.name.replaceFirstChar { it.uppercase() }) {
         ui.set(rootProject.layout.projectDirectory.file("docs/word-memory.html"))
+        artwork.from(rootProject.fileTree("docs/art") { include("*.webp") })
         words.set(layout.projectDirectory.file("src/main/lexicon/words.json"))
         specialist.set(layout.projectDirectory.file("src/main/lexicon/specialist.json"))
         languages.set(layout.projectDirectory.file("src/main/lexicon/languages.json"))
@@ -53,8 +63,8 @@ android {
         applicationId = "cn.wordfolio.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10400
-        versionName = "1.4.0"
+        versionCode = 10500
+        versionName = "1.5.0"
     }
     val storePath = providers.environmentVariable("WORDFOLIO_KEYSTORE").orNull
     if (storePath != null) {
